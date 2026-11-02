@@ -61,17 +61,22 @@ function Eyebrow({ children, light, className }: { children: React.ReactNode; li
 function Hero() {
   return (
     <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden">
-      {/* Golden Gate photo, graded toward Atlas violet, pushing in slowly as the page opens. */}
+      {/* The trip in one shot: Montréal first, then the Golden Gate sweeps in from the east as the slot lands. */}
       <div aria-hidden className="absolute inset-0 -z-10">
-        <div className="hero-zoom absolute inset-0 lg:right-auto lg:w-[140%]">
-          <Image
-            src="/photos/golden-gate.jpg"
-            alt=""
-            fill
-            priority
-            sizes="(min-width: 1024px) 140vw, 100vw"
-            className="object-cover object-[37%_70%] lg:object-[0%_30%]"
-          />
+        <div className="hero-depart absolute inset-0">
+          <Image src="/photos/montreal.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[55%_70%]" />
+        </div>
+        <div className="hero-arrive absolute inset-0">
+          <div className="hero-zoom absolute inset-0 lg:right-auto lg:w-[140%]">
+            <Image
+              src="/photos/golden-gate.jpg"
+              alt=""
+              fill
+              priority
+              sizes="(min-width: 1024px) 140vw, 100vw"
+              className="object-cover object-[37%_70%] lg:object-[0%_30%]"
+            />
+          </div>
         </div>
         <div className="absolute inset-0 bg-atlas-800 opacity-50 mix-blend-color" />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/60 to-ink/30 lg:bg-gradient-to-r lg:from-ink/95 lg:via-ink/70 lg:to-ink/5" />
@@ -90,7 +95,6 @@ function Hero() {
               className="text-atlas-300"
               cities={["Toronto", "New York", "London", "Tokyo", "Berlin", "Singapore", "Paris", "Seoul", "Austin", "San Francisco"]}
             />
-            .
           </Reveal>
         </h1>
         <Reveal trigger="load" delay={700} duration={1200} as="p" className="lede mt-8 max-w-md text-atlas-100/70">

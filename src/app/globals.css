@@ -372,9 +372,25 @@ body {
   100% { transform: translateY(calc(var(--slot-steps) * -1.2em)); filter: blur(0); }
 }
 
-/* Hero photo pushes in slowly once, as the slot spins. */
-.hero-zoom { animation: hero-zoom 7s cubic-bezier(0.2, 0.6, 0.2, 1) both; }
-@keyframes hero-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+/*
+ * Hero trip, timed with the slot reel (0.9s delay, 2.6s roll). Both photos move up, the way the reel rolls:
+ * Montréal fades out drifting up, the Golden Gate fades in rising from below as the reel lands.
+ */
+.hero-depart { animation: hero-depart 2.4s cubic-bezier(0.45, 0, 0.2, 1) 1.2s both; }
+@keyframes hero-depart {
+  from { opacity: 1; transform: translateY(0) scale(1.04); filter: blur(0); }
+  to { opacity: 0; transform: translateY(-6%) scale(1.06); filter: blur(4px); }
+}
+
+.hero-arrive { animation: hero-arrive 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) 1.3s both; }
+@keyframes hero-arrive {
+  from { opacity: 0; transform: translateY(8%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* The bridge settles from a slight push-in once it has arrived. */
+.hero-zoom { animation: hero-zoom 6s cubic-bezier(0.2, 0.6, 0.2, 1) 1.3s both; }
+@keyframes hero-zoom { from { transform: scale(1.1); } to { transform: scale(1); } }
 
 :focus-visible {
   outline: 2px solid var(--color-atlas-300);

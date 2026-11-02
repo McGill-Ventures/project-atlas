@@ -63,10 +63,6 @@ export function Nav() {
           <Button href="/#support" variant="giving" iconOnly className="sm:hidden">
             Support Atlas
           </Button>
-          <Button href="/#season-2" variant="secondary">
-            <span className="sm:hidden">Join</span>
-            <span className="max-sm:hidden">Join Season 2</span>
-          </Button>
           <button
             type="button"
             onClick={() => setOpen(!open)}
