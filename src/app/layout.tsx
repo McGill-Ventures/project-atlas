@@ -13,7 +13,7 @@ const instrument = Instrument_Serif({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.project-atlas.ca"),
-  title: { default: "Project Atlas", template: "%s · Project Atlas" },
+  title: { default: "Project Atlas", template: "%s | Project Atlas" },
   description:
     "Project Atlas brings a cohort of 15 of Canada's most ambitious student founders to live, build and meet investors together. Run by McGill Ventures.",
   icons: { icon: "/atlas-star.png" },

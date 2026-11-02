@@ -27,7 +27,7 @@ export default function StoriesPage() {
           <h1 className="font-display max-w-4xl text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.98] text-balance">
             <SplitText text="Where Atlas alumni ended up." trigger="load" />
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-white/60">
+          <p className="mt-6 max-w-2xl text-lg text-muted">
             Atlas is one week. What happens after is the point. Hackathon podiums, new companies, first rounds: here
             is what the cohort has been up to.
           </p>
@@ -40,10 +40,10 @@ export default function StoriesPage() {
             {rest.map((s) => (
               <StoryCard key={s.slug} story={s} />
             ))}
-            <article className="flex flex-col justify-between gap-6 rounded-xl border border-dashed border-atlas-400/40 p-6">
+            <article className="flex flex-col justify-between gap-6 rounded-card border border-dashed border-atlas-400/40 p-6">
               <div>
                 <h3 className="font-display text-xl">Your story next</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/55">
+                <p className="mt-2 text-sm leading-relaxed text-subtle">
                   Season 2 is 15 founders in San Francisco. If you are building, we want to hear about it.
                 </p>
               </div>
@@ -52,7 +52,7 @@ export default function StoriesPage() {
               </Button>
             </article>
           </div>
-          <p className="mt-16 text-sm text-white/45">
+          <p className="mt-16 text-sm text-subtle">
             Atlas alum with news to share?{" "}
             <a href={`mailto:${LINKS.email}`} className="text-atlas-300 underline-offset-4 hover:underline">
               Tell us

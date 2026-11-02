@@ -11,11 +11,11 @@ const SOCIALS = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-ink">
+    <footer className="border-t border-line bg-ink">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Logo />
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/55">
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-subtle">
             A cohort, a hacker house and a fund for Canada&apos;s most ambitious student founders. A McGill Ventures
             project.
           </p>
@@ -26,14 +26,14 @@ export function Footer() {
             {LINKS.email}
           </a>
         </div>
-        <nav className="flex flex-col gap-2.5 text-sm text-white/65">
+        <nav className="flex flex-col gap-2.5 text-sm text-muted">
           {NAV.map((l) => (
             <Link key={l.href} href={l.href} className="hover:text-white">
               {l.label}
             </Link>
           ))}
         </nav>
-        <div className="flex flex-col gap-2.5 text-sm text-white/65">
+        <div className="flex flex-col gap-2.5 text-sm text-muted">
           {[...SOCIALS, { label: "McGill Ventures", href: LINKS.ventures }].map((s) => (
             <a
               key={s.label}
@@ -47,7 +47,7 @@ export function Footer() {
           ))}
         </div>
       </div>
-      <div className="border-t border-white/10 py-6 text-center text-xs text-white/40">
+      <div className="border-t border-line py-6 text-center text-xs text-subtle">
         © {new Date().getFullYear()} McGill Ventures. Montreal builds different.
       </div>
     </footer>

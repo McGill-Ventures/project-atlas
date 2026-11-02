@@ -14,39 +14,50 @@ export const LINKS = {
 
 export const NAV = [
   { label: "Why Atlas", href: "/#why" },
-  { label: "Season 2", href: "/#season-2" },
+  { label: "San Francisco", href: "/#san-francisco" },
   { label: "Season 1", href: "/#season-1" },
   { label: "Stories", href: "/stories" },
   { label: "Partners", href: "/#partners" },
 ];
 
-export const HERO_PHOTOS = [
+// The hero's boarding pass. Season 2 headline facts live here.
+export const PASS = {
+  from: { code: "YUL", city: "Montréal" },
+  to: { code: "SFO", city: "San Francisco" },
+  details: [
+    { label: "Season", value: "2" },
+    { label: "Departs", value: "[Spring 2027]" },
+    { label: "Cohort", value: "15 founders" },
+  ],
+};
+
+export const COMMUNITY_PHOTOS = [
   ["/photos/cohort-osler.jpg", "/photos/lounge.jpg", "/photos/general-magic-street.jpg", "/photos/team-dinner.jpg"],
   ["/photos/crew-stairs.jpg", "/photos/cohort-nationgraph.jpg", "/photos/fireside.jpg", "/photos/kensington.jpg"],
 ];
 
 export const PILLARS = [
   {
+    icon: "users",
     title: "A cohort, not a crowd",
     body: "Fifteen founders, picked for what they are already building. Small enough that everyone knows everyone by day two.",
-    photo: "/photos/cohort-nationgraph.jpg",
   },
   {
+    icon: "house",
     title: "A hacker house",
     body: "We rent a house and live in it together. Shipping at 2am, demos over breakfast, the kind of room where ideas compound.",
-    photo: "/photos/lounge.jpg",
   },
   {
+    icon: "key",
     title: "Rooms you can't buy into",
     body: "Closed-door firesides, firm visits and partner dinners, set up around three outcomes: getting hired, getting funded, finding partners.",
-    photo: "/photos/fireside.jpg",
   },
   {
+    icon: "fund",
     title: "A fund behind it",
     body: "Sponsors and donors cover the trip, so cost is never the reason a great founder stays home.",
-    photo: "/photos/team-dinner.jpg",
   },
-];
+] as const;
 
 export const WHY_SF = {
   title: "Why San Francisco",
@@ -72,14 +83,7 @@ export const WHY_SF = {
 };
 
 export const SEASON_2 = {
-  city: "San Francisco",
-  when: "[Spring 2027, dates announced soon]",
-  anchor: "[Timed around a major SF hackathon, TBC]",
-  facts: [
-    { value: "15", label: "founders, capped" },
-    { value: "1", label: "house, shared" },
-    { value: "Pre-seed", label: "to seed stage" },
-  ],
+  when: "[Spring 2027, dates announced soon]. [Timed around a major SF hackathon, TBC].",
   fit: [
     "You are building a company, not planning one.",
     "You are at pre-seed or seed, or about to be.",

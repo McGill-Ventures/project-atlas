@@ -12,9 +12,64 @@
   --color-atlas-800: #3a1f5e;
   --color-atlas-900: #1c0f2e;
   --color-ink: #07050b;
+
+  /* Semantic text and surface tokens. On dark: fg, muted, subtle. On light: ink, ink-muted. */
+  --color-fg: #ffffff;
+  --color-muted: rgb(255 255 255 / 0.72);
+  --color-subtle: rgb(255 255 255 / 0.56);
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-surface: rgb(255 255 255 / 0.04);
+  --color-ink-muted: rgb(7 5 11 / 0.68);
+  --color-ink-line: rgb(7 5 11 / 0.1);
+
+  --radius-card: 1.25rem;
+  --radius-panel: 2rem;
+
   --font-sans: var(--font-manrope), system-ui, sans-serif;
   --font-display: var(--font-jakarta), system-ui, sans-serif;
   --font-serif: var(--font-instrument), Georgia, serif;
+}
+
+@utility section-y {
+  padding-block: 6rem;
+  @media (min-width: 768px) {
+    padding-block: 8.5rem;
+  }
+}
+
+@utility container-x {
+  margin-inline: auto;
+  max-width: 80rem;
+  padding-inline: 1rem;
+  @media (min-width: 640px) {
+    padding-inline: 1.5rem;
+  }
+}
+
+@utility heading-2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  font-size: clamp(2.25rem, 4.8vw, 4rem);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+@utility lede {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  @media (min-width: 768px) {
+    font-size: 1.25rem;
+  }
+}
+
+/* Lifts on hover with the border warming to Atlas purple. */
+@utility card-hover {
+  transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1), border-color 400ms ease, background-color 400ms ease;
+  &:hover {
+    transform: translateY(-3px);
+    border-color: rgb(169 137 204 / 0.45);
+  }
 }
 
 html {
@@ -278,21 +333,3 @@ body {
 }
 
 
-/* <GoldenGate> fog, a wide soft band that drifts across the bridge. */
-.fog-drift {
-  background:
-    radial-gradient(ellipse 30% 60% at 20% 60%, rgba(235, 226, 246, 0.16), transparent 70%),
-    radial-gradient(ellipse 35% 55% at 65% 50%, rgba(235, 226, 246, 0.12), transparent 70%),
-    radial-gradient(ellipse 25% 50% at 95% 65%, rgba(235, 226, 246, 0.14), transparent 70%);
-  background-size: 200% 100%;
-  filter: blur(6px);
-  animation: fog-drift 40s linear infinite;
-}
-
-@keyframes fog-drift {
-  to { background-position: -200% 0; }
-}
-
-@media (max-width: 767px), (prefers-reduced-motion: reduce) {
-  .fog-drift { animation: none; }
-}

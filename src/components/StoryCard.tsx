@@ -13,7 +13,7 @@ export function StoryCard({ story, className, priority }: { story: Story; classN
     return (
       <article
         id={story.slug}
-        className={cn("grid overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] md:grid-cols-2", className)}
+        className={cn("grid overflow-hidden rounded-card border border-line bg-surface md:grid-cols-2", className)}
       >
         <div className="relative aspect-[4/3] md:aspect-auto">
           {story.photo && (
@@ -23,8 +23,8 @@ export function StoryCard({ story, className, priority }: { story: Story; classN
         <div className="flex flex-col justify-center gap-4 p-6 sm:p-10">
           <p className="text-sm font-semibold text-atlas-300">{story.status}</p>
           <h3 className="font-display text-3xl leading-tight sm:text-4xl">{story.headline}</h3>
-          <p className="text-white/65">{story.body}</p>
-          <p className="text-sm text-white/45">{story.name}, Atlas Season 1</p>
+          <p className="text-muted">{story.body}</p>
+          <p className="text-sm text-subtle">{story.name}, Atlas Season 1</p>
         </div>
       </article>
     );
@@ -34,7 +34,7 @@ export function StoryCard({ story, className, priority }: { story: Story; classN
     <article
       id={story.slug}
       className={cn(
-        "flex flex-col gap-5 rounded-xl border border-white/10 bg-white/[0.03] p-6 transition-colors hover:border-atlas-400/50",
+        "card-hover flex flex-col gap-5 rounded-card border border-line bg-surface p-6",
         className,
       )}
     >
@@ -48,9 +48,9 @@ export function StoryCard({ story, className, priority }: { story: Story; classN
       </div>
       <div>
         <h3 className="font-display text-xl">{story.name}</h3>
-        <p className="mt-1 text-white/80">{story.headline}</p>
+        <p className="mt-1 text-fg">{story.headline}</p>
       </div>
-      <p className="text-sm leading-relaxed text-white/55">{story.body}</p>
+      <p className="text-sm leading-relaxed text-subtle">{story.body}</p>
     </article>
   );
 }

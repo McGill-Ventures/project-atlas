@@ -19,7 +19,7 @@ type Props = {
 export function Button({ href, children, variant = "solid", className }: Props) {
   const external = /^(https?:|mailto:)/.test(href);
   const cls = cn(
-    "group inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-[0.95rem] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-atlas-300",
+    "group inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-[0.95rem] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-atlas-300",
     VARIANT[variant],
     className,
   );
