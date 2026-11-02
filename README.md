@@ -18,7 +18,7 @@ Open http://localhost:3000.
 - Anything in `[square brackets]` is placeholder copy waiting on real content.
 - `src/app/page.tsx` is the home page, one function per section.
 - `src/app/stories/page.tsx` is the alumni stories page.
-- `src/components/GoldenGate.tsx` is the San Francisco bridge art in the hero.
+- `src/components/Ticket.tsx` is the season ticket (Season 2 in the hero, Season 1 beside Toronto).
 - `src/components/motion/` is copied from the McGill Ventures site (reveal, split text, marquee, starfield).
 - `public/photos/` holds Season 1 (Toronto Tech Week) photos, resized to 2000px.
 
