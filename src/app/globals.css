@@ -333,3 +333,31 @@ body {
 }
 
 
+
+/* Sponsor button: a slow light sweep across the gradient, and a heartbeat on hover. */
+.sponsor-sheen {
+  background-size: 200% 100%;
+  animation: sponsor-sheen 6s ease-in-out infinite;
+}
+
+@keyframes sponsor-sheen {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.group:hover .heartbeat,
+.group:focus-visible .heartbeat {
+  animation: heartbeat 900ms ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  20% { transform: scale(1.25); }
+  40% { transform: scale(0.95); }
+  60% { transform: scale(1.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sponsor-sheen,
+  .group:hover .heartbeat { animation: none; }
+}

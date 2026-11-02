@@ -7,6 +7,9 @@ const VARIANT = {
   ghost: "border border-white/25 text-white hover:border-white hover:bg-white/5",
   purple: "bg-atlas-500 text-white hover:bg-atlas-400",
   dark: "bg-ink text-white hover:bg-atlas-800",
+  // The one warm, glowing button on the site, kept for giving and sponsoring.
+  sponsor:
+    "sponsor-sheen bg-gradient-to-r from-atlas-500 via-fuchsia-500 to-atlas-500 text-white shadow-[0_8px_28px_-8px_rgba(217,70,239,0.7)] hover:shadow-[0_10px_40px_-6px_rgba(217,70,239,0.9)]",
 };
 
 type Props = {
@@ -19,7 +22,7 @@ type Props = {
 export function Button({ href, children, variant = "solid", className }: Props) {
   const external = /^(https?:|mailto:)/.test(href);
   const cls = cn(
-    "group inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-[0.95rem] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-atlas-300",
+    "group inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-[0.95rem] font-semibold transition-[color,background-color,border-color,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-atlas-300",
     VARIANT[variant],
     className,
   );

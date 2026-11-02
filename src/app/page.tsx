@@ -1,19 +1,23 @@
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Check, Plane } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Plane, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/Button";
+import { SponsorButton } from "@/components/SponsorButton";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { StoryCard } from "@/components/StoryCard";
 import { Marquee, Reveal, SplitText, Starfield } from "@/components/motion";
 import {
   FIRMS,
+  GIFTS,
   LINKS,
   PASS,
   PILLARS,
   SEASON_1,
   SEASON_2,
+  SPONSOR_TIERS,
   SPONSORS,
   STORIES,
+  TRUST,
   WHY_SF,
 } from "@/content";
 import { cn } from "@/lib/utils";
@@ -378,22 +382,96 @@ function Support() {
           </h2>
           <p className="lede mt-6 text-muted">Atlas is free for the cohort. Sponsors and donors cover the house, the flights and the programme.</p>
         </div>
-        <div className="mx-auto mt-14 grid max-w-4xl gap-4 md:grid-cols-2">
-          <div className="card-hover flex flex-col rounded-card border border-line bg-surface p-8">
-            <h3 className="font-display text-2xl">Sponsor a season</h3>
-            <p className="mt-3 flex-1 text-muted">
-              Put your firm in front of 15 founders who are already building, and meet them before anyone else does.
-            </p>
-            <Button href={LINKS.sponsor} className="mt-8 self-start">
-              Talk to the team <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-            </Button>
+        <div className="mt-14 grid gap-4 lg:grid-cols-[1.1fr_1fr]">
+          {/* Donors: a face, amounts tied to impact, and the trust lines right beside the ask. */}
+          <div className="flex flex-col overflow-hidden rounded-card border border-line bg-surface">
+            <div className="relative aspect-[16/7]">
+              <Image src="/photos/cohort-osler.jpg" alt="Season 1 cohort" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-[50%_35%]" />
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" />
+              <p className="font-display absolute bottom-5 left-6 text-2xl sm:left-8">Donate</p>
+            </div>
+            <div className="flex flex-1 flex-col p-6 sm:p-8">
+              <p className="text-muted">Alumni, parents, angels: pick what your gift covers, or give any amount.</p>
+              <ul className="mt-6 space-y-2.5">
+                {GIFTS.map((g) => (
+                  <li key={g.amount}>
+                    <a
+                      href={LINKS.donate}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={cn(
+                        "card-hover group flex items-center gap-4 rounded-xl border px-5 py-4",
+                        g.featured ? "border-fuchsia-400/50 bg-fuchsia-500/10" : "border-line bg-ink/40",
+                      )}
+                    >
+                      <span className="font-display w-20 shrink-0 text-xl">{g.amount}</span>
+                      <span className="flex-1 text-sm text-muted">{g.impact}</span>
+                      {g.featured && (
+                        <span className="hidden rounded-md bg-fuchsia-500/20 px-2 py-1 text-xs font-semibold text-fuchsia-200 sm:inline">
+                          Most impact
+                        </span>
+                      )}
+                      <ArrowUpRight className="size-4 shrink-0 text-subtle transition-colors group-hover:text-white" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <SponsorButton href={LINKS.donate} className="mt-6 w-full py-3.5 text-base">
+                Give any amount
+              </SponsorButton>
+              <ul className="mt-6 space-y-2 text-sm text-subtle">
+                {TRUST.map((t) => (
+                  <li key={t} className="flex gap-2.5">
+                    <ShieldCheck className="mt-0.5 size-4 shrink-0 text-atlas-300" />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <div className="card-hover flex flex-col rounded-card border border-line bg-surface p-8">
-            <h3 className="font-display text-2xl">Donate</h3>
-            <p className="mt-3 flex-1 text-muted">Alumni, parents, angels: any amount helps a student founder get to San Francisco.</p>
-            <Button href={LINKS.donate} variant="purple" className="mt-8 self-start">
-              Give to Atlas <ArrowUpRight className="size-4" />
-            </Button>
+
+          {/* Sponsors: tiers that build on each other, top tier made scarce. */}
+          <div className="flex flex-col rounded-card border border-line bg-surface p-6 sm:p-8">
+            <h3 className="font-display text-2xl">Sponsor a season</h3>
+            <p className="mt-2 text-muted">Meet 15 founders who are already building, before anyone else does.</p>
+            <ol className="mt-6 space-y-3">
+              {SPONSOR_TIERS.map((t, i) => (
+                <li
+                  key={t.name}
+                  className={cn(
+                    "rounded-xl border p-5",
+                    t.featured ? "border-atlas-300/50 bg-gradient-to-br from-atlas-500/20 to-fuchsia-500/10" : "border-line bg-ink/40",
+                  )}
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="font-display text-lg">{t.name}</p>
+                    {t.note && <span className="rounded-md bg-atlas-500/25 px-2 py-1 text-xs font-semibold text-atlas-100">{t.note}</span>}
+                  </div>
+                  {i > 0 && <p className="mt-1 text-xs text-subtle">Everything in {SPONSOR_TIERS[i - 1].name.toLowerCase()}, plus</p>}
+                  <ul className="mt-3 space-y-1.5">
+                    {t.perks.map((p) => (
+                      <li key={p} className="flex gap-2 text-sm text-muted">
+                        <Check className="mt-0.5 size-4 shrink-0 text-atlas-300" />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-6">
+              <p className="text-sm text-subtle">You&apos;d join our Season 1 backers</p>
+              <ul className="mt-3 grid grid-cols-4 gap-2">
+                {SPONSORS.map((s) => (
+                  <li key={s.name} className="flex h-12 items-center justify-center rounded-lg bg-white px-2.5">
+                    <Image src={s.logo} alt={s.name} width={80} height={32} className="max-h-7 w-auto object-contain" />
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <SponsorButton href={LINKS.sponsor} className="mt-auto w-full py-3.5 text-base lg:mt-6">
+              Become a sponsor
+            </SponsorButton>
           </div>
         </div>
       </div>

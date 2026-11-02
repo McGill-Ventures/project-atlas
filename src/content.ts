@@ -116,6 +116,38 @@ export const SEASON_1 = {
   ],
 };
 
+// Each gift amount tied to what it pays for. Amounts are placeholders until finance confirms them.
+export const GIFTS = [
+  { amount: "[$50]", impact: "A founder's meals for a day in the city" },
+  { amount: "[$250]", impact: "A founder's night in the hacker house", featured: true },
+  { amount: "[$1,000]", impact: "A founder's flight from Montréal to San Francisco" },
+];
+
+// Each tier includes everything in the one before it.
+export const SPONSOR_TIERS = [
+  {
+    name: "Community partner",
+    perks: ["Logo on the Atlas site and recap", "Invite to the Season 2 demo night"],
+  },
+  {
+    name: "Season partner",
+    perks: ["Host a firm visit or fireside in SF", "First look at the cohort and their companies"],
+  },
+  {
+    name: "Title partner",
+    note: "One per season",
+    perks: ["\"Atlas Season 2, presented by\" naming", "A dinner with the full cohort at the house"],
+    featured: true,
+  },
+];
+
+// Shown beside the ask. Confirm both before launch.
+export const TRUST = [
+  "Every dollar goes to the cohort: the house, the flights, the programme.",
+  "Run by McGill Ventures, a student organization at McGill University.",
+  "[Tax receipts available: confirm with finance]",
+];
+
 export type Story = {
   slug: string;
   name: string;

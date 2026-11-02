@@ -6,6 +6,7 @@ import { useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { LINKS, NAV } from "@/content";
 import { Button } from "./Button";
+import { SponsorButton } from "./SponsorButton";
 
 export function Logo() {
   return (
@@ -42,9 +43,8 @@ export function Nav() {
           </a>
         </nav>
         <div className="flex items-center gap-2">
-          <Button href="/#support" variant="ghost" className="hidden px-4 py-2 sm:inline-flex">
-            Sponsor
-          </Button>
+          <SponsorButton href="/#support" className="hidden px-4 py-2 sm:inline-flex" />
+          <SponsorButton href="/#support" iconOnly className="sm:hidden" />
           <Button href="/#season-2" className="px-4 py-2">
             I want in
           </Button>
