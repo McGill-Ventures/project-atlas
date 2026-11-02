@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { LAT, LON, W, flightAt, home, onLand, railAt, sf, toronto } from "@/lib/geo";
+import { W, flightAt, home, isLand, railAt, sf, toronto } from "@/lib/geo";
+
+export type MapFocus = "rail" | "flight" | null;
 
 // Lighter to denser, the way Graypass shades its artwork.
 const RAMP = " .:-=+*#%@";
@@ -12,11 +14,18 @@ const FLIGHT_SECONDS = 7;
 type Cell = { x: number; y: number; d: number; kind: "land" | "rail" | "flight" | "gap"; t: number };
 
 /**
- * The route map drawn in characters on a canvas. Land density follows a soft relief and fades to the edges,
- * Season 1's rail is violet, and a gold comet of characters flies Season 2 from Montréal to San Francisco.
+ * The route map drawn in characters on a canvas, over Natural Earth coastlines. Land density follows a relief
+ * from the coast inward, Season 1's rail is violet, and a gold comet of characters flies Season 2 from Montréal
+ * to San Francisco. `focus` spotlights one route and dims the rest.
  */
-export function AsciiMap({ label }: { label: string }) {
+export function AsciiMap({ label, focus = null }: { label: string; focus?: MapFocus }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const focusRef = useRef<MapFocus>(focus);
+  const redraw = useRef<() => void>(() => {});
+  useEffect(() => {
+    focusRef.current = focus;
+    redraw.current();
+  }, [focus]);
 
   useEffect(() => {
     const canvas = ref.current!;
@@ -47,9 +56,7 @@ export function AsciiMap({ label }: { label: string }) {
       const land: boolean[] = [];
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
-          const lon = LON[0] + (((c + 0.5) * cw) / w) * (LON[1] - LON[0]);
-          const lat = LAT[1] - (((r + 0.5) * ch) / h) * (LAT[1] - LAT[0]);
-          land.push(onLand(lon, lat));
+          land.push(isLand(((c + 0.5) * cw) / scale, ((r + 0.5) * ch) / scale));
         }
       }
 
@@ -78,7 +85,7 @@ export function AsciiMap({ label }: { label: string }) {
           const light = 0.85 + 0.15 * (1 - (x / w + y / h) / 2);
           const ex = Math.abs(x / w - 0.5) * 2;
           const ey = Math.abs(y / h - 0.5) * 2;
-          const fade = Math.max(0, 1 - Math.max(0, Math.hypot(ex * 0.9, ey) - 0.6) * 2);
+          const fade = Math.max(0, 1 - Math.max(0, Math.hypot(ex * 0.85, ey) - 0.7) * 2.2);
           const grain = 0.82 + 0.18 * Math.sin(c * 0.37 + Math.cos(r * 0.29) * 2.1) * Math.cos(r * 0.23 - c * 0.11);
           grid.push({ x, y, d: (n / total) ** 1.6 * light * fade * grain, kind: "land", t: 0 });
         }
@@ -114,6 +121,10 @@ export function AsciiMap({ label }: { label: string }) {
       ctx.textBaseline = "middle";
       ctx.font = `600 ${cw * 1.15}px ${font}`;
       const head = still ? 0.5 : ((time / 1000) % FLIGHT_SECONDS) / FLIGHT_SECONDS;
+      const f = focusRef.current;
+      const landA = f ? 0.7 : 1;
+      const railA = f === "flight" ? 0.25 : 1;
+      const flightA = f === "rail" ? 0.2 : 1;
       const tick = Math.floor(time / 140);
 
       for (let i = 0; i < cells.length; i++) {
@@ -124,15 +135,15 @@ export function AsciiMap({ label }: { label: string }) {
           // A few cells shimmer each tick by stepping one density level.
           const jitter = !still && (i * 7919 + tick * 104729) % 97 === 0 ? 1 : 0;
           const k = Math.min(LAND_TOP, Math.round(cell.d * (LAND_TOP - 1)) + 1 + jitter);
-          ctx.fillStyle = `rgba(213,196,236,${0.12 + cell.d * 0.36})`;
+          ctx.fillStyle = `rgba(213,196,236,${(0.12 + cell.d * 0.36) * landA})`;
           ctx.fillText(RAMP[k], cell.x, cell.y);
         } else if (cell.kind === "rail") {
-          ctx.fillStyle = "rgba(169,137,204,0.95)";
+          ctx.fillStyle = `rgba(${f === "rail" ? "213,196,236" : "169,137,204"},${0.95 * railA})`;
           ctx.fillText(Math.round(cell.t * 40) % 2 ? "=" : "#", cell.x, cell.y);
         } else {
           const behind = head - cell.t;
           const glow = behind >= 0 && behind < 0.14 ? 1 - behind / 0.14 : 0;
-          ctx.fillStyle = `rgba(245,185,113,${0.55 + glow * 0.45})`;
+          ctx.fillStyle = `rgba(245,185,113,${(0.55 + glow * 0.45) * flightA})`;
           ctx.fillText(glow > 0.85 ? "@" : glow > 0.45 ? "%" : glow > 0 ? "#" : "*", cell.x, cell.y);
         }
       }
@@ -141,14 +152,14 @@ export function AsciiMap({ label }: { label: string }) {
       const pulse = still ? 1 : 0.6 + 0.4 * Math.sin(time / 380);
       const markers: [number[], string, number][] = [
         [home, "246,242,251", 1],
-        [toronto, "169,137,204", 1],
-        [sf, "245,185,113", pulse],
+        [toronto, "169,137,204", f === "flight" ? 0.35 : 1],
+        [sf, "245,185,113", f === "rail" ? 0.3 : pulse],
       ];
       ctx.font = `800 ${cw * 2}px ${font}`;
       for (const [[mx, my], rgb, a] of markers) {
         ctx.shadowColor = `rgba(${rgb},${0.8 * a})`;
         ctx.shadowBlur = 14 * a;
-        ctx.fillStyle = `rgba(${rgb},1)`;
+        ctx.fillStyle = `rgba(${rgb},${Math.max(a, 0.35)})`;
         ctx.fillText("@", mx * scale, my * scale);
       }
       ctx.shadowBlur = 0;
@@ -162,6 +173,7 @@ export function AsciiMap({ label }: { label: string }) {
     };
 
     build();
+    redraw.current = () => still && draw(0);
     if (still) draw(0);
     else frame = requestAnimationFrame(loop);
 
@@ -179,6 +191,6 @@ export function AsciiMap({ label }: { label: string }) {
     };
   }, []);
 
-  return <canvas ref={ref} role="img" aria-label={label} className="block aspect-[1000/470] w-full" />;
+  return <canvas ref={ref} role="img" aria-label={label} className="block aspect-[1000/600] w-full" />;
 }
 

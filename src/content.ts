@@ -21,40 +21,51 @@ export const NAV = [
 ];
 
 // The route map. Every season starts in Montréal. Coordinates are [longitude, latitude].
-export const HOME = { city: "Montréal", note: "Every season starts in Montréal", at: [-73.57, 45.5] as const };
+export const HOME = { city: "Montréal", note: "Every season starts in Montréal" };
 
 export type Season = {
   season: string;
   city: string;
-  status: "Landed" | "Boarding now" | "Next";
-  mode: "train" | "plane" | "next";
-  at?: readonly [number, number];
-  facts: string[];
+  /** What the split-flap board spells out. */
+  board: string;
+  status: "Landed" | "Boarding" | "Announcing soon";
+  route: "rail" | "flight" | null;
+  when: string;
+  ride: string;
+  cohort: string;
 };
 
+// The departures board under the map. Every season leaves from Montréal.
 export const SEASONS: Season[] = [
   {
     season: "Season 1",
     city: "Toronto",
+    board: "TORONTO",
     status: "Landed",
-    mode: "train",
-    at: [-79.38, 43.65],
-    facts: ["May 24 to 30, 2026", "Train from Montréal", "20 builders, student dorms"],
+    route: "rail",
+    when: "May 24 to 30, 2026",
+    ride: "Train",
+    cohort: "20 builders",
   },
   {
     season: "Season 2",
     city: "San Francisco",
-    status: "Boarding now",
-    mode: "plane",
-    at: [-122.42, 37.77],
-    facts: ["[Spring 2027]", "Flight from Montréal", "15 founders, one shared house"],
+    board: "SAN FRANCISCO",
+    status: "Boarding",
+    route: "flight",
+    when: "[Spring 2027]",
+    ride: "Flight",
+    cohort: "15 founders",
   },
   {
     season: "Season 3",
-    city: "[Next city]",
-    status: "Next",
-    mode: "next",
-    facts: ["[To be announced]", "Sponsors and alumni help pick it"],
+    city: "Next city",
+    board: "???",
+    status: "Announcing soon",
+    route: null,
+    when: "[To be announced]",
+    ride: "To be decided",
+    cohort: "15 founders",
   },
 ];
 

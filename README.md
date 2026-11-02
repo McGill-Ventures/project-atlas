@@ -18,7 +18,8 @@ Open http://localhost:3000.
 - Anything in `[square brackets]` is placeholder copy waiting on real content.
 - `src/app/page.tsx` is the home page, one function per section.
 - `src/app/stories/page.tsx` is the alumni stories page.
-- `src/components/RouteMap.tsx` is the route section: an ASCII map (`AsciiMap.tsx`, canvas, after Graypass) plus season cards. Geography lives in `src/lib/geo.ts`, season data in `SEASONS` and `HOME`.
+- `src/components/RouteMap.tsx` is the route section: an ASCII map (`AsciiMap.tsx`, canvas, after Graypass) and a departures board that spotlights each route on hover. Season data is `SEASONS` in content.
+- `src/lib/land-mask.ts` is generated from Natural Earth coastlines and lakes by `scripts/gen-land-mask.cjs`. Regenerate it, never hand-edit it.
 - `src/components/motion/` is copied from the McGill Ventures site (reveal, split text, marquee, starfield).
 - `public/photos/` holds Season 1 (Toronto Tech Week) photos, resized to 2000px.
 
