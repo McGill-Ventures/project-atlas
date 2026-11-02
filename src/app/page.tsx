@@ -101,20 +101,22 @@ function Hero() {
         <h1 className="font-display text-[clamp(2.5rem,7.6vw,7rem)] leading-[1] tracking-[-0.05em] text-atlas-50">
           <span className="sr-only">Project Atlas: </span>
           <Reveal trigger="load" variant="blur" duration={1400} as="span" className="block">
-            From Montréal
+            From <span className="city-silver">Montréal</span>
           </Reveal>
           <Reveal trigger="load" variant="blur" duration={1400} delay={180} as="span" className="block">
             to{" "}
-            <SlotMachine className="text-atlas-300" cities={HERO_CITIES.map((c) => c.city)} />
+            <SlotMachine className="text-atlas-300" landingClassName="city-violet" cities={HERO_CITIES.map((c) => c.city)} />
           </Reveal>
         </h1>
         <Reveal trigger="load" delay={700} duration={1200} as="p" className="lede mt-8 max-w-md text-atlas-100/70">
           <strong className="font-semibold text-atlas-50">Canada&apos;s boldest student founders</strong>, living and building together,
           one city at a time.
         </Reveal>
-        <Reveal trigger="load" delay={850} duration={1200} className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
-          <Button href="#season-2">Join Season 2</Button>
-          <Button href="#why" variant="link">
+        <Reveal trigger="load" delay={850} duration={1200} className="mt-10 flex flex-wrap items-center gap-3">
+          <Button href="#season-2" beam>
+            Join Season 2
+          </Button>
+          <Button href="#why" variant="secondary">
             What is Atlas?
           </Button>
         </Reveal>
@@ -565,7 +567,7 @@ function Closing() {
         <h2 className="heading-2 mx-auto max-w-3xl">
           <SplitText text="What will you build in San Francisco?" accent={["San", "Francisco"]} />
         </h2>
-        <p className="lede mx-auto mt-6 max-w-xl text-muted">Founders, tell us what you&apos;re shipping. Backers, help us get them there.</p>
+        <p className="lede mx-auto mt-6 max-w-xl text-balance text-muted">Founders, tell us what you&apos;re shipping. Backers, help us get them there.</p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <Button href="#season-2">Join Season 2</Button>
           <Button href="#support" variant="giving">

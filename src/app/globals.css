@@ -342,6 +342,73 @@ body {
   .group:hover .heartbeat { animation: none; }
 }
 
+/* The page's lead call to action: a light travels around its border. */
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.btn-beam {
+  position: relative;
+}
+.btn-beam::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--beam-angle), transparent 0deg 240deg, rgb(235 226 246 / 0.3) 290deg, #fff 332deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: beam 3.6s linear infinite;
+}
+@keyframes beam {
+  to { --beam-angle: 360deg; }
+}
+
+/*
+ * Hero city names. Montréal is brushed silver and San Francisco lit violet. A sweep of light crosses Montréal as
+ * the trip departs and San Francisco as the reel lands, then returns to San Francisco every few seconds.
+ */
+.city-silver,
+.city-violet {
+  background-image: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.95) 50%, transparent 62%), var(--city-fill);
+  background-size: 260% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  background-position: -10% 0, 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.city-silver {
+  --city-fill: linear-gradient(180deg, #ffffff 35%, #c9bedb 100%);
+  animation: city-sheen 1.5s var(--ease-out) 0.35s both;
+}
+.city-violet {
+  --city-fill: linear-gradient(180deg, var(--color-atlas-100) 0%, var(--color-atlas-200) 30%, var(--color-atlas-300) 75%, var(--color-atlas-400) 100%);
+  /* Kept small: the slot window clips anything past 0.15em above or below. */
+  filter: drop-shadow(0 0 12px rgb(126 78 191 / 0.45));
+  animation:
+    city-sheen-loop 8s var(--ease-out) calc(var(--reel-delay) + var(--reel-duration) - 0.3s) infinite both,
+    city-lock 1.6s ease-out calc(var(--reel-delay) + var(--reel-duration) - 0.3s) both;
+}
+@keyframes city-sheen {
+  from { background-position: 110% 0, 0 0; }
+  to { background-position: -10% 0, 0 0; }
+}
+@keyframes city-sheen-loop {
+  0% { background-position: 110% 0, 0 0; }
+  18%, 100% { background-position: -10% 0, 0 0; }
+}
+/* San Francisco locks in: a brief bloom as the reel settles. */
+@keyframes city-lock {
+  0% { filter: drop-shadow(0 0 0 rgb(126 78 191 / 0)); }
+  30% { filter: drop-shadow(0 0 14px rgb(213 196 236 / 0.85)); }
+  100% { filter: drop-shadow(0 0 12px rgb(126 78 191 / 0.45)); }
+}
+
 /* Purple accent words: a soft light sweeps through them, then rests. */
 .accent-sweep,
 .accent-sweep-light {
