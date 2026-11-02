@@ -23,9 +23,23 @@ export const metadata: Metadata = {
   },
 };
 
+// On a refresh only: skip the browser's scroll restoration and any #section in the URL, then start at the top.
+// Other navigations (back and forward, links to /#season-2 from other pages) keep their normal behaviour.
+const RELOAD_TO_TOP = `(function(){try{
+var n=performance.getEntriesByType("navigation")[0];
+if(!n||n.type!=="reload")return;
+history.scrollRestoration="manual";
+if(location.hash)history.replaceState(history.state,"",location.pathname+location.search);
+addEventListener("load",function(){scrollTo({top:0,behavior:"instant"});setTimeout(function(){history.scrollRestoration="auto"},0)});
+}catch(e){}})()`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${jakarta.variable} ${instrument.variable}`}>
+      <head>
+        {/* Runs before paint: on a refresh, start at the top so the hero plays (see RELOAD_TO_TOP). */}
+        <script dangerouslySetInnerHTML={{ __html: RELOAD_TO_TOP }} />
+      </head>
       <body>{children}</body>
     </html>
   );
