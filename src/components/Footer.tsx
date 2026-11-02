@@ -29,7 +29,7 @@ export function Footer() {
     <footer className="border-t border-line bg-ink">
       <div className="container-x pt-20 pb-10">
         <Link href="/" aria-label="Project Atlas home" className="flex w-fit items-center gap-4 sm:gap-6">
-          <Image src="/atlas-star.png" alt="" width={140} height={140} className="size-[clamp(3.5rem,8vw,7rem)] drop-shadow-[0_0_24px_rgba(126,78,191,0.5)]" />
+          <Image src="/atlas-star-mark.png" alt="" width={573} height={397} className="h-[clamp(2.75rem,7.2vw,6rem)] w-auto" />
           <span className="wordmark text-gradient text-[clamp(4.5rem,12vw,10rem)] leading-[0.85]">Atlas</span>
         </Link>
         <p className="mt-6 max-w-md text-subtle">
@@ -61,7 +61,7 @@ export function Footer() {
         </div>
 
         <p className="mt-16 border-t border-line pt-6 text-xs text-subtle">
-          © {new Date().getFullYear()} McGill Ventures. Montreal builds different.
+          © {new Date().getFullYear()} McGill Ventures. Montréal builds different.
         </p>
       </div>
     </footer>

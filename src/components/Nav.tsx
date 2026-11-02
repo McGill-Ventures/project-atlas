@@ -39,11 +39,11 @@ export function Nav() {
         solid ? "border-line bg-ink/85 backdrop-blur-lg" : "border-transparent bg-transparent",
       )}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr]">
         <Logo />
         <nav className="hidden items-center gap-7 text-sm text-muted lg:flex">
           {NAV.map((l) => (
-            <Link key={l.href} href={l.href} className="transition-colors hover:text-white">
+            <Link key={l.href} href={l.href} className="py-2.5 transition-colors hover:text-white">
               {l.label}
             </Link>
           ))}
@@ -51,12 +51,12 @@ export function Nav() {
             href={LINKS.ventures}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 transition-colors hover:text-white"
+            className="inline-flex items-center gap-1 py-2.5 transition-colors hover:text-white"
           >
             McGill Ventures <ArrowUpRight className="size-3.5" />
           </a>
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 justify-self-end">
           <Button href="/#support" variant="giving" className="max-sm:hidden">
             Support
           </Button>

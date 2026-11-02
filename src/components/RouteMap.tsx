@@ -45,7 +45,7 @@ function Label({
   return (
     <div
       className={cn(
-        "pointer-events-none absolute text-xs leading-tight transition-opacity duration-300 sm:text-sm",
+        "pointer-events-none absolute text-xs leading-tight transition-opacity duration-300 [text-shadow:0_0_2px_var(--color-ink),0_0_10px_var(--color-ink),0_0_18px_var(--color-ink)] sm:text-sm",
         align === "above"
           ? "-translate-x-1/2 -translate-y-[calc(100%+14px)] text-center sm:translate-x-5 sm:-translate-y-1/2 sm:text-left"
           : "-translate-x-1/2 translate-y-4 text-center sm:translate-y-5",

@@ -108,7 +108,7 @@ export const PILLARS = [
 
 export const WHY_SF = {
   title: "Why San Francisco",
-  lede: "Season 1 showed Toronto what Montreal builds. Season 2 goes where the stakes, the capital and the competition are highest.",
+  lede: "Season 1 showed Toronto what Montréal builds. Season 2 goes where the stakes, the capital and the competition are highest.",
   reasons: [
     {
       title: "The densest room in tech",
@@ -123,8 +123,8 @@ export const WHY_SF = {
       body: "We time the trip around a major SF hackathon, so the cohort ships something in the city, not just listens.",
     },
     {
-      title: "Bring Montreal with us",
-      body: "Every visit shows the Valley what Montreal builds, and brings that network home for the next cohort.",
+      title: "Bring Montréal with us",
+      body: "Every visit shows the Valley what Montréal builds, and brings that network home for the next cohort.",
     },
   ],
 };
@@ -286,7 +286,7 @@ export const SPONSORS = [
 // Taken from the current project-atlas.ca partner wall. Confirm before launch.
 export const FIRMS = [
   { name: "NationGraph", logo: "/logos/firms/nationgraph.png" },
-  { name: "Google", logo: "/logos/firms/google.png" },
+  { name: "Google", logo: "/logos/firms/google.png", mono: true },
   { name: "Amazon", logo: "/logos/firms/amazon.png" },
   { name: "Perplexity", logo: "/logos/firms/perplexity.png" },
   { name: "Amplitude", logo: "/logos/firms/amplitude.png" },

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/Button";
+import { Eyebrow } from "@/components/Eyebrow";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { StoryCard } from "@/components/StoryCard";
@@ -22,7 +23,7 @@ export default function StoriesPage() {
           className="pointer-events-none absolute inset-x-0 top-0 h-[36rem] bg-[radial-gradient(ellipse_70%_60%_at_30%_0%,rgba(126,78,191,0.35),transparent)]"
         />
         <section className="relative mx-auto max-w-7xl px-4 pt-20 pb-12 sm:px-6 md:pt-28">
-          <p className="mb-4 text-sm font-semibold text-atlas-300">Stories</p>
+          <Eyebrow>Stories</Eyebrow>
           <h1 className="font-display max-w-4xl text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.98] text-balance">
             <SplitText text="Where Atlas alumni ended up." trigger="load" accent={["Atlas"]} />
           </h1>
@@ -53,7 +54,7 @@ export default function StoriesPage() {
           </div>
           <p className="mt-16 text-sm text-subtle">
             Atlas alum with news to share?{" "}
-            <a href={`mailto:${LINKS.email}`} className="text-atlas-300 underline-offset-4 hover:underline">
+            <a href={`mailto:${LINKS.email}`} className="inline-block py-1 text-atlas-300 underline-offset-4 hover:underline">
               Tell us
             </a>
             .

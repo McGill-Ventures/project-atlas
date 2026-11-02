@@ -24,6 +24,7 @@ import {
   WHY_SF,
 } from "@/content";
 import { cn } from "@/lib/utils";
+import { Eyebrow } from "@/components/Eyebrow";
 
 export default function Home() {
   return (
@@ -46,15 +47,6 @@ export default function Home() {
       </main>
       <Footer />
     </>
-  );
-}
-
-function Eyebrow({ children, light, className }: { children: React.ReactNode; light?: boolean; className?: string }) {
-  return (
-    <p className={cn("mb-5 flex items-center gap-2.5 text-sm font-semibold", light ? "text-atlas-600" : "text-atlas-300", className)}>
-      <span className={cn("h-px w-6", light ? "bg-atlas-600" : "bg-atlas-300")} />
-      {children}
-    </p>
   );
 }
 
@@ -190,7 +182,7 @@ function Why() {
               />
               <div aria-hidden className="absolute inset-0 bg-atlas-800 opacity-25 mix-blend-color transition-opacity duration-500 group-hover:opacity-0" />
             </div>
-            <div className="flex flex-col justify-center p-6 sm:p-7">
+            <div className="p-6 sm:p-7">
               <h3 className="font-display text-xl">{p.title}</h3>
               <p className="mt-2 text-muted">{p.body}</p>
             </div>
@@ -416,7 +408,7 @@ function Partners() {
       <Marquee duration={60} gap="0.75rem" fade className="mt-5">
         {FIRMS.map((f) => (
           <div key={f.name} className="flex h-20 w-40 items-center justify-center rounded-card border border-ink-line bg-white px-5">
-            <Image src={f.logo} alt={f.name} width={120} height={48} className="max-h-10 w-auto object-contain" />
+            <Image src={f.logo} alt={f.name} width={120} height={48} className={cn("max-h-10 w-auto object-contain", f.mono && "brightness-0")} />
           </div>
         ))}
       </Marquee>
@@ -459,12 +451,14 @@ function Support() {
                       )}
                     >
                       <span className="font-display w-20 shrink-0 text-xl">{g.amount}</span>
-                      <span className="flex-1 text-sm text-muted">{g.impact}</span>
-                      {g.featured && (
-                        <span className="rounded-md bg-atlas-500/20 px-2 py-1 text-xs font-semibold whitespace-nowrap text-atlas-100">
-                          Most impact
-                        </span>
-                      )}
+                      <span className="flex flex-1 flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                        <span className="text-sm text-muted">{g.impact}</span>
+                        {g.featured && (
+                          <span className="rounded-md bg-atlas-500/20 px-2 py-1 text-xs font-semibold whitespace-nowrap text-atlas-100">
+                            Most impact
+                          </span>
+                        )}
+                      </span>
                       <ArrowUpRight className="size-4 shrink-0 text-subtle transition-colors group-hover:text-white" />
                     </a>
                   </li>
@@ -546,7 +540,7 @@ function Ventures() {
               Atlas is a <Em>McGill Ventures</Em> project.
             </h2>
             <p className="lede mt-5 text-muted">
-              McGill Ventures is Montreal&apos;s student-run venture capital organization. Analyst programmes, a student
+              McGill Ventures is Montréal&apos;s student-run venture capital organization. Analyst programmes, a student
               fund, pitch competitions and events that connect students with the startup ecosystem all year round.
             </p>
             <Button href={LINKS.ventures} className="mt-9">
@@ -566,6 +560,7 @@ function Closing() {
       <Image src="/photos/golden-gate.jpg" alt="" fill sizes="100vw" className="-z-10 object-cover object-[50%_75%]" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-atlas-800 opacity-45 mix-blend-color" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-ink via-ink/70 to-ink/30" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-ink" />
       <div className="section-y container-x text-center">
         <h2 className="heading-2 mx-auto max-w-3xl">
           <SplitText text="What will you build in San Francisco?" accent={["San", "Francisco"]} />

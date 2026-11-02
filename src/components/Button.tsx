@@ -45,7 +45,7 @@ export function Button({ href, children, variant = "primary", size = "md", full,
     "group inline-flex shrink-0 items-center rounded-[10px] font-medium tracking-[-0.01em] whitespace-nowrap transition-[background-color,border-color,color,box-shadow,transform] duration-300 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-atlas-300",
     VARIANT[variant],
     link
-      ? "gap-2 text-[0.95rem]"
+      ? cn("gap-2 text-[0.95rem]", size === "md" ? "h-11" : "h-10")
       : cn(size === "md" ? "h-11 text-[0.95rem]" : "h-10 text-sm", iconOnly ? (size === "md" ? "w-11" : "w-10") : giving ? "gap-2 px-5" : "gap-3 pr-2 pl-5"),
     iconOnly ? "justify-center" : full ? (giving ? "w-full justify-center" : "w-full justify-between") : "justify-center",
     className,
