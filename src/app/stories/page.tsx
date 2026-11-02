@@ -17,7 +17,7 @@ export default function StoriesPage() {
   return (
     <>
       <Nav />
-      <main className="relative overflow-hidden pt-16">
+      <main className="relative overflow-hidden pt-25">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-0 top-0 h-[36rem] bg-[radial-gradient(ellipse_70%_60%_at_30%_0%,rgba(126,78,191,0.35),transparent)]"

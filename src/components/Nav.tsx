@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { LINKS, NAV } from "@/content";
 import { Button } from "./Button";
 import { SponsorButton } from "./SponsorButton";
@@ -25,6 +25,19 @@ export function Nav() {
   const [open, setOpen] = useState(false);
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-ink/90 backdrop-blur-lg">
+      {/* Status bar: where the cycle stands, after Cansbridge. */}
+      <Link
+        href="/#season-2"
+        className="group flex h-9 items-center justify-center gap-2 bg-gradient-to-r from-atlas-800 via-atlas-600 to-atlas-800 px-4 text-sm"
+      >
+        <span className="size-1.5 rounded-full bg-fuchsia-300 shadow-[0_0_8px_2px_rgba(240,171,252,0.7)]" />
+        <span>
+          <span className="hidden sm:inline">Season 2 in San Francisco is forming now. </span>
+          <span className="sm:hidden">Season 2 is forming now. </span>
+          <span className="font-semibold underline-offset-4 group-hover:underline">See if you fit</span>
+        </span>
+        <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+      </Link>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
         <Logo />
         <nav className="hidden items-center gap-7 text-sm text-muted lg:flex">

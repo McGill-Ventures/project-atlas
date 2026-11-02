@@ -145,8 +145,22 @@ export const SPONSOR_TIERS = [
 export const TRUST = [
   "Every dollar goes to the cohort: the house, the flights, the programme.",
   "Run by McGill Ventures, a student organization at McGill University.",
+  "Every donor is thanked by name on this site, unless you'd rather stay anonymous.",
   "[Tax receipts available: confirm with finance]",
 ];
+
+// Where alumni went next. Fill in the bracketed numbers before launch.
+export const OUTCOMES = [
+  { value: "Top 2", label: "at [hackathon name], the largest collegiate hackathon in the world" },
+  { value: "[5+]", label: "alumni now building and raising for their own startups" },
+  { value: "[N]", label: "[internships, offers or partnerships from Season 1 firms]" },
+];
+
+export const QUOTE = {
+  text: "[One sentence from a Season 1 alum on what the week changed for them.]",
+  name: "[Name]",
+  outcome: "[Season 1, now founder of company, raising pre-seed]",
+};
 
 export type Story = {
   slug: string;

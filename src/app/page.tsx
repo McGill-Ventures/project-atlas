@@ -10,8 +10,10 @@ import {
   FIRMS,
   GIFTS,
   LINKS,
+  OUTCOMES,
   PASS,
   PILLARS,
+  QUOTE,
   SEASON_1,
   SEASON_2,
   SPONSOR_TIERS,
@@ -32,10 +34,12 @@ export default function Home() {
         <WhySF />
         <Season2 />
         <Season1 />
+        <Quote />
         <Stories />
         <Partners />
         <Support />
         <Ventures />
+        <Closing />
       </main>
       <Footer />
     </>
@@ -53,7 +57,7 @@ function Eyebrow({ children, light, className }: { children: React.ReactNode; li
 
 function Hero() {
   return (
-    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-16">
+    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-25">
       {/* Golden Gate photo: shifted right on desktop so the tower clears the copy, graded toward Atlas purple. */}
       <div aria-hidden className="absolute inset-0 -z-10">
         <div className="absolute inset-0 lg:right-auto lg:w-[140%]">
@@ -85,7 +89,8 @@ function Hero() {
             </span>
           </h1>
           <Reveal trigger="load" delay={700} as="p" className="lede mt-6 max-w-xl text-muted">
-            A cohort, a hacker house and a fund, run by <Em>McGill Ventures</Em>. Next stop: <Em>San Francisco</Em>.
+            Each season, 15 student founders are picked to live, build and meet investors together. Run by{" "}
+            <Em>McGill Ventures</Em>. Next stop: <Em>San Francisco</Em>.
           </Reveal>
           <Reveal trigger="load" delay={850} className="mt-9 flex flex-wrap gap-3">
             <Button href="#season-2">
@@ -303,6 +308,26 @@ function Season1() {
   );
 }
 
+/** One alum, one sentence, one concrete outcome. After Cansbridge's pull quote. */
+function Quote() {
+  return (
+    <section className="px-2 sm:px-4">
+      <figure className="relative isolate overflow-hidden rounded-panel bg-gradient-to-br from-atlas-600 via-atlas-700 to-atlas-900">
+        <Image src="/atlas-star.png" alt="" width={420} height={420} aria-hidden className="absolute -top-16 -right-16 -z-10 opacity-15" />
+        <div className="section-y container-x max-w-5xl text-center">
+          <blockquote className="font-display text-[clamp(1.75rem,3.6vw,3rem)] leading-[1.15] text-balance">
+            &ldquo;{QUOTE.text}&rdquo;
+          </blockquote>
+          <figcaption className="mt-8 text-atlas-100">
+            <span className="font-semibold text-white">{QUOTE.name}</span>
+            <span className="mt-1 block text-sm">{QUOTE.outcome}</span>
+          </figcaption>
+        </div>
+      </figure>
+    </section>
+  );
+}
+
 function Stories() {
   const [featured, ...rest] = STORIES;
   return (
@@ -319,7 +344,16 @@ function Stories() {
             All stories <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
           </Button>
         </div>
-        <StoryCard story={featured} className="mt-14" />
+        <dl className="mt-14 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-3">
+          {OUTCOMES.map((o) => (
+            <div key={o.label} className="bg-ink/80 p-6 sm:p-7">
+              <dt className="sr-only">{o.label}</dt>
+              <dd className="font-display text-gradient text-4xl">{o.value}</dd>
+              <dd className="mt-2 text-sm text-muted">{o.label}</dd>
+            </div>
+          ))}
+        </dl>
+        <StoryCard story={featured} className="mt-4" />
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {rest.slice(0, 3).map((s) => (
             <StoryCard key={s.slug} story={s} />
@@ -499,6 +533,29 @@ function Ventures() {
               Visit McGill Ventures <ArrowUpRight className="size-4" />
             </Button>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Bookends the hero: the bridge returns with one question and both asks. */
+function Closing() {
+  return (
+    <section className="relative isolate overflow-hidden">
+      <Image src="/photos/golden-gate.jpg" alt="" fill sizes="100vw" className="-z-10 object-cover object-[50%_75%]" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-atlas-800 opacity-45 mix-blend-color" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-ink via-ink/70 to-ink/30" />
+      <div className="section-y container-x text-center">
+        <h2 className="heading-2 mx-auto max-w-3xl">
+          <SplitText text="What will you build in San Francisco?" accent={["San", "Francisco"]} />
+        </h2>
+        <p className="lede mx-auto mt-6 max-w-xl text-muted">Founders, tell us what you&apos;re shipping. Backers, help us get them there.</p>
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <Button href={LINKS.interest}>
+            I want in <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+          </Button>
+          <SponsorButton href="#support">Back Atlas</SponsorButton>
         </div>
       </div>
     </section>
