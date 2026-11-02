@@ -15,7 +15,7 @@ type Cell = { x: number; y: number; d: number; kind: "land" | "rail" | "flight" 
 
 /**
  * The route map drawn in characters on a canvas, over Natural Earth coastlines. Land density follows a relief
- * from the coast inward, Season 1's rail is violet, and a gold comet of characters flies Season 2 from Montréal
+ * from the coast inward, Season 1's rail is violet, and a bright comet of characters flies Season 2 from Montréal
  * to San Francisco. `focus` spotlights one route and dims the rest.
  */
 export function AsciiMap({ label, focus = null }: { label: string; focus?: MapFocus }) {
@@ -143,17 +143,17 @@ export function AsciiMap({ label, focus = null }: { label: string; focus?: MapFo
         } else {
           const behind = head - cell.t;
           const glow = behind >= 0 && behind < 0.14 ? 1 - behind / 0.14 : 0;
-          ctx.fillStyle = `rgba(245,185,113,${(0.55 + glow * 0.45) * flightA})`;
+          ctx.fillStyle = glow > 0.6 ? `rgba(255,255,255,${flightA})` : `rgba(233,222,250,${(0.72 + glow * 0.28) * flightA})`;
           ctx.fillText(glow > 0.85 ? "@" : glow > 0.45 ? "%" : glow > 0 ? "#" : "*", cell.x, cell.y);
         }
       }
 
       // City markers, San Francisco breathing.
-      const pulse = still ? 1 : 0.6 + 0.4 * Math.sin(time / 380);
+      const pulse = still ? 1 : 0.8 + 0.2 * Math.sin(time / 380);
       const markers: [number[], string, number][] = [
-        [home, "246,242,251", 1],
+        [home, "213,196,236", 1],
         [toronto, "169,137,204", f === "flight" ? 0.35 : 1],
-        [sf, "245,185,113", f === "rail" ? 0.3 : pulse],
+        [sf, "246,242,251", f === "rail" ? 0.3 : pulse],
       ];
       ctx.font = `800 ${cw * 2}px ${font}`;
       for (const [[mx, my], rgb, a] of markers) {

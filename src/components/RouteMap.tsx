@@ -53,7 +53,7 @@ function Label({
       )}
       style={{ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%` }}
     >
-      <p className={cn("font-semibold whitespace-nowrap", accent ? "text-gold-200" : "text-atlas-50")}>{title}</p>
+      <p className={cn("font-semibold whitespace-nowrap", accent ? "text-white" : "text-atlas-200")}>{title}</p>
       <p className="whitespace-nowrap text-subtle">{note}</p>
     </div>
   );
@@ -115,7 +115,7 @@ function DeparturesBoard({ focus, onFocus }: { focus: MapFocus; onFocus: (f: Map
     <div ref={ref} className="mt-12 overflow-hidden rounded-card border border-line bg-[#0b0910]">
       <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-4 sm:px-7">
         <p className="font-display flex items-center gap-3 text-base sm:text-lg">
-          <PlaneTakeoff className="size-5 text-gold-300" />
+          <PlaneTakeoff className="size-5 text-atlas-300" />
           Departures from Montréal
         </p>
         <p className="text-sm text-subtle">
@@ -184,7 +184,7 @@ function BoardRow({
         aria-hidden
         className={cn(
           "absolute inset-y-0 left-0 w-0.5 transition-opacity duration-300",
-          boarding ? "bg-gold-400" : "bg-atlas-300",
+          boarding ? "bg-atlas-100" : "bg-atlas-300",
           active ? "opacity-100" : "opacity-0",
         )}
       />
@@ -197,7 +197,7 @@ function BoardRow({
             key={i}
             ch={ch}
             settled={step === null || step >= 8 + row * 6 + i * 1.6}
-            tone={boarding ? "gold" : landed ? "violet" : "muted"}
+            tone={boarding ? "bright" : landed ? "violet" : "muted"}
           />
         ))}
       </span>
@@ -205,7 +205,7 @@ function BoardRow({
         {s.when}
       </span>
       <span role="cell" className="flex items-center gap-2 text-sm whitespace-nowrap text-muted max-md:hidden">
-        <Ride className={cn("size-4", boarding ? "text-gold-300" : "text-atlas-300")} />
+        <Ride className={cn("size-4", boarding ? "text-atlas-100" : "text-atlas-300")} />
         {s.ride}
       </span>
       <span role="cell" className="text-sm text-muted max-md:hidden">
@@ -215,19 +215,19 @@ function BoardRow({
         <span
           className={cn(
             "size-2 rounded-full",
-            boarding && "animate-pulse bg-gold-300 shadow-[0_0_10px_2px_rgba(251,211,141,0.55)]",
+            boarding && "animate-pulse bg-atlas-100 shadow-[0_0_10px_2px_rgba(213,196,236,0.6)]",
             landed && "bg-atlas-300",
             !boarding && !landed && "border border-white/40",
           )}
         />
-        <span className={boarding ? "text-gold-200" : landed ? "text-atlas-200" : "text-subtle"}>{s.status}</span>
+        <span className={boarding ? "text-white" : landed ? "text-atlas-300" : "text-subtle"}>{s.status}</span>
       </span>
     </div>
   );
 }
 
 /** One split-flap tile. While unsettled it shows a random letter, then lands on its own. */
-function Flap({ ch, settled, tone }: { ch: string; settled: boolean; tone: "gold" | "violet" | "muted" }) {
+function Flap({ ch, settled, tone }: { ch: string; settled: boolean; tone: "bright" | "violet" | "muted" }) {
   const shown = settled || ch === " " ? ch : FLAP_CHARS[Math.floor(Math.random() * FLAP_CHARS.length)];
   return (
     <span
@@ -235,7 +235,7 @@ function Flap({ ch, settled, tone }: { ch: string; settled: boolean; tone: "gold
       className={cn(
         "font-display relative grid h-[1.6em] w-[1.15em] shrink-0 place-items-center rounded-[3px] text-[0.95rem] leading-none font-medium sm:text-lg",
         ch === " " ? "bg-transparent" : "bg-[#17131f] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]",
-        settled ? (tone === "gold" ? "text-gold-200" : tone === "violet" ? "text-atlas-100" : "text-subtle") : "text-white/60",
+        settled ? (tone === "bright" ? "text-white" : tone === "violet" ? "text-atlas-300" : "text-subtle") : "text-white/50",
       )}
     >
       {shown}

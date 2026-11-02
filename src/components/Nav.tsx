@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { LINKS, NAV } from "@/content";
 import { Button } from "./Button";
 import { SponsorButton } from "./SponsorButton";
+import { cn } from "@/lib/utils";
 
 export function Logo() {
   return (
@@ -23,8 +24,22 @@ export function Logo() {
 
 export function Nav() {
   const [open, setOpen] = useState(false);
+  // Transparent over the hero, solid once the page scrolls.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  const solid = scrolled || open;
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-ink/90 backdrop-blur-lg">
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-500",
+        solid ? "border-line bg-ink/85 backdrop-blur-lg" : "border-transparent bg-transparent",
+      )}
+    >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
         <Logo />
         <nav className="hidden items-center gap-7 text-sm text-muted lg:flex">
@@ -45,7 +60,7 @@ export function Nav() {
         <div className="flex items-center gap-2">
           <SponsorButton href="/#support" className="hidden h-11 px-4 py-0 sm:inline-flex" />
           <SponsorButton href="/#support" iconOnly className="size-11 sm:hidden" />
-          <Button href="/#season-2" className="h-11 px-4 py-0">
+          <Button href="/#season-2" variant="ghost" className="h-11 px-4 py-0">
             I want in
           </Button>
           <button

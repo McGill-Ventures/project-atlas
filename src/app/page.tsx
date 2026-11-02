@@ -58,10 +58,10 @@ function Eyebrow({ children, light, className }: { children: React.ReactNode; li
   );
 }
 
-/** One idea per screen: who Atlas is for and where it goes next. The slot is the only flourish. */
+/** One statement over the bridge. The slot is the only flourish; everything else stays quiet. */
 function Hero() {
   return (
-    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-16">
+    <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden">
       {/* Golden Gate photo, graded toward Atlas violet, pushing in slowly as the page opens. */}
       <div aria-hidden className="absolute inset-0 -z-10">
         <div className="hero-zoom absolute inset-0 lg:right-auto lg:w-[140%]">
@@ -74,43 +74,39 @@ function Hero() {
             className="object-cover object-[37%_70%] lg:object-[0%_30%]"
           />
         </div>
-        <div className="absolute inset-0 bg-atlas-800 opacity-45 mix-blend-color" />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/85 via-ink/60 to-ink/20 lg:bg-gradient-to-r lg:from-ink lg:via-ink/75 lg:to-ink/0" />
-        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-ink to-transparent" />
+        <div className="absolute inset-0 bg-atlas-800 opacity-50 mix-blend-color" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/60 to-ink/30 lg:bg-gradient-to-r lg:from-ink/95 lg:via-ink/70 lg:to-ink/5" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />
       </div>
 
-      <div className="container-x flex w-full flex-1 flex-col justify-center py-16">
-        <div className="max-w-3xl">
-          <Reveal trigger="load" as="p" className="flex items-center gap-3 text-sm font-medium text-gold-200">
-            <Image src="/atlas-star.png" alt="" width={56} height={56} priority className="size-7" />
-            Season 2 is now forming
+      <div className="container-x w-full pt-28 pb-20">
+        <h1 className="font-display text-[clamp(2.5rem,7.6vw,7rem)] leading-[1] tracking-[-0.05em] text-atlas-50">
+          <span className="sr-only">Project Atlas: </span>
+          <Reveal trigger="load" variant="blur" duration={1400} as="span" className="block">
+            From Montréal
           </Reveal>
-          <h1 className="font-display mt-7 text-[clamp(2.6rem,5.6vw,5rem)] leading-[1.04] text-atlas-200">
-            <Reveal trigger="load" delay={150} as="span" className="block text-balance">
-              <strong className="hero-strong">Canada&apos;s boldest student founders,</strong>
-            </Reveal>
-            <Reveal trigger="load" delay={300} as="span" className="block">
-              from Montréal to{" "}
-              <SlotMachine
-                className="text-gold-200"
-                cities={["Toronto", "New York", "London", "Tokyo", "Berlin", "Singapore", "Paris", "Seoul", "Austin", "San Francisco"]}
-              />
-              .
-            </Reveal>
-          </h1>
-          <Reveal trigger="load" delay={500} as="p" className="lede mt-7 max-w-xl text-atlas-100/75">
-            Each season, 15 founders live, build and meet investors together in a new city. Made in Montréal by{" "}
-            <span className="text-atlas-200">McGill Ventures</span>.
+          <Reveal trigger="load" variant="blur" duration={1400} delay={180} as="span" className="block">
+            to{" "}
+            <SlotMachine
+              className="text-atlas-300"
+              cities={["Toronto", "New York", "London", "Tokyo", "Berlin", "Singapore", "Paris", "Seoul", "Austin", "San Francisco"]}
+            />
+            .
           </Reveal>
-          <Reveal trigger="load" delay={650} className="mt-10 flex flex-wrap gap-3">
-            <Button href="#season-2">
-              See if you fit <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-            </Button>
-            <Button href="#route" variant="ghost">
-              See the route
-            </Button>
-          </Reveal>
-        </div>
+        </h1>
+        <Reveal trigger="load" delay={700} duration={1200} as="p" className="lede mt-8 max-w-md text-atlas-100/70">
+          <strong className="font-semibold text-atlas-50">Canada&apos;s boldest student founders</strong>, living and building together,
+          one city at a time.
+        </Reveal>
+        <Reveal trigger="load" delay={850} duration={1200} className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
+          <Button href="#season-2">
+            See if you fit <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+          </Button>
+          <a href="#route" className="group inline-flex items-center gap-2 text-sm font-medium text-atlas-100/75 transition-colors hover:text-white">
+            See the route
+            <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+          </a>
+        </Reveal>
       </div>
     </section>
   );
@@ -440,13 +436,13 @@ function Support() {
                       rel="noopener noreferrer"
                       className={cn(
                         "card-hover group flex items-center gap-4 rounded-xl border px-5 py-4",
-                        g.featured ? "border-gold-400/50 bg-gold-400/[0.07]" : "border-line bg-ink/40",
+                        g.featured ? "border-atlas-300/45 bg-atlas-500/10" : "border-line bg-ink/40",
                       )}
                     >
                       <span className="font-display w-20 shrink-0 text-xl">{g.amount}</span>
                       <span className="flex-1 text-sm text-muted">{g.impact}</span>
                       {g.featured && (
-                        <span className="rounded-md bg-gold-400/15 px-2 py-1 text-xs font-semibold whitespace-nowrap text-gold-200">
+                        <span className="rounded-md bg-atlas-500/20 px-2 py-1 text-xs font-semibold whitespace-nowrap text-atlas-100">
                           Most impact
                         </span>
                       )}
