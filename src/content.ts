@@ -1,0 +1,206 @@
+// Every editable word, logo and photo on the site lives here.
+// "[...]" marks placeholder copy waiting on real content.
+
+export const LINKS = {
+  ventures: "https://www.mcgillvc.ca",
+  donate: "https://wygo.world/projectatlas?donation_form=open",
+  email: "projectatlas.mvc@gmail.com",
+  interest: "mailto:projectatlas.mvc@gmail.com?subject=Atlas%20Season%202%20-%20I%20want%20in",
+  sponsor: "mailto:projectatlas.mvc@gmail.com?subject=Sponsoring%20Project%20Atlas",
+  instagram: "https://www.instagram.com/projectatlasmvc/",
+  linkedin: "https://www.linkedin.com/company/projectatlasmvc/",
+  x: "https://x.com/projectatlasmvc",
+};
+
+export const NAV = [
+  { label: "Why Atlas", href: "/#why" },
+  { label: "Season 2", href: "/#season-2" },
+  { label: "Season 1", href: "/#season-1" },
+  { label: "Stories", href: "/stories" },
+  { label: "Partners", href: "/#partners" },
+];
+
+export const HERO_PHOTOS = [
+  ["/photos/cohort-osler.jpg", "/photos/lounge.jpg", "/photos/general-magic-street.jpg", "/photos/team-dinner.jpg"],
+  ["/photos/crew-stairs.jpg", "/photos/cohort-nationgraph.jpg", "/photos/fireside.jpg", "/photos/kensington.jpg"],
+];
+
+export const PILLARS = [
+  {
+    title: "A cohort, not a crowd",
+    body: "Fifteen founders, picked for what they are already building. Small enough that everyone knows everyone by day two.",
+    photo: "/photos/cohort-nationgraph.jpg",
+  },
+  {
+    title: "A hacker house",
+    body: "We rent a house and live in it together. Shipping at 2am, demos over breakfast, the kind of room where ideas compound.",
+    photo: "/photos/lounge.jpg",
+  },
+  {
+    title: "Rooms you can't buy into",
+    body: "Closed-door firesides, firm visits and partner dinners, set up around three outcomes: getting hired, getting funded, finding partners.",
+    photo: "/photos/fireside.jpg",
+  },
+  {
+    title: "A fund behind it",
+    body: "Sponsors and donors cover the trip, so cost is never the reason a great founder stays home.",
+    photo: "/photos/team-dinner.jpg",
+  },
+];
+
+export const WHY_SF = {
+  title: "Why San Francisco",
+  lede: "Season 1 showed Toronto what Montreal builds. Season 2 goes where the stakes, the capital and the competition are highest.",
+  reasons: [
+    {
+      title: "The densest room in tech",
+      body: "More founders, investors and operators per block than anywhere else. One coffee can change a company.",
+    },
+    {
+      title: "Where the frontier is built",
+      body: "The AI labs and startups setting the pace are a short walk apart. We want our founders in those rooms, not reading about them.",
+    },
+    {
+      title: "Hackathon season",
+      body: "We time the trip around a major SF hackathon, so the cohort ships something in the city, not just listens.",
+    },
+    {
+      title: "Bring Montreal with us",
+      body: "Every visit shows the Valley what Montreal builds, and brings that network home for the next cohort.",
+    },
+  ],
+};
+
+export const SEASON_2 = {
+  city: "San Francisco",
+  when: "[Spring 2027, dates announced soon]",
+  anchor: "[Timed around a major SF hackathon, TBC]",
+  facts: [
+    { value: "15", label: "founders, capped" },
+    { value: "1", label: "house, shared" },
+    { value: "Pre-seed", label: "to seed stage" },
+  ],
+  fit: [
+    "You are building a company, not planning one.",
+    "You are at pre-seed or seed, or about to be.",
+    "You ship fast and can show us what you shipped.",
+    "You want to give back to the next cohort.",
+  ],
+  // Soft breakdown only. Leadership asked for no line-item financials.
+  support: [
+    { label: "The house", body: "A shared home for the whole cohort for the week." },
+    { label: "Getting there", body: "Flights and ground travel, so distance is not a filter." },
+    { label: "The programme", body: "Firesides, firm visits, dinners and the hackathon itself." },
+  ],
+};
+
+export const SEASON_1 = {
+  title: "Toronto, May 2026",
+  blurb:
+    "Twenty McGill builders took a bus to Toronto Tech Week. Seven days of private sessions, office visits and late dinners, and a group chat that is still going.",
+  stats: [
+    { value: "20", label: "students" },
+    { value: "7", label: "days" },
+    { value: "10+", label: "partner firms" },
+  ],
+  photos: [
+    { src: "/photos/cohort-osler.jpg", alt: "The Season 1 cohort at Osler", wide: true },
+    { src: "/photos/general-magic-sign.jpg", alt: "General Magic pop-up during Toronto Tech Week" },
+    { src: "/photos/what-vcs-want.jpg", alt: "A 'What VCs actually want' session" },
+    { src: "/photos/nationgraph-crowd.jpg", alt: "Cohort visit at NationGraph" },
+    { src: "/photos/crew-stairs.jpg", alt: "Cohort members on the steps outside" },
+    { src: "/photos/team-dinner.jpg", alt: "Cohort dinner", wide: true },
+    { src: "/photos/conversation.jpg", alt: "Founders in conversation" },
+    { src: "/photos/kensington.jpg", alt: "Walking through Kensington Market", wide: true },
+    { src: "/photos/mingle.jpg", alt: "Breakfast session with investors" },
+  ],
+};
+
+export type Story = {
+  slug: string;
+  name: string;
+  headline: string;
+  status: string;
+  body: string;
+  photo?: string;
+  featured?: boolean;
+};
+
+export const STORIES: Story[] = [
+  {
+    slug: "thai-frank-hackathon",
+    name: "Thai & Frank",
+    headline: "Top 2 at the largest collegiate hackathon in the world",
+    status: "[Hackathon name, year]",
+    body: "[Two Atlas alumni, one weekend, [N] teams. What they built, what they learned, and what Atlas had to do with it.]",
+    photo: "/photos/crew-stairs.jpg",
+    featured: true,
+  },
+  {
+    slug: "frank",
+    name: "Frank",
+    headline: "[Company name]",
+    status: "Raising",
+    body: "[One line on what the company does and the stage it is at.]",
+  },
+  {
+    slug: "jeboy",
+    name: "Jeboy",
+    headline: "[Company name]",
+    status: "Raising",
+    body: "[One line on what the company does and the stage it is at.]",
+  },
+  {
+    slug: "hoang",
+    name: "Hoang",
+    headline: "[Company name]",
+    status: "Raising",
+    body: "[One line on what the company does and the stage it is at.]",
+  },
+  {
+    slug: "karim",
+    name: "Karim",
+    headline: "[Company name]",
+    status: "Raising",
+    body: "[One line on what the company does and the stage it is at.]",
+  },
+  {
+    slug: "mohammed",
+    name: "Mohammed",
+    headline: "[Company name]",
+    status: "Raising",
+    body: "[One line on what the company does and the stage it is at.]",
+  },
+];
+
+export const SPONSORS = [
+  { name: "BDO", logo: "/logos/sponsors/bdo.png", href: "https://www.bdo.ca/" },
+  { name: "FoodHero", logo: "/logos/sponsors/foodhero.png", href: "https://www.foodhero.com/" },
+  { name: "Good Future", logo: "/logos/sponsors/goodfuture.png", href: "https://www.goodfuture.com/" },
+  { name: "Osler", logo: "/logos/sponsors/osler.png", href: "https://www.osler.com/en/" },
+  { name: "Planned", logo: "/logos/sponsors/planned.png", href: "https://planned.com/" },
+  { name: "Triptyq", logo: "/logos/sponsors/triptyq.png", href: "https://triptyq.vc/" },
+  { name: "Mondou", logo: "/logos/sponsors/mondou.png", href: "https://www.mondou.com/en-CA/home" },
+  { name: "ORT", logo: "/logos/sponsors/ort.png", href: "https://www.ort.org/" },
+];
+
+// Taken from the current project-atlas.ca partner wall. Confirm before launch.
+export const FIRMS = [
+  { name: "NationGraph", logo: "/logos/firms/nationgraph.png" },
+  { name: "Google", logo: "/logos/firms/google.png" },
+  { name: "Amazon", logo: "/logos/firms/amazon.png" },
+  { name: "Perplexity", logo: "/logos/firms/perplexity.png" },
+  { name: "Amplitude", logo: "/logos/firms/amplitude.png" },
+  { name: "Inovia Capital", logo: "/logos/firms/inovia.png" },
+  { name: "Brightspark", logo: "/logos/firms/brightspark.png" },
+  { name: "Boreal Ventures", logo: "/logos/firms/boreal.png" },
+  { name: "Luge Capital", logo: "/logos/firms/luge.png" },
+  { name: "Garage Capital", logo: "/logos/firms/garage_capital.png" },
+  { name: "White Star Capital", logo: "/logos/firms/white_star.png" },
+  { name: "Dorm Room Fund", logo: "/logos/firms/dorm_room.png" },
+  { name: "Investissement Québec", logo: "/logos/firms/investissement_quebec.png" },
+  { name: "National Bank", logo: "/logos/firms/national_bank.png" },
+  { name: "RBC", logo: "/logos/firms/rbc.png" },
+  { name: "Intact", logo: "/logos/firms/intact.png" },
+  { name: "McKinsey & Company", logo: "/logos/firms/mckinsey.png" },
+];
