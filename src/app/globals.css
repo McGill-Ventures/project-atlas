@@ -64,6 +64,7 @@
 @utility lede {
   font-size: 1.125rem;
   line-height: 1.65;
+  text-wrap: pretty;
   @media (min-width: 768px) {
     font-size: 1.25rem;
   }
@@ -366,14 +367,16 @@ body {
 }
 
 /* Hero slot reel: blurs while it spins, eases past and settles on the last city. */
+/* Lines sit 1.6em apart inside a 1.2em window, so a neighbour's descender (the g in Shanghai) never peeks in. */
 .slot-reel {
+  --slot-pitch: 1.6em;
   animation: slot-roll var(--reel-duration) var(--reel-ease) var(--reel-delay) both;
 }
 @keyframes slot-roll {
   0% { transform: translateY(0); filter: blur(0); }
   12% { filter: blur(2px); }
   75% { filter: blur(0.6px); }
-  100% { transform: translateY(calc(var(--slot-steps) * -1.2em)); filter: blur(0); }
+  100% { transform: translateY(calc(var(--slot-steps) * var(--slot-pitch) * -1)); filter: blur(0); }
 }
 
 /*
@@ -411,6 +414,6 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .slot-reel { animation: none !important; transform: translateY(calc(var(--slot-steps) * -1.2em)); }
+  .slot-reel { animation: none !important; transform: translateY(calc(var(--slot-steps) * var(--slot-pitch) * -1)); }
   .hero-reel { animation: none !important; transform: translateY(var(--reel-shift)); }
 }

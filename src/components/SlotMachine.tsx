@@ -7,11 +7,11 @@ import { cn } from "@/lib/utils";
 export function SlotMachine({ cities, className }: { cities: string[]; className?: string }) {
   const landing = cities[cities.length - 1];
   return (
-    <span className={cn("relative inline-flex h-[1.2em] overflow-hidden align-baseline", className)}>
+    <span className={cn("relative inline-flex h-[1.2em] align-baseline [clip-path:inset(-0.15em_-0.5em)]", className)}>
       <span className="sr-only">{landing}</span>
-      <span aria-hidden className="slot-reel flex flex-col" style={{ "--slot-steps": cities.length - 1 } as React.CSSProperties}>
+      <span aria-hidden className="slot-reel -mt-[0.2em] flex flex-col" style={{ "--slot-steps": cities.length - 1 } as React.CSSProperties}>
         {cities.map((c, i) => (
-          <span key={`${c}-${i}`} className="block h-[1.2em] leading-[1.2em] whitespace-nowrap">
+          <span key={`${c}-${i}`} className="block h-[1.6em] leading-[1.6em] whitespace-nowrap">
             {c}
           </span>
         ))}
