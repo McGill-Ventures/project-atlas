@@ -10,6 +10,7 @@ import { Marquee, Reveal, SplitText } from "@/components/motion";
 import {
   FIRMS,
   GIFTS,
+  HERO_CITIES,
   LINKS,
   OUTCOMES,
   PILLARS,
@@ -57,26 +58,47 @@ function Eyebrow({ children, light, className }: { children: React.ReactNode; li
   );
 }
 
-/** One statement over the bridge. The slot is the only flourish; everything else stays quiet. */
+/** One statement over a city reel that spins with the slot and lands on San Francisco. */
 function Hero() {
   return (
     <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden">
-      {/* The trip in one shot: Montréal first, then the Golden Gate sweeps in from the east as the slot lands. */}
-      <div aria-hidden className="absolute inset-0 -z-10">
+      {/*
+        The trip in one shot. Montréal holds, then a reel of tech cities spins upward in lockstep with the
+        headline's slot and lands on the Golden Gate. The extra San Francisco panel covers the reel's overshoot.
+      */}
+      <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
+        <div
+          className="hero-reel absolute inset-x-0 top-0"
+          style={
+            {
+              height: `${(HERO_CITIES.length + 1) * 100}%`,
+              "--reel-shift": `${(-(HERO_CITIES.length - 1) / (HERO_CITIES.length + 1)) * 100}%`,
+            } as React.CSSProperties
+          }
+        >
+          {[...HERO_CITIES, HERO_CITIES[HERO_CITIES.length - 1]].map((c, i) => {
+            const landing = i >= HERO_CITIES.length - 1;
+            return (
+              <div key={i} className="relative overflow-hidden" style={{ height: `${100 / (HERO_CITIES.length + 1)}%` }}>
+                <div className={cn("absolute inset-0", landing && "hero-zoom lg:right-auto lg:w-[140%]")}>
+                  <Image
+                    src={c.photo}
+                    alt=""
+                    fill
+                    priority={landing}
+                    loading={landing ? undefined : "eager"}
+                    sizes={landing ? "(min-width: 1024px) 140vw, 100vw" : "60vw"}
+                    quality={landing ? 75 : 55}
+                    className={cn("object-cover", landing && "lg:!object-[0%_30%]")}
+                    style={{ objectPosition: c.position }}
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
         <div className="hero-depart absolute inset-0">
           <Image src="/photos/montreal.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[55%_70%]" />
-        </div>
-        <div className="hero-arrive absolute inset-0">
-          <div className="hero-zoom absolute inset-0 lg:right-auto lg:w-[140%]">
-            <Image
-              src="/photos/golden-gate.jpg"
-              alt=""
-              fill
-              priority
-              sizes="(min-width: 1024px) 140vw, 100vw"
-              className="object-cover object-[37%_70%] lg:object-[0%_30%]"
-            />
-          </div>
         </div>
         <div className="absolute inset-0 bg-atlas-800 opacity-50 mix-blend-color" />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/60 to-ink/30 lg:bg-gradient-to-r lg:from-ink/95 lg:via-ink/70 lg:to-ink/5" />
@@ -91,10 +113,7 @@ function Hero() {
           </Reveal>
           <Reveal trigger="load" variant="blur" duration={1400} delay={180} as="span" className="block">
             to{" "}
-            <SlotMachine
-              className="text-atlas-300"
-              cities={["Toronto", "New York", "London", "Tokyo", "Berlin", "Singapore", "Paris", "Seoul", "Austin", "San Francisco"]}
-            />
+            <SlotMachine className="text-atlas-300" cities={HERO_CITIES.map((c) => c.city)} />
           </Reveal>
         </h1>
         <Reveal trigger="load" delay={700} duration={1200} as="p" className="lede mt-8 max-w-md text-atlas-100/70">

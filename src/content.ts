@@ -69,6 +69,20 @@ export const SEASONS: Season[] = [
   },
 ];
 
+// The hero reel: top tech cities, spun in sync with the headline, landing on San Francisco.
+// City photos are from Unsplash (credits in the README). The last entry is where the reel lands.
+export const HERO_CITIES = [
+  { city: "Toronto", photo: "/photos/toronto.jpg", position: "50% 35%" },
+  { city: "New York", photo: "/photos/cities/new-york.jpg", position: "50% 35%" },
+  { city: "London", photo: "/photos/cities/london.jpg", position: "50% 45%" },
+  { city: "Berlin", photo: "/photos/cities/berlin.jpg", position: "50% 40%" },
+  { city: "Tokyo", photo: "/photos/cities/tokyo.jpg", position: "60% 45%" },
+  { city: "Seoul", photo: "/photos/cities/seoul.jpg", position: "50% 45%" },
+  { city: "Singapore", photo: "/photos/cities/singapore.jpg", position: "50% 60%" },
+  { city: "Shanghai", photo: "/photos/cities/shanghai.jpg", position: "50% 60%" },
+  { city: "San Francisco", photo: "/photos/golden-gate.jpg", position: "37% 70%" },
+];
+
 export const PILLARS = [
   {
     photo: "/photos/cohort-nationgraph.jpg",

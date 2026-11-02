@@ -33,3 +33,17 @@ Open http://localhost:3000.
 - Headings use regular weight with tight tracking. Heavy weight is saved for the hero key phrase.
 - Buttons are square-cornered, not pills.
 - All motion stops under `prefers-reduced-motion`.
+
+## Photo credits
+
+Hero city reel photos are from Unsplash, under the Unsplash License:
+
+- New York: Neil Cooper (unsplash.com/photos/6d0AJwfpD1Y)
+- London: Charles Postiaux (unsplash.com/photos/Q6UehpkBSnQ)
+- Berlin: Christian Lue (unsplash.com/photos/mjYCTlJCY7E)
+- Tokyo: Marek Okon (unsplash.com/photos/3-esk8zPwPY)
+- Seoul: Mita 64 (unsplash.com/photos/RT3a2TK1RgY)
+- Singapore: Mike Enerio (unsplash.com/photos/7ryPpZK1qV8)
+- Shanghai: Michael Held (unsplash.com/photos/R73UAJIOF-I)
+
+Montréal, Toronto and the Golden Gate photos were supplied by the team.
