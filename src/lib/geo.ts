@@ -19,6 +19,7 @@ export function isLand(x: number, y: number) {
 export const home = [...CITY_XY.montreal];
 export const toronto = [...CITY_XY.toronto];
 export const sf = [...CITY_XY.sanFrancisco];
+export const newYork = [...CITY_XY.newYork];
 
 /** Point on a quadratic curve, in design-box coordinates. */
 const quad = (a: number[], c: number[], b: number[], t: number) => [

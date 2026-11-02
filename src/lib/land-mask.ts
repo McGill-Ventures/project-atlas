@@ -9,5 +9,6 @@ export const MASK = "AAAAEPz///////////n3/wMAAAAAfv//9+n//wMAAAAAAMBg/v/////////
 export const CITY_XY = {
   montreal: [751.5,177.6],
   toronto: [689.2,223.5],
+  newYork: [766.1,258.1],
   sanFrancisco: [135.6,291],
 } as const;

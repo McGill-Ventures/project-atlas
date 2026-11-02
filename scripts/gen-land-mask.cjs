@@ -44,6 +44,7 @@ export const MASK = "${Buffer.from(bits).toString("base64")}";
 export const CITY_XY = {
   montreal: [${pt(-73.57, 45.5)}],
   toronto: [${pt(-79.38, 43.65)}],
+  newYork: [${pt(-74.0, 40.71)}],
   sanFrancisco: [${pt(-122.42, 37.77)}],
 } as const;
 `;

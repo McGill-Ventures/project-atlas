@@ -28,8 +28,8 @@ export type Season = {
   city: string;
   /** What the split-flap board spells out. */
   board: string;
-  status: "Landed" | "Boarding" | "Announcing soon";
-  route: "rail" | "flight" | null;
+  status: "Landed" | "Boarding";
+  route: "rail" | "flight";
   when: string;
   ride: string;
   cohort: string;
@@ -57,17 +57,23 @@ export const SEASONS: Season[] = [
     ride: "Flight",
     cohort: "15 founders",
   },
-  {
-    season: "Season 3",
-    city: "Next city",
-    board: "???",
-    status: "Announcing soon",
-    route: null,
-    when: "[To be announced]",
-    ride: "To be decided",
-    cohort: "15 founders",
-  },
 ];
+
+// The hero reel's other cities, on the map. Distances are great-circle kilometres from Montréal.
+export const MAP_CITIES = {
+  newYork: { city: "New York", km: 530 },
+  // Off the map's edges, toward the Pacific and the Atlantic.
+  west: [
+    { city: "Tokyo", km: 10390 },
+    { city: "Seoul", km: 10550 },
+    { city: "Shanghai", km: 11350 },
+    { city: "Singapore", km: 14800 },
+  ],
+  east: [
+    { city: "London", km: 5220 },
+    { city: "Berlin", km: 6000 },
+  ],
+};
 
 // The hero reel: top tech cities, spun in sync with the headline, landing on San Francisco.
 // City photos are from Unsplash (credits in the README). The last entry is where the reel lands.
