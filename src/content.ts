@@ -24,7 +24,7 @@ export const NAV = [
 export type Ticket = {
   season: string;
   status: string;
-  mode: "plane" | "bus";
+  mode: "plane" | "train";
   from: { code: string; city: string };
   to: { code: string; city: string };
   details: { label: string; value: string }[];
@@ -35,7 +35,7 @@ export const TICKETS: Record<"season1" | "season2", Ticket> = {
     season: "Season 2",
     status: "Boarding now",
     mode: "plane",
-    from: { code: "YUL", city: "Montréal" },
+    from: { code: "YUL", city: "McGill, Montréal" },
     to: { code: "SFO", city: "San Francisco" },
     details: [
       { label: "Departs", value: "[Spring 2027]" },
@@ -46,12 +46,12 @@ export const TICKETS: Record<"season1" | "season2", Ticket> = {
   season1: {
     season: "Season 1",
     status: "Landed",
-    mode: "bus",
-    from: { code: "MTL", city: "Montréal" },
+    mode: "train",
+    from: { code: "MTL", city: "McGill, Montréal" },
     to: { code: "TOR", city: "Toronto" },
     details: [
       { label: "Dates", value: "May 24 to 30" },
-      { label: "Ride", value: "Bus from McGill" },
+      { label: "Ride", value: "Train from McGill" },
       { label: "Home", value: "Student dorms" },
     ],
   },
@@ -123,7 +123,7 @@ export const SEASON_1 = {
   city: "Toronto",
   date: "May 2026",
   blurb:
-    "Twenty McGill builders took a bus to Toronto Tech Week. Seven days of private sessions, office visits and late dinners, and a group chat that is still going.",
+    "Twenty McGill builders took the train from McGill to Toronto Tech Week. Seven days of private sessions, office visits and late dinners, and a group chat that is still going.",
   stats: [
     { value: "20", label: "students" },
     { value: "7", label: "days" },

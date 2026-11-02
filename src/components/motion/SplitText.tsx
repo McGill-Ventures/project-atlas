@@ -30,7 +30,7 @@ export function SplitText({
   stagger = 70,
   duration = 1000,
   accent,
-  accentClass = "text-atlas-300",
+  accentClass = "accent-sweep",
   className,
 }: Props) {
   const { ref, inView } = useInView<HTMLElement>();
@@ -55,11 +55,8 @@ export function SplitText({
       {text.split(" ").map((word, i) => (
         <span key={i} aria-hidden>
           <span className="split-word">
-            <span
-              className={cn("split-inner", accent?.includes(word.replace(/[.,!?]$/, "")) && accentClass)}
-              style={{ "--i": i } as CSSProperties}
-            >
-              {word}
+            <span className="split-inner" style={{ "--i": i } as CSSProperties}>
+              {accent?.includes(word.replace(/[.,!?]$/, "")) ? <span className={accentClass}>{word}</span> : word}
             </span>
           </span>{" "}
         </span>

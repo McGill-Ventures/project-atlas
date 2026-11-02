@@ -1,4 +1,4 @@
-import { Bus, Plane } from "lucide-react";
+import { Plane, TrainFront } from "lucide-react";
 import type { Ticket as TicketData } from "@/content";
 import { cn } from "@/lib/utils";
 
@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils";
  * Lays itself out from its own width (container queries), so it fits a full row or a narrow column.
  */
 export function Ticket({ ticket, className }: { ticket: TicketData; className?: string }) {
-  const Icon = ticket.mode === "bus" ? Bus : Plane;
   const landed = ticket.status === "Landed";
   return (
     <div className={cn("@container", className)}>
@@ -15,23 +14,19 @@ export function Ticket({ ticket, className }: { ticket: TicketData; className?: 
         <div
           className={cn(
             "flex items-center justify-between gap-4 px-6 py-4 @3xl:flex-col @3xl:items-start @3xl:justify-center @3xl:px-8",
-            landed ? "bg-white/[0.06]" : "bg-gradient-to-br from-atlas-500 to-fuchsia-600",
+            landed ? "bg-white/[0.06]" : "bg-gradient-to-br from-atlas-500 to-atlas-700",
           )}
         >
           <p className="font-display text-2xl leading-none whitespace-nowrap @3xl:text-3xl">{ticket.season}</p>
           <p className={cn("flex items-center gap-1.5 text-sm font-semibold", landed ? "text-subtle" : "text-white/85")}>
-            <span className={cn("size-1.5 rounded-full", landed ? "bg-white/40" : "animate-pulse bg-white")} />
+            <span className={cn("size-1.5 rounded-full", landed ? "bg-white/40" : "animate-pulse bg-gold-300 shadow-[0_0_8px_2px_rgba(251,211,141,0.6)]")} />
             {ticket.status}
           </p>
         </div>
 
         <div className="flex items-center justify-center gap-4 px-6 py-6 @lg:gap-6 @3xl:px-10">
           <City code={ticket.from.code} city={ticket.from.city} />
-          <div className="flex w-full max-w-60 min-w-16 items-center gap-2 text-atlas-300">
-            <span className="h-px flex-1 border-t border-dashed border-atlas-300/50" />
-            <Icon className="size-5 shrink-0" aria-label={ticket.mode === "bus" ? "by bus" : "by plane"} />
-            <span className="h-px flex-1 border-t border-dashed border-atlas-300/50" />
-          </div>
+          <Route mode={ticket.mode} />
           <City code={ticket.to.code} city={ticket.to.city} accent={!landed} align="right" />
         </div>
 
@@ -53,6 +48,29 @@ export function Ticket({ ticket, className }: { ticket: TicketData; className?: 
           ))}
         </dl>
       </div>
+    </div>
+  );
+}
+
+/** The leg between the two cities: rails and a rolling train, or a flight arc and a plane. */
+function Route({ mode }: { mode: TicketData["mode"] }) {
+  const train = mode === "train";
+  return (
+    <div role="img" aria-label={train ? "by train" : "by plane"} className="relative h-12 w-full max-w-64 min-w-20 text-atlas-300">
+      {train ? (
+        <div className="absolute inset-x-0 top-1/2 h-2.5 -translate-y-1/2 border-y border-atlas-300/60 bg-[repeating-linear-gradient(90deg,rgb(169_137_204/0.45)_0_2px,transparent_2px_10px)]" />
+      ) : (
+        <svg viewBox="0 0 200 48" preserveAspectRatio="none" className="absolute inset-0 size-full" aria-hidden>
+          <path d="M2 40 Q100 -8 198 40" fill="none" stroke="currentColor" strokeOpacity="0.55" strokeDasharray="4 6" vectorEffect="non-scaling-stroke" />
+        </svg>
+      )}
+      <span className="ticket-vehicle" style={{ "--lift": train ? "-62%" : "-150%" } as React.CSSProperties}>
+        {train ? (
+          <TrainFront className="size-6 rounded-sm bg-ink p-0.5 text-gold-300" />
+        ) : (
+          <Plane className="size-5 rotate-45 text-gold-300" />
+        )}
+      </span>
     </div>
   );
 }

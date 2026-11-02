@@ -24,6 +24,10 @@ Open http://localhost:3000.
 
 ## Design rules
 
-- Black, Atlas purple (`atlas-*` tokens in `src/app/globals.css`) and white.
-- Instrument Serif is only for the "Atlas" wordmark. Plus Jakarta Sans for headings, Manrope for body.
+- Colour split: about 60% ink, 30% Atlas violet (`atlas-*` tokens), 10% gold (`gold-*`).
+- Gold is the one warm accent, taken from the bridge photo's sunset. Use it only for giving and sponsoring, and for "live" signals. No other hues.
+- Text that needs emphasis uses `accent-sweep` (dark backgrounds) or `accent-sweep-light` (white panels). Inside headings it switches to the serif.
+- Photos get a violet tint (`bg-atlas-800 mix-blend-color`) so they share one palette.
+- Fonts: Instrument Serif for the "Atlas" wordmark and accent words, Plus Jakarta Sans for headings, Inter for body text.
 - Buttons are square-cornered, not pills.
+- All motion stops under `prefers-reduced-motion`.

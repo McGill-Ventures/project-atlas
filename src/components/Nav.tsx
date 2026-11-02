@@ -30,7 +30,7 @@ export function Nav() {
         href="/#season-2"
         className="group flex h-9 items-center justify-center gap-2 bg-gradient-to-r from-atlas-800 via-atlas-600 to-atlas-800 px-4 text-sm"
       >
-        <span className="size-1.5 rounded-full bg-fuchsia-300 shadow-[0_0_8px_2px_rgba(240,171,252,0.7)]" />
+        <span className="size-1.5 rounded-full animate-pulse bg-gold-300 shadow-[0_0_8px_2px_rgba(251,211,141,0.6)]" />
         <span>
           <span className="hidden sm:inline">Season 2 in San Francisco is forming now. </span>
           <span className="sm:hidden">Season 2 is forming now. </span>
@@ -56,9 +56,9 @@ export function Nav() {
           </a>
         </nav>
         <div className="flex items-center gap-2">
-          <SponsorButton href="/#support" className="hidden px-4 py-2 sm:inline-flex" />
-          <SponsorButton href="/#support" iconOnly className="sm:hidden" />
-          <Button href="/#season-2" className="px-4 py-2">
+          <SponsorButton href="/#support" className="hidden h-11 px-4 py-0 sm:inline-flex" />
+          <SponsorButton href="/#support" iconOnly className="size-11 sm:hidden" />
+          <Button href="/#season-2" className="h-11 px-4 py-0">
             I want in
           </Button>
           <button
@@ -66,7 +66,7 @@ export function Nav() {
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
-            className="grid size-10 place-items-center rounded-lg border border-white/15 lg:hidden"
+            className="grid size-11 place-items-center rounded-lg border border-white/15 lg:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>

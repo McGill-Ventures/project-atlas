@@ -9,7 +9,7 @@ const VARIANT = {
   dark: "bg-ink text-white hover:bg-atlas-800",
   // The one warm, glowing button on the site, kept for giving and sponsoring.
   sponsor:
-    "sponsor-sheen bg-gradient-to-r from-atlas-500 via-fuchsia-500 to-atlas-500 text-white shadow-[0_8px_28px_-8px_rgba(217,70,239,0.7)] hover:shadow-[0_10px_40px_-6px_rgba(217,70,239,0.9)]",
+    "sponsor-sheen bg-gradient-to-r from-gold-400 via-gold-200 to-gold-400 text-ink shadow-[0_8px_28px_-10px_rgba(245,185,113,0.75)] hover:shadow-[0_10px_40px_-8px_rgba(245,185,113,0.95)]",
 };
 
 type Props = {

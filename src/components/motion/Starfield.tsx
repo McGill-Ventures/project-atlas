@@ -49,7 +49,7 @@ function StillStars({ count }: { count: number }) {
           cx={`${star.x}%`}
           cy={`${star.y}%`}
           r={star.r}
-          fill={star.lilac ? "#d8b4fe" : "#fff"}
+          fill={star.lilac ? "#d5c4ec" : "#fff"}
           opacity={star.opacity}
         />
       ))}

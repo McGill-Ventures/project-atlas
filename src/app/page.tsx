@@ -113,7 +113,7 @@ function Hero() {
 }
 
 function Em({ children, light }: { children: React.ReactNode; light?: boolean }) {
-  return <span className={light ? "text-atlas-600" : "text-atlas-300"}>{children}</span>;
+  return <span className={light ? "accent-sweep-light" : "accent-sweep"}>{children}</span>;
 }
 
 function Why() {
@@ -147,6 +147,7 @@ function Why() {
                 sizes="(min-width: 768px) 22vw, 100vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-[1.05]"
               />
+              <div aria-hidden className="absolute inset-0 bg-atlas-800 opacity-25 mix-blend-color transition-opacity duration-500 group-hover:opacity-0" />
             </div>
             <div className="flex flex-col justify-center p-6 sm:p-7">
               <h3 className="font-display text-xl">{p.title}</h3>
@@ -257,7 +258,7 @@ function Season1() {
           <Reveal variant="clip" className="overflow-hidden rounded-card">
             <div className="relative aspect-[4/5]">
               <Image src="/photos/toronto.jpg" alt="Toronto skyline with the CN Tower" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover object-[50%_35%]" />
-              <div aria-hidden className="absolute inset-0 bg-atlas-800 opacity-30 mix-blend-color" />
+              <div aria-hidden className="absolute inset-0 bg-atlas-800 opacity-45 mix-blend-color" />
               <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink to-transparent" />
             </div>
           </Reveal>
@@ -275,6 +276,7 @@ function Season1() {
                 sizes={p.wide ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"}
                 className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
               />
+              <div aria-hidden className="absolute inset-0 bg-atlas-800 opacity-25 mix-blend-color transition-opacity duration-500 group-hover:opacity-0" />
             </div>
           </Reveal>
         ))}
@@ -410,13 +412,13 @@ function Support() {
                       rel="noopener noreferrer"
                       className={cn(
                         "card-hover group flex items-center gap-4 rounded-xl border px-5 py-4",
-                        g.featured ? "border-fuchsia-400/50 bg-fuchsia-500/10" : "border-line bg-ink/40",
+                        g.featured ? "border-gold-400/50 bg-gold-400/[0.07]" : "border-line bg-ink/40",
                       )}
                     >
                       <span className="font-display w-20 shrink-0 text-xl">{g.amount}</span>
                       <span className="flex-1 text-sm text-muted">{g.impact}</span>
                       {g.featured && (
-                        <span className="hidden rounded-md bg-fuchsia-500/20 px-2 py-1 text-xs font-semibold text-fuchsia-200 sm:inline">
+                        <span className="rounded-md bg-gold-400/15 px-2 py-1 text-xs font-semibold whitespace-nowrap text-gold-200">
                           Most impact
                         </span>
                       )}
@@ -449,7 +451,7 @@ function Support() {
                   key={t.name}
                   className={cn(
                     "rounded-xl border p-5",
-                    t.featured ? "border-atlas-300/50 bg-gradient-to-br from-atlas-500/20 to-fuchsia-500/10" : "border-line bg-ink/40",
+                    t.featured ? "border-atlas-300/50 bg-gradient-to-br from-atlas-500/25 to-atlas-800/20" : "border-line bg-ink/40",
                   )}
                 >
                   <div className="flex items-center justify-between gap-3">

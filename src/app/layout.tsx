@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Manrope, Plus_Jakarta_Sans } from "next/font/google";
+import { Instrument_Serif, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const manrope = Manrope({ subsets: ["latin"], display: "swap", variable: "--font-manrope" });
+const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], display: "swap", variable: "--font-jakarta" });
 const instrument = Instrument_Serif({
   subsets: ["latin"],
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${manrope.variable} ${jakarta.variable} ${instrument.variable}`}>
+    <html lang="en" className={`${inter.variable} ${jakarta.variable} ${instrument.variable}`}>
       <body>{children}</body>
     </html>
   );

@@ -83,7 +83,7 @@ export function StarfieldLive({ count, speed, comets }: Props) {
             value: count,
             density: { enable: true, width: 1440, height: 900 },
           },
-          color: { value: ["#ffffff", "#ffffff", "#d8b4fe"] },
+          color: { value: ["#ffffff", "#ffffff", "#d5c4ec"] },
           shape: { type: "circle" },
           size: { value: { min: 0.4, max: 1.8 } },
           opacity: {

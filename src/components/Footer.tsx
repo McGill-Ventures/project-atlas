@@ -17,7 +17,7 @@ export function Footer() {
           <Logo />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-subtle">
             A cohort, a hacker house and a fund for Canada&apos;s most ambitious student founders. A{" "}
-            <span className="text-atlas-300">McGill Ventures</span> project.
+            <span className="accent-sweep">McGill Ventures</span> project.
           </p>
           <a
             href={`mailto:${LINKS.email}`}
@@ -26,21 +26,21 @@ export function Footer() {
             {LINKS.email}
           </a>
         </div>
-        <nav className="flex flex-col gap-2.5 text-sm text-muted">
+        <nav className="flex flex-col text-sm text-muted">
           {NAV.map((l) => (
-            <Link key={l.href} href={l.href} className="hover:text-white">
+            <Link key={l.href} href={l.href} className="py-1.5 hover:text-white">
               {l.label}
             </Link>
           ))}
         </nav>
-        <div className="flex flex-col gap-2.5 text-sm text-muted">
+        <div className="flex flex-col text-sm text-muted">
           {[...SOCIALS, { label: "McGill Ventures", href: LINKS.ventures }].map((s) => (
             <a
               key={s.label}
               href={s.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 hover:text-white"
+              className="inline-flex items-center gap-1 py-1.5 hover:text-white"
             >
               {s.label} <ArrowUpRight className="size-3.5" />
             </a>
