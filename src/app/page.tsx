@@ -1,12 +1,11 @@
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Check, HandCoins, House, KeyRound, Plane, Users } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Plane } from "lucide-react";
 import { Button } from "@/components/Button";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { StoryCard } from "@/components/StoryCard";
 import { Marquee, Reveal, SplitText, Starfield } from "@/components/motion";
 import {
-  COMMUNITY_PHOTOS,
   FIRMS,
   LINKS,
   PASS,
@@ -25,7 +24,6 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Tagline />
         <Why />
         <WhySF />
         <Season2 />
@@ -83,7 +81,7 @@ function Hero() {
             </span>
           </h1>
           <Reveal trigger="load" delay={700} as="p" className="lede mt-6 max-w-xl text-muted">
-            A cohort, a hacker house and a fund, run by McGill Ventures. Next stop: San Francisco.
+            A cohort, a hacker house and a fund, run by <Em>McGill Ventures</Em>. Next stop: <Em>San Francisco</Em>.
           </Reveal>
           <Reveal trigger="load" delay={850} className="mt-9 flex flex-wrap gap-3">
             <Button href="#season-2">
@@ -140,71 +138,49 @@ function BoardingPass() {
   );
 }
 
-function Tagline() {
-  const lines = ["Montreal builds different", "It's time the rest of the world knows it"];
-  return (
-    <div className="border-y border-line bg-atlas-900/50 py-5">
-      <Marquee duration={45} gap="0">
-        {[0, 1, 2].map((i) => (
-          <span key={i} className="flex items-center">
-            {lines.map((l) => (
-              <span key={l} className="font-display flex items-center text-lg whitespace-nowrap text-muted">
-                {l}
-                <Image src="/atlas-star.png" alt="" width={22} height={22} className="mx-8" />
-              </span>
-            ))}
-          </span>
-        ))}
-      </Marquee>
-    </div>
-  );
+function Em({ children, light }: { children: React.ReactNode; light?: boolean }) {
+  return <span className={light ? "text-atlas-600" : "text-atlas-300"}>{children}</span>;
 }
-
-const PILLAR_ICONS = { users: Users, house: House, key: KeyRound, fund: HandCoins };
 
 function Why() {
   return (
-    <section id="why" className="section-y container-x grid gap-16 lg:grid-cols-[1fr_0.85fr] lg:gap-20">
-      <div>
-        <Eyebrow>Why Atlas</Eyebrow>
-        <h2 className="heading-2">
-          <SplitText text="More than a trip to San Francisco." />
-        </h2>
-        <p className="lede mt-6 text-muted">
+    <section id="why" className="section-y container-x">
+      <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
+        <div>
+          <Eyebrow>Why Atlas</Eyebrow>
+          <h2 className="heading-2">
+            <SplitText text="More than a trip to San Francisco." accent={["San", "Francisco"]} />
+          </h2>
+        </div>
+        <p className="lede text-muted lg:pb-2">
           Most programmes fly you somewhere and hand you a lanyard. Atlas is built around the people you go with: who you
           live with, who you build next to, and who picks up the phone a year later.
         </p>
-        <ul className="mt-12 divide-y divide-line border-y border-line">
-          {PILLARS.map((p, i) => {
-            const Icon = PILLAR_ICONS[p.icon];
-            return (
-              <Reveal key={p.title} as="li" delay={i * 90} className="flex gap-5 py-6">
-                <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-atlas-500/15 text-atlas-300">
-                  <Icon className="size-5" />
-                </span>
-                <div>
-                  <h3 className="font-display text-xl">{p.title}</h3>
-                  <p className="mt-1.5 text-muted">{p.body}</p>
-                </div>
-              </Reveal>
-            );
-          })}
-        </ul>
       </div>
-
-      <div className="relative h-[34rem] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,#000_12%,#000_88%,transparent)] lg:sticky lg:top-24 lg:h-[calc(100svh-8rem)]">
-        <div className="flex h-full justify-center gap-3">
-          {COMMUNITY_PHOTOS.map((col, i) => (
-            <Marquee key={i} direction={i ? "down" : "up"} duration={i ? 60 : 52} gap="0.75rem" pauseOnHover={false} className="h-full w-1/2">
-              {col.map((src) => (
-                <div key={src} className="relative aspect-[4/5] w-full overflow-hidden rounded-card">
-                  <Image src={src} alt="" fill sizes="(min-width: 1024px) 280px, 50vw" className="object-cover" />
-                </div>
-              ))}
-            </Marquee>
-          ))}
-        </div>
-      </div>
+      <ul className="mt-14 grid gap-4 md:grid-cols-2">
+        {PILLARS.map((p, i) => (
+          <Reveal
+            key={p.title}
+            as="li"
+            delay={(i % 2) * 110}
+            className="card-hover group grid overflow-hidden rounded-card border border-line bg-surface sm:grid-cols-[0.9fr_1fr]"
+          >
+            <div className="relative aspect-[16/10] overflow-hidden sm:aspect-auto sm:min-h-56">
+              <Image
+                src={p.photo}
+                alt=""
+                fill
+                sizes="(min-width: 768px) 22vw, 100vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+              />
+            </div>
+            <div className="flex flex-col justify-center p-6 sm:p-7">
+              <h3 className="font-display text-xl">{p.title}</h3>
+              <p className="mt-2 text-muted">{p.body}</p>
+            </div>
+          </Reveal>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -218,7 +194,7 @@ function WhySF() {
           <div>
             <Eyebrow>Next stop</Eyebrow>
             <h2 className="heading-2">
-              <SplitText text={WHY_SF.title} />
+              <SplitText text={WHY_SF.title} accent={["San", "Francisco"]} />
             </h2>
           </div>
           <p className="lede text-muted lg:pb-2">{WHY_SF.lede}</p>
@@ -242,7 +218,9 @@ function Season2() {
       <div className="section-y container-x grid gap-14 lg:grid-cols-2 lg:gap-20">
         <div>
           <Eyebrow light>Season 2 in San Francisco</Eyebrow>
-          <h2 className="heading-2">We&apos;re not asking you to apply. We&apos;re looking for a fit.</h2>
+          <h2 className="heading-2">
+            We&apos;re not asking you to apply. We&apos;re looking for a <Em light>fit.</Em>
+          </h2>
           <p className="lede mt-6 text-ink-muted">{SEASON_2.when}</p>
           <ul className="mt-10 space-y-4">
             {SEASON_2.fit.map((f, i) => (
@@ -287,7 +265,9 @@ function Season1() {
       <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
         <div className="max-w-2xl">
           <Eyebrow>Season 1 in Toronto</Eyebrow>
-          <h2 className="heading-2">{SEASON_1.title}</h2>
+          <h2 className="heading-2">
+            <Em>{SEASON_1.city}</Em>, {SEASON_1.date}
+          </h2>
           <p className="lede mt-6 text-muted">{SEASON_1.blurb}</p>
         </div>
         <dl className="flex gap-10">
@@ -328,7 +308,7 @@ function Stories() {
           <div className="max-w-2xl">
             <Eyebrow>Stories</Eyebrow>
             <h2 className="heading-2">
-              <SplitText text="The trip ends. The momentum doesn't." />
+              <SplitText text="The trip ends. The momentum doesn't." accent={["momentum"]} />
             </h2>
           </div>
           <Button href="/stories" variant="ghost" className="self-start md:self-auto">
@@ -393,7 +373,9 @@ function Support() {
       <div className="section-y container-x relative">
         <div className="mx-auto max-w-2xl text-center">
           <Eyebrow className="justify-center">Back Atlas</Eyebrow>
-          <h2 className="heading-2">Fund the next founder&apos;s first big room.</h2>
+          <h2 className="heading-2">
+            Fund the next founder&apos;s <Em>first big room.</Em>
+          </h2>
           <p className="lede mt-6 text-muted">Atlas is free for the cohort. Sponsors and donors cover the house, the flights and the programme.</p>
         </div>
         <div className="mx-auto mt-14 grid max-w-4xl gap-4 md:grid-cols-2">
@@ -428,7 +410,9 @@ function Ventures() {
         <div className="section-y container-x">
           <div className="max-w-xl">
             <Image src="/ventures/mvc-logo-white.png" alt="McGill Ventures" width={180} height={60} className="h-12 w-auto" />
-            <h2 className="font-display mt-8 text-[clamp(2rem,4vw,3.25rem)] leading-[1.05] text-balance">Atlas is a McGill Ventures project.</h2>
+            <h2 className="font-display mt-8 text-[clamp(2rem,4vw,3.25rem)] leading-[1.05] text-balance">
+              Atlas is a <Em>McGill Ventures</Em> project.
+            </h2>
             <p className="lede mt-5 text-muted">
               McGill Ventures is Montreal&apos;s student-run venture capital organization. Analyst programmes, a student
               fund, pitch competitions and events that connect students with the startup ecosystem all year round.

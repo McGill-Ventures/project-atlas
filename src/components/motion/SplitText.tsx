@@ -15,6 +15,9 @@ type Props = {
   stagger?: number;
   /** Milliseconds per word. */
   duration?: number;
+  /** Words to colour with `accentClass`, matched ignoring trailing punctuation. */
+  accent?: string[];
+  accentClass?: string;
   className?: string;
 };
 
@@ -26,6 +29,8 @@ export function SplitText({
   delay = 0,
   stagger = 70,
   duration = 1000,
+  accent,
+  accentClass = "text-atlas-300",
   className,
 }: Props) {
   const { ref, inView } = useInView<HTMLElement>();
@@ -50,7 +55,10 @@ export function SplitText({
       {text.split(" ").map((word, i) => (
         <span key={i} aria-hidden>
           <span className="split-word">
-            <span className="split-inner" style={{ "--i": i } as CSSProperties}>
+            <span
+              className={cn("split-inner", accent?.includes(word.replace(/[.,!?]$/, "")) && accentClass)}
+              style={{ "--i": i } as CSSProperties}
+            >
               {word}
             </span>
           </span>{" "}

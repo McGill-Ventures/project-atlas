@@ -16,8 +16,8 @@ export function Footer() {
         <div>
           <Logo />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-subtle">
-            A cohort, a hacker house and a fund for Canada&apos;s most ambitious student founders. A McGill Ventures
-            project.
+            A cohort, a hacker house and a fund for Canada&apos;s most ambitious student founders. A{" "}
+            <span className="text-atlas-300">McGill Ventures</span> project.
           </p>
           <a
             href={`mailto:${LINKS.email}`}

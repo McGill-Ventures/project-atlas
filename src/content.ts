@@ -31,29 +31,24 @@ export const PASS = {
   ],
 };
 
-export const COMMUNITY_PHOTOS = [
-  ["/photos/cohort-osler.jpg", "/photos/lounge.jpg", "/photos/general-magic-street.jpg", "/photos/team-dinner.jpg"],
-  ["/photos/crew-stairs.jpg", "/photos/cohort-nationgraph.jpg", "/photos/fireside.jpg", "/photos/kensington.jpg"],
-];
-
 export const PILLARS = [
   {
-    icon: "users",
+    photo: "/photos/cohort-nationgraph.jpg",
     title: "A cohort, not a crowd",
     body: "Fifteen founders, picked for what they are already building. Small enough that everyone knows everyone by day two.",
   },
   {
-    icon: "house",
+    photo: "/photos/lounge.jpg",
     title: "A hacker house",
     body: "We rent a house and live in it together. Shipping at 2am, demos over breakfast, the kind of room where ideas compound.",
   },
   {
-    icon: "key",
+    photo: "/photos/fireside.jpg",
     title: "Rooms you can't buy into",
     body: "Closed-door firesides, firm visits and partner dinners, set up around three outcomes: getting hired, getting funded, finding partners.",
   },
   {
-    icon: "fund",
+    photo: "/photos/team-dinner.jpg",
     title: "A fund behind it",
     body: "Sponsors and donors cover the trip, so cost is never the reason a great founder stays home.",
   },
@@ -99,7 +94,8 @@ export const SEASON_2 = {
 };
 
 export const SEASON_1 = {
-  title: "Toronto, May 2026",
+  city: "Toronto",
+  date: "May 2026",
   blurb:
     "Twenty McGill builders took a bus to Toronto Tech Week. Seven days of private sessions, office visits and late dinners, and a group chat that is still going.",
   stats: [

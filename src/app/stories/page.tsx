@@ -25,7 +25,7 @@ export default function StoriesPage() {
         <section className="relative mx-auto max-w-7xl px-4 pt-20 pb-12 sm:px-6 md:pt-28">
           <p className="mb-4 text-sm font-semibold text-atlas-300">Stories</p>
           <h1 className="font-display max-w-4xl text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.98] text-balance">
-            <SplitText text="Where Atlas alumni ended up." trigger="load" />
+            <SplitText text="Where Atlas alumni ended up." trigger="load" accent={["Atlas"]} />
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-muted">
             Atlas is one week. What happens after is the point. Hackathon podiums, new companies, first rounds: here
