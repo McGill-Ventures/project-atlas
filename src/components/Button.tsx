@@ -1,42 +1,84 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ArrowRight, ArrowUpRight, Heart } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+/*
+ * One button system. The icon comes from where the button goes, so it always tells the truth:
+ * → stays on the site, ↗ leaves it (new tab or email app), ♥ means giving.
+ */
 const VARIANT = {
-  solid: "bg-white text-ink hover:bg-atlas-100",
-  ghost: "border border-white/25 text-white hover:border-white hover:bg-white/5",
-  purple: "bg-atlas-500 text-white hover:bg-atlas-400",
-  dark: "bg-ink text-white hover:bg-atlas-800",
-  // The one warm, glowing button on the site, kept for giving and sponsoring.
-  sponsor:
-    "sponsor-sheen bg-gradient-to-r from-gold-400 via-gold-200 to-gold-400 text-ink shadow-[0_8px_28px_-10px_rgba(245,185,113,0.75)] hover:shadow-[0_10px_40px_-8px_rgba(245,185,113,0.95)]",
+  primary: "bg-atlas-50 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] hover:bg-white",
+  secondary: "border border-white/15 bg-white/[0.06] text-atlas-50 backdrop-blur-md hover:border-white/25 hover:bg-white/[0.1]",
+  // Gold is reserved for giving.
+  giving: "bg-gold-300 text-ink shadow-[0_8px_24px_-12px_rgba(245,185,113,0.8)] hover:bg-gold-200",
+  inverse: "bg-ink text-white hover:bg-atlas-900",
+  link: "text-atlas-100/80 hover:text-white",
+};
+
+// The small square that holds the arrow, filling in on hover.
+const CHIP = {
+  primary: "bg-ink/[0.07] group-hover:bg-ink group-hover:text-white",
+  secondary: "bg-white/10 group-hover:bg-white group-hover:text-ink",
+  inverse: "bg-white/10 group-hover:bg-white group-hover:text-ink",
 };
 
 type Props = {
   href: string;
   children: ReactNode;
   variant?: keyof typeof VARIANT;
+  size?: "md" | "sm";
+  /** Stretch to the container's width. */
+  full?: boolean;
+  /** Show only the icon, keeping the label for screen readers. */
+  iconOnly?: boolean;
   className?: string;
 };
 
-export function Button({ href, children, variant = "solid", className }: Props) {
-  const external = /^(https?:|mailto:)/.test(href);
+export function Button({ href, children, variant = "primary", size = "md", full, iconOnly, className }: Props) {
+  const leaves = /^(https?:|mailto:)/.test(href);
+  const Arrow = leaves ? ArrowUpRight : ArrowRight;
+  const giving = variant === "giving";
+  const link = variant === "link";
+
   const cls = cn(
-    "group inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-[0.95rem] font-semibold transition-[color,background-color,border-color,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-atlas-300",
+    "group inline-flex shrink-0 items-center rounded-[10px] font-medium tracking-[-0.01em] whitespace-nowrap transition-[background-color,border-color,color,box-shadow,transform] duration-300 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-atlas-300",
     VARIANT[variant],
+    link
+      ? "gap-2 text-[0.95rem]"
+      : cn(size === "md" ? "h-11 text-[0.95rem]" : "h-10 text-sm", iconOnly ? (size === "md" ? "w-11" : "w-10") : giving ? "gap-2 px-5" : "gap-3 pr-2 pl-5"),
+    iconOnly ? "justify-center" : full ? (giving ? "w-full justify-center" : "w-full justify-between") : "justify-center",
     className,
   );
-  if (external) {
+
+  const arrowMotion = leaves ? "group-hover:translate-x-px group-hover:-translate-y-px" : "group-hover:translate-x-0.5";
+  const content = (
+    <>
+      {giving && <Heart aria-hidden className="heartbeat size-4 shrink-0 fill-atlas-700 text-atlas-700" />}
+      {iconOnly ? <span className="sr-only">{children}</span> : children}
+      {!giving && !iconOnly &&
+        (link ? (
+          <Arrow aria-hidden className={cn("size-4 transition-transform duration-300", arrowMotion)} />
+        ) : (
+          <span aria-hidden className={cn("grid size-7 place-items-center rounded-md transition-colors duration-300", CHIP[variant as keyof typeof CHIP])}>
+            <Arrow className={cn("size-3.5 transition-transform duration-300", arrowMotion)} />
+          </span>
+        ))}
+    </>
+  );
+
+  if (leaves) {
     const newTab = href.startsWith("http");
     return (
       <a href={href} className={cls} {...(newTab && { target: "_blank", rel: "noopener noreferrer" })}>
-        {children}
+        {content}
+        {newTab && <span className="sr-only"> (opens in a new tab)</span>}
       </a>
     );
   }
   return (
     <Link href={href} className={cls}>
-      {children}
+      {content}
     </Link>
   );
 }

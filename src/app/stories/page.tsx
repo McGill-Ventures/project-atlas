@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/Button";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
@@ -47,8 +46,8 @@ export default function StoriesPage() {
                   Season 2 is 15 founders in San Francisco. If you are building, we want to hear about it.
                 </p>
               </div>
-              <Button href="/#season-2" variant="ghost" className="self-start">
-                See if you fit <ArrowRight className="size-4" />
+              <Button href="/#season-2" variant="secondary" className="self-start">
+                Join Season 2
               </Button>
             </article>
           </div>

@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { LINKS, NAV } from "@/content";
 import { Button } from "./Button";
-import { SponsorButton } from "./SponsorButton";
 import { cn } from "@/lib/utils";
 
 export function Logo() {
@@ -58,17 +57,22 @@ export function Nav() {
           </a>
         </nav>
         <div className="flex items-center gap-2">
-          <SponsorButton href="/#support" className="hidden h-11 px-4 py-0 sm:inline-flex" />
-          <SponsorButton href="/#support" iconOnly className="size-11 sm:hidden" />
-          <Button href="/#season-2" variant="ghost" className="h-11 px-4 py-0">
-            I want in
+          <Button href="/#support" variant="giving" className="max-sm:hidden">
+            Support
+          </Button>
+          <Button href="/#support" variant="giving" iconOnly className="sm:hidden">
+            Support Atlas
+          </Button>
+          <Button href="/#season-2" variant="secondary">
+            <span className="sm:hidden">Join</span>
+            <span className="max-sm:hidden">Join Season 2</span>
           </Button>
           <button
             type="button"
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
-            className="grid size-11 place-items-center rounded-lg border border-white/15 lg:hidden"
+            className="grid size-11 place-items-center rounded-[10px] border border-white/15 bg-white/[0.06] lg:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -76,7 +80,7 @@ export function Nav() {
       </div>
       {open && (
         <nav className="border-t border-line px-4 pb-6 lg:hidden">
-          {[...NAV, { label: "Sponsor or donate", href: "/#support" }].map((l) => (
+          {[...NAV, { label: "Support Atlas", href: "/#support" }].map((l) => (
             <Link
               key={l.href}
               href={l.href}

@@ -17,7 +17,7 @@ const COLUMNS = [
     title: "Contact",
     links: [
       { label: LINKS.email, href: `mailto:${LINKS.email}`, external: false },
-      { label: "Sponsor or donate", href: "/#support", external: false },
+      { label: "Support Atlas", href: "/#support", external: false },
       { label: "McGill Ventures", href: LINKS.ventures, external: true },
     ],
   },

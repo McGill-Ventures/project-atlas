@@ -1,7 +1,6 @@
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Check, ShieldCheck, TrainFront } from "lucide-react";
+import { ArrowUpRight, Check, ShieldCheck, TrainFront } from "lucide-react";
 import { Button } from "@/components/Button";
-import { SponsorButton } from "@/components/SponsorButton";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { StoryCard } from "@/components/StoryCard";
@@ -99,13 +98,10 @@ function Hero() {
           one city at a time.
         </Reveal>
         <Reveal trigger="load" delay={850} duration={1200} className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
-          <Button href="#season-2">
-            See if you fit <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+          <Button href="#season-2">Join Season 2</Button>
+          <Button href="#why" variant="link">
+            What is Atlas?
           </Button>
-          <a href="#route" className="group inline-flex items-center gap-2 text-sm font-medium text-atlas-100/75 transition-colors hover:text-white">
-            See the route
-            <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-          </a>
         </Reveal>
       </div>
     </section>
@@ -229,8 +225,8 @@ function Season2() {
               </Reveal>
             ))}
           </ul>
-          <Button href={LINKS.interest} variant="dark" className="mt-12">
-            Tell us what you&apos;re building <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+          <Button href={LINKS.interest} variant="inverse" className="mt-12">
+            Send us your startup
           </Button>
         </div>
         <div className="flex flex-col gap-4">
@@ -341,8 +337,8 @@ function Stories() {
               <SplitText text="The trip ends. The momentum doesn't." accent={["momentum"]} />
             </h2>
           </div>
-          <Button href="/stories" variant="ghost" className="self-start md:self-auto">
-            All stories <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+          <Button href="/stories" variant="secondary" className="self-start md:self-auto">
+            All stories
           </Button>
         </div>
         <dl className="mt-14 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-3">
@@ -451,9 +447,9 @@ function Support() {
                   </li>
                 ))}
               </ul>
-              <SponsorButton href={LINKS.donate} className="mt-6 w-full py-3.5 text-base">
-                Give any amount
-              </SponsorButton>
+              <Button href={LINKS.donate} variant="giving" full className="mt-6">
+                Donate any amount
+              </Button>
               <ul className="mt-6 space-y-2 text-sm text-subtle">
                 {TRUST.map((t) => (
                   <li key={t} className="flex gap-2.5">
@@ -504,9 +500,9 @@ function Support() {
                 ))}
               </ul>
             </div>
-            <SponsorButton href={LINKS.sponsor} className="mt-auto w-full py-3.5 text-base lg:mt-6">
-              Become a sponsor
-            </SponsorButton>
+            <Button href={LINKS.sponsor} variant="secondary" full className="mt-auto lg:mt-6">
+              Talk to us about sponsoring
+            </Button>
           </div>
         </div>
       </div>
@@ -531,7 +527,7 @@ function Ventures() {
               fund, pitch competitions and events that connect students with the startup ecosystem all year round.
             </p>
             <Button href={LINKS.ventures} className="mt-9">
-              Visit McGill Ventures <ArrowUpRight className="size-4" />
+              Visit McGill Ventures
             </Button>
           </div>
         </div>
@@ -553,10 +549,10 @@ function Closing() {
         </h2>
         <p className="lede mx-auto mt-6 max-w-xl text-muted">Founders, tell us what you&apos;re shipping. Backers, help us get them there.</p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <Button href={LINKS.interest}>
-            I want in <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+          <Button href="#season-2">Join Season 2</Button>
+          <Button href="#support" variant="giving">
+            Support Atlas
           </Button>
-          <SponsorButton href="#support">Back Atlas</SponsorButton>
         </div>
       </div>
     </section>
