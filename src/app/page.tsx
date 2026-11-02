@@ -111,7 +111,7 @@ function Hero() {
           </h1>
           <Reveal trigger="load" delay={600} as="p" className="lede mt-6 max-w-xl text-atlas-100/80">
             Each season, 15 student founders are picked to live, build and meet investors together. Run by{" "}
-            <Em>McGill Ventures</Em>. Next stop: <Em>San Francisco</Em>.
+            <Em underline>McGill Ventures</Em>. Next stop: <Em underline>San Francisco</Em>.
           </Reveal>
           <Reveal trigger="load" delay={800} className="mt-9 flex flex-wrap gap-3">
             <Button href="#season-2">
@@ -166,8 +166,17 @@ function Route() {
   );
 }
 
-function Em({ children, light }: { children: React.ReactNode; light?: boolean }) {
-  return <span className={light ? "accent-sweep-light" : "accent-sweep"}>{children}</span>;
+function Em({ children, light, underline }: { children: React.ReactNode; light?: boolean; underline?: boolean }) {
+  return (
+    <span
+      className={cn(
+        light ? "accent-sweep-light" : "accent-sweep",
+        underline && "underline decoration-atlas-300/40 decoration-1 underline-offset-[5px]",
+      )}
+    >
+      {children}
+    </span>
+  );
 }
 
 function Why() {
