@@ -31,7 +31,7 @@
   --radius-card: 1.25rem;
   --radius-panel: 2rem;
 
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
   --font-display: var(--font-jakarta), system-ui, sans-serif;
   --font-serif: var(--font-instrument), Georgia, serif;
 }
@@ -101,6 +101,7 @@ body {
   letter-spacing: -0.03em;
 }
 
+/* The "Atlas" logotype only. Never use the serif for running text or headings. */
 .wordmark {
   font-family: var(--font-serif);
   font-weight: 400;
@@ -391,13 +392,4 @@ body {
     transition-duration: 0.01ms !important;
   }
   .ticket-vehicle { left: 50%; transform: translate(-50%, -50%); opacity: 1; animation: none !important; }
-}
-
-/* In headings, accent words switch to the wordmark's serif, upright, so emphasis echoes "Atlas". */
-:is(h1, h2, blockquote) :is(.accent-sweep, .accent-sweep-light) {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  font-size: 1.1em;
-  line-height: 0.9;
 }

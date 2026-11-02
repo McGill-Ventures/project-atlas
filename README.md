@@ -26,8 +26,8 @@ Open http://localhost:3000.
 
 - Colour split: about 60% ink, 30% Atlas violet (`atlas-*` tokens), 10% gold (`gold-*`).
 - Gold is the one warm accent, taken from the bridge photo's sunset. Use it only for giving and sponsoring, and for "live" signals. No other hues.
-- Text that needs emphasis uses `accent-sweep` (dark backgrounds) or `accent-sweep-light` (white panels). Inside headings it switches to the serif.
+- Text that needs emphasis uses `accent-sweep` (dark backgrounds) or `accent-sweep-light` (white panels). Emphasis is colour only, never a font change.
 - Photos get a violet tint (`bg-atlas-800 mix-blend-color`) so they share one palette.
-- Fonts: Instrument Serif for the "Atlas" wordmark and accent words, Plus Jakarta Sans for headings, Inter for body text.
+- Fonts: Plus Jakarta Sans for all text. Instrument Serif appears only inside the "Atlas" logotype.
 - Buttons are square-cornered, not pills.
 - All motion stops under `prefers-reduced-motion`.

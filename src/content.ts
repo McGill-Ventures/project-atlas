@@ -123,9 +123,9 @@ export const SEASON_1 = {
   city: "Toronto",
   date: "May 2026",
   blurb:
-    "Twenty McGill builders took the train from McGill to Toronto Tech Week. Seven days of private sessions, office visits and late dinners, and a group chat that is still going.",
+    "Twenty Canadian builders, most of them from McGill, took the train to Toronto Tech Week. Seven days of private sessions, office visits and late dinners, and a group chat that is still going.",
   stats: [
-    { value: "20", label: "students" },
+    { value: "20", label: "builders" },
     { value: "7", label: "days" },
     { value: "10+", label: "partner firms" },
   ],
