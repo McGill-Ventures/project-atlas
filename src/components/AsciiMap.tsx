@@ -13,7 +13,7 @@ type Cell = { x: number; y: number; d: number; kind: "land" | "rail" | "flight" 
 
 /**
  * The route map drawn in characters on a canvas. Land density follows a soft relief and fades to the edges,
- * Season 1's rail is violet, and a gold comet of characters flies Season 2 from McGill to San Francisco.
+ * Season 1's rail is violet, and a gold comet of characters flies Season 2 from Montréal to San Francisco.
  */
 export function AsciiMap({ label }: { label: string }) {
   const ref = useRef<HTMLCanvasElement>(null);

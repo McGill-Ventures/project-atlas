@@ -9,7 +9,7 @@ export function RouteMap() {
   return (
     <div>
       <div className="relative mx-auto max-w-5xl">
-        <AsciiMap label="Map: Season 1 went by train from McGill to Toronto. Season 2 flies from McGill to San Francisco." />
+        <AsciiMap label="Map: Season 1 went by train from Montréal to Toronto. Season 2 flies from Montréal to San Francisco." />
         <Label at={home} align="above" title={HOME.city} note="Home base" />
         <Label at={toronto} align="below" title="Toronto" note="Season 1" />
         <Label at={sf} align="below" title="San Francisco" note="Season 2" accent />

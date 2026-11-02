@@ -20,8 +20,8 @@ export const NAV = [
   { label: "Partners", href: "/#partners" },
 ];
 
-// The route map. Every season leaves from McGill. Coordinates are [longitude, latitude].
-export const HOME = { city: "Montréal", note: "Every season leaves from McGill", at: [-73.57, 45.5] as const };
+// The route map. Every season starts in Montréal. Coordinates are [longitude, latitude].
+export const HOME = { city: "Montréal", note: "Every season starts in Montréal", at: [-73.57, 45.5] as const };
 
 export type Season = {
   season: string;
@@ -39,7 +39,7 @@ export const SEASONS: Season[] = [
     status: "Landed",
     mode: "train",
     at: [-79.38, 43.65],
-    facts: ["May 24 to 30, 2026", "Train from McGill", "20 builders, student dorms"],
+    facts: ["May 24 to 30, 2026", "Train from Montréal", "20 builders, student dorms"],
   },
   {
     season: "Season 2",
@@ -47,7 +47,7 @@ export const SEASONS: Season[] = [
     status: "Boarding now",
     mode: "plane",
     at: [-122.42, 37.77],
-    facts: ["[Spring 2027]", "Flight from McGill", "15 founders, one shared house"],
+    facts: ["[Spring 2027]", "Flight from Montréal", "15 founders, one shared house"],
   },
   {
     season: "Season 3",
@@ -107,6 +107,7 @@ export const WHY_SF = {
 export const SEASON_2 = {
   when: "[Spring 2027, dates announced soon]. [Timed around a major SF hackathon, TBC].",
   fit: [
+    "You study in Canada, at McGill or anywhere else.",
     "You are building a company, not planning one.",
     "You are at pre-seed or seed, or about to be.",
     "You ship fast and can show us what you shipped.",

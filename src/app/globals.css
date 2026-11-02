@@ -97,8 +97,8 @@ body {
 
 .font-display {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-weight: 500;
+  letter-spacing: -0.035em;
 }
 
 /* The "Atlas" logotype only. Never use the serif for running text or headings. */
@@ -372,6 +372,17 @@ body {
   22%, 100% { background-position: 0% 0; }
 }
 
+/* Hero slot reel: blurs while it spins, eases past and settles on the last city. */
+.slot-reel {
+  animation: slot-roll 2.6s cubic-bezier(0.15, 0.85, 0.3, 1.04) 0.9s both;
+}
+@keyframes slot-roll {
+  0% { transform: translateY(0); filter: blur(0); }
+  12% { filter: blur(2px); }
+  75% { filter: blur(0.6px); }
+  100% { transform: translateY(calc(var(--slot-steps) * -1.2em)); filter: blur(0); }
+}
+
 /* The Atlas star floats gently in the hero. */
 .float-slow { animation: float-slow 6s ease-in-out infinite; }
 @keyframes float-slow {
@@ -389,7 +400,9 @@ body {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .slot-reel { animation: none !important; transform: translateY(calc(var(--slot-steps) * -1.2em)); }
 }

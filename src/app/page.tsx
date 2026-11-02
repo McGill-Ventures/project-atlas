@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { StoryCard } from "@/components/StoryCard";
 import { RouteMap } from "@/components/RouteMap";
+import { SlotMachine } from "@/components/SlotMachine";
 import { Marquee, Reveal, SplitText, Starfield } from "@/components/motion";
 import {
   FIRMS,
@@ -110,8 +111,15 @@ function Hero() {
             </Reveal>
           </h1>
           <Reveal trigger="load" delay={600} as="p" className="lede mt-6 max-w-xl text-atlas-100/80">
-            Each season, 15 student founders are picked to live, build and meet investors together. Run by{" "}
-            <Em underline>McGill Ventures</Em>. Next stop: <Em underline>San Francisco</Em>.
+            Each season, 15 student founders from across Canada live, build and meet investors together. Made in
+            Montréal by <Em underline>McGill Ventures</Em>.
+          </Reveal>
+          <Reveal trigger="load" delay={700} as="p" className="font-display mt-8 flex items-baseline gap-3 text-[clamp(1.5rem,2.6vw,2.25rem)]">
+            <span className="text-base font-normal text-atlas-200/70 sm:text-lg">Next stop</span>
+            <SlotMachine
+              className="text-gold-200 drop-shadow-[0_0_18px_rgba(245,185,113,0.35)]"
+              cities={["Toronto", "New York", "London", "Tokyo", "Berlin", "Singapore", "Paris", "Seoul", "Austin", "San Francisco"]}
+            />
           </Reveal>
           <Reveal trigger="load" delay={800} className="mt-9 flex flex-wrap gap-3">
             <Button href="#season-2">
@@ -151,12 +159,12 @@ function Route() {
         <div>
           <Eyebrow>The route</Eyebrow>
           <h2 className="heading-2">
-            <SplitText text="From McGill to the world, one city at a time." accent={["world"]} />
+            <SplitText text="From Montréal to the world, one city at a time." accent={["world"]} />
           </h2>
         </div>
         <p className="lede text-muted lg:pb-2">
-          Season 1 took the train to Toronto. Season 2 flies to San Francisco. Every season leaves from McGill, and every
-          cohort comes home with a bigger network.
+          Season 1 took the train to Toronto. Season 2 flies to San Francisco. Every season starts in Montréal, brings
+          founders from across Canada, and comes home with a bigger network.
         </p>
       </div>
       <Reveal className="mt-12">
@@ -324,7 +332,7 @@ function Season1() {
               <div aria-hidden className="absolute inset-0 bg-atlas-800 opacity-45 mix-blend-color" />
               <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink to-transparent" />
               <p className="absolute bottom-5 left-5 flex items-center gap-2 rounded-lg bg-ink/70 px-3 py-2 text-sm text-atlas-100 backdrop-blur">
-                <TrainFront className="size-4 text-atlas-300" /> By train from McGill, May 2026
+                <TrainFront className="size-4 text-atlas-300" /> By train from Montréal, May 2026
               </p>
             </div>
           </Reveal>
