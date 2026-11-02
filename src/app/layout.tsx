@@ -40,7 +40,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Runs before paint: on a refresh, start at the top so the hero plays (see RELOAD_TO_TOP). */}
         <script dangerouslySetInnerHTML={{ __html: RELOAD_TO_TOP }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-[10px] focus:bg-white focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-ink"
+        >
+          Skip to content
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

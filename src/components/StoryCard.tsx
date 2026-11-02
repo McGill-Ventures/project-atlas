@@ -13,11 +13,18 @@ export function StoryCard({ story, className, priority }: { story: Story; classN
     return (
       <article
         id={story.slug}
-        className={cn("grid overflow-hidden rounded-card border border-line bg-surface md:grid-cols-2", className)}
+        className={cn("grid overflow-hidden rounded-card border border-line bg-surface md:grid-cols-[2fr_3fr]", className)}
       >
         <div className="relative aspect-[4/3] md:aspect-auto">
           {story.photo && (
-            <Image src={story.photo} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" priority={priority} />
+            <Image
+              src={story.photo}
+              alt={`${story.name}, Atlas Season 1`}
+              fill
+              sizes="(min-width: 768px) 40vw, 100vw"
+              className="object-cover object-[50%_30%]"
+              priority={priority}
+            />
           )}
         </div>
         <div className="flex flex-col justify-center gap-4 p-6 sm:p-10">
@@ -34,7 +41,7 @@ export function StoryCard({ story, className, priority }: { story: Story; classN
     <article
       id={story.slug}
       className={cn(
-        "card-hover flex flex-col gap-5 rounded-card border border-line bg-surface p-6",
+        "flex flex-col gap-5 rounded-card border border-line bg-surface p-6",
         className,
       )}
     >

@@ -13,9 +13,9 @@ const VARIANT = {
     "bg-[linear-gradient(180deg,var(--color-atlas-500),var(--color-atlas-600))] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_0_0_1px_rgba(169,137,204,0.45),0_12px_32px_-12px_rgba(126,78,191,0.95)] hover:-translate-y-px hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_0_0_1px_rgba(213,196,236,0.7),0_18px_40px_-12px_rgba(145,104,199,1)]",
   secondary:
     "border border-white/15 bg-white/[0.06] text-atlas-50 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md hover:border-white/25 hover:bg-white/[0.1]",
-  // Giving: the same lit violet, with a gold rim and a gold heart. Gold is reserved for giving.
+  // Giving: calm glass with a gold rim and a gold heart, so it sits beside the violet primary without competing.
   giving:
-    "bg-[linear-gradient(180deg,var(--color-atlas-500),var(--color-atlas-600))] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_0_0_1px_rgba(251,211,141,0.5),0_12px_32px_-12px_rgba(126,78,191,0.95)] hover:-translate-y-px hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_0_0_1px_rgba(251,211,141,0.85),0_18px_40px_-12px_rgba(145,104,199,1)]",
+    "border border-gold-300/40 bg-white/[0.06] text-atlas-50 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md hover:border-gold-300/70 hover:bg-white/[0.1]",
   inverse: "bg-ink text-white hover:bg-atlas-900",
   link: "text-atlas-100/80 hover:text-white",
 };

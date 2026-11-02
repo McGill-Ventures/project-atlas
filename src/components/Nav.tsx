@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { LINKS, NAV } from "@/content";
 import { Button } from "./Button";
@@ -31,19 +32,45 @@ export function Nav() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+  const pathname = usePathname();
+  const toggle = useRef<HTMLButtonElement>(null);
+  // Escape closes the menu and hands focus back to its button.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      toggle.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
   const solid = scrolled || open;
   return (
     <header
+      // Tabbing out of the header closes the menu.
+      onBlur={(e) => open && !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}
       className={cn(
-        "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-500",
-        solid ? "border-line bg-ink/85 backdrop-blur-lg" : "border-transparent bg-transparent",
+        "fixed inset-x-0 top-0 z-50 border-b",
+        // The open menu is solid at once. Only the scroll change fades.
+        open
+          ? "border-line bg-ink"
+          : cn(
+              "transition-[background-color,border-color,backdrop-filter] duration-500",
+              solid ? "border-line bg-ink/85 backdrop-blur-lg" : "border-transparent bg-transparent",
+            ),
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr]">
         <Logo />
-        <nav className="hidden items-center gap-7 text-sm text-muted lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-7 text-sm text-muted lg:flex">
           {NAV.map((l) => (
-            <Link key={l.href} href={l.href} className="py-2.5 transition-colors hover:text-white">
+            <Link
+              key={l.href}
+              href={l.href}
+              aria-current={pathname === l.href ? "page" : undefined}
+              className="py-2.5 transition-colors hover:text-white aria-[current=page]:text-white"
+            >
               {l.label}
             </Link>
           ))}
@@ -65,6 +92,7 @@ export function Nav() {
           </Button>
           <button
             type="button"
+            ref={toggle}
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}

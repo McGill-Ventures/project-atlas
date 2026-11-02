@@ -30,7 +30,7 @@ export default function Home() {
   return (
     <>
       <Nav />
-      <main>
+      <main id="main">
         {/* Promise, then proof from Season 1, then the Season 2 offer, then the ask. */}
         <Hero />
         <Route />
@@ -172,7 +172,7 @@ function Why() {
             key={p.title}
             as="li"
             delay={(i % 2) * 110}
-            className="card-hover group grid overflow-hidden rounded-card border border-line bg-surface sm:grid-cols-[0.9fr_1fr]"
+            className="grid overflow-hidden rounded-card border border-line bg-surface sm:grid-cols-[0.9fr_1fr]"
           >
             <div className="relative aspect-[16/10] overflow-hidden sm:aspect-auto sm:min-h-56">
               <Image
@@ -180,9 +180,9 @@ function Why() {
                 alt=""
                 fill
                 sizes="(min-width: 768px) 22vw, 100vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+                className="object-cover"
               />
-              <div aria-hidden className="absolute inset-0 bg-atlas-800 opacity-25 mix-blend-color transition-opacity duration-500 group-hover:opacity-0" />
+              <div aria-hidden className="absolute inset-0 bg-atlas-800 opacity-25 mix-blend-color" />
             </div>
             <div className="p-6 sm:p-7">
               <h3 className="font-display text-xl">{p.title}</h3>
@@ -211,7 +211,7 @@ function WhySF() {
         </div>
         <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {WHY_SF.reasons.map((r, i) => (
-            <Reveal key={r.title} as="li" delay={i * 90} className="card-hover rounded-card border border-line bg-surface p-7">
+            <Reveal key={r.title} as="li" delay={i * 90} className="rounded-card border border-line bg-surface p-7">
               <h3 className="font-display text-xl">{r.title}</h3>
               <p className="mt-3 text-muted">{r.body}</p>
             </Reveal>
@@ -313,7 +313,7 @@ function Season1() {
                 sizes={p.wide ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"}
                 className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
               />
-              <div aria-hidden className="absolute inset-0 bg-atlas-800 opacity-25 mix-blend-color transition-opacity duration-500 group-hover:opacity-0" />
+              <div aria-hidden className="absolute inset-0 bg-atlas-800 opacity-25 mix-blend-color" />
             </div>
           </Reveal>
         ))}
@@ -401,6 +401,7 @@ function Partners() {
                 className="card-hover flex h-28 items-center justify-center rounded-card border border-white/20 bg-white p-6"
               >
                 <Image src={s.logo} alt={s.name} width={160} height={64} className="max-h-14 w-auto object-contain" />
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
           ))}
@@ -537,7 +538,7 @@ function Ventures() {
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/90 to-atlas-900/40" />
         <div className="section-y container-x">
           <div className="max-w-xl">
-            <Image src="/ventures/mvc-logo-white.png" alt="McGill Ventures" width={180} height={60} className="h-12 w-auto" />
+            <Image src="/ventures/mvc-logo-white.png" alt="McGill Ventures" width={180} height={60} className="h-9 w-auto sm:h-12" />
             <h2 className="font-display mt-8 text-[clamp(2rem,4vw,3.25rem)] leading-[1.05] text-balance">
               Atlas is a <Em>McGill Ventures</Em> project.
             </h2>

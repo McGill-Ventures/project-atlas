@@ -17,7 +17,7 @@ export default function StoriesPage() {
   return (
     <>
       <Nav />
-      <main className="relative overflow-hidden pt-16">
+      <main id="main" className="relative overflow-hidden pt-16">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-0 top-0 h-[36rem] bg-[radial-gradient(ellipse_70%_60%_at_30%_0%,rgba(126,78,191,0.35),transparent)]"
@@ -34,8 +34,10 @@ export default function StoriesPage() {
         </section>
 
         <section className="relative mx-auto max-w-7xl px-4 pb-24 sm:px-6">
+          <h2 className="sr-only">Featured story</h2>
           <StoryCard story={featured} priority />
-          <h2 className="font-display mt-20 text-3xl">Founders building now</h2>
+          <Eyebrow className="mt-24">Founders</Eyebrow>
+          <h2 className="heading-2">Building now.</h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {rest.map((s) => (
               <StoryCard key={s.slug} story={s} />
@@ -54,7 +56,7 @@ export default function StoriesPage() {
           </div>
           <p className="mt-16 text-sm text-subtle">
             Atlas alum with news to share?{" "}
-            <a href={`mailto:${LINKS.email}`} className="inline-block py-1 text-atlas-300 underline-offset-4 hover:underline">
+            <a href={`mailto:${LINKS.email}`} className="inline-block py-1 text-atlas-300 underline decoration-atlas-300/50 underline-offset-4 hover:decoration-atlas-300">
               Tell us
             </a>
             .
