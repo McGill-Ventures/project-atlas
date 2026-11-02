@@ -1,11 +1,11 @@
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Check, ShieldCheck } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, ShieldCheck, TrainFront } from "lucide-react";
 import { Button } from "@/components/Button";
 import { SponsorButton } from "@/components/SponsorButton";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { StoryCard } from "@/components/StoryCard";
-import { Ticket } from "@/components/Ticket";
+import { RouteMap } from "@/components/RouteMap";
 import { Marquee, Reveal, SplitText, Starfield } from "@/components/motion";
 import {
   FIRMS,
@@ -19,7 +19,6 @@ import {
   SPONSOR_TIERS,
   SPONSORS,
   STORIES,
-  TICKETS,
   TRUST,
   WHY_SF,
 } from "@/content";
@@ -32,6 +31,7 @@ export default function Home() {
       <main>
         {/* Promise, then proof from Season 1, then the Season 2 offer, then the ask. */}
         <Hero />
+        <Route />
         <Why />
         <Season1 />
         <Quote />
@@ -79,22 +79,41 @@ function Hero() {
       </div>
       <Starfield count={140} comets={false} className="-z-10 [mask-image:linear-gradient(to_bottom,#000_25%,transparent_55%)]" />
 
-      <div className="container-x flex w-full flex-1 flex-col justify-center pt-12 pb-10 lg:pt-16">
+      <div className="container-x flex w-full flex-1 flex-col justify-center py-14">
         <div className="max-w-2xl">
           <h1>
             <span className="sr-only">Project Atlas: </span>
-            <Reveal trigger="load" variant="blur" as="span" className="wordmark text-gradient block text-[clamp(5.5rem,13vw,10.5rem)] leading-[0.85]">
-              Atlas
+            {/* Logo lockup: the Atlas star beside the wordmark. */}
+            <Reveal trigger="load" variant="blur" as="span" className="flex items-center gap-3 sm:gap-5">
+              <Image
+                src="/atlas-star.png"
+                alt=""
+                width={160}
+                height={160}
+                priority
+                className="float-slow size-[clamp(4rem,9vw,7.5rem)] drop-shadow-[0_0_28px_rgba(126,78,191,0.65)]"
+              />
+              <span className="wordmark text-gradient text-[clamp(5rem,12vw,9.5rem)] leading-[0.85]">Atlas</span>
             </Reveal>
-            <span className="font-display mt-6 block text-[clamp(1.75rem,3.2vw,2.9rem)] leading-[1.08] text-balance">
-              <SplitText text="Where Canada's boldest student founders go to build, together." trigger="load" delay={250} />
-            </span>
+            <Reveal
+              trigger="load"
+              delay={250}
+              as="span"
+              className="font-display mt-7 block text-[clamp(1.75rem,3.2vw,2.9rem)] leading-[1.1] font-medium text-balance text-atlas-200"
+            >
+              Where{" "}
+              <span className="whitespace-nowrap">
+                <MapleLeaf className="-mt-[0.15em] mr-[0.12em] inline size-[0.78em] text-gold-400" />
+                <strong className="hero-strong">Canada&apos;s boldest</strong>
+              </span>{" "}
+              <strong className="hero-strong">student founders</strong> go to build, together.
+            </Reveal>
           </h1>
-          <Reveal trigger="load" delay={700} as="p" className="lede mt-6 max-w-xl text-muted">
+          <Reveal trigger="load" delay={600} as="p" className="lede mt-6 max-w-xl text-atlas-100/80">
             Each season, 15 student founders are picked to live, build and meet investors together. Run by{" "}
             <Em>McGill Ventures</Em>. Next stop: <Em>San Francisco</Em>.
           </Reveal>
-          <Reveal trigger="load" delay={850} className="mt-9 flex flex-wrap gap-3">
+          <Reveal trigger="load" delay={800} className="mt-9 flex flex-wrap gap-3">
             <Button href="#season-2">
               See if you fit <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
             </Button>
@@ -105,8 +124,43 @@ function Hero() {
         </div>
       </div>
 
-      <Reveal trigger="load" delay={1050} className="container-x w-full pb-10">
-        <Ticket ticket={TICKETS.season2} />
+      <a href="#route" className="container-x group flex w-full items-center gap-2 pb-8 text-sm text-atlas-200/70 transition-colors hover:text-atlas-100">
+        <ArrowDown className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+        See the route
+      </a>
+    </section>
+  );
+}
+
+/** A simplified maple leaf, in gold so it sits in the palette instead of adding flag red. */
+function MapleLeaf({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className={className}>
+      <path
+        fill="currentColor"
+        d="M12 2 L13.6 5.2 L15.6 4.2 L15 8.4 L17.6 6.2 L18.2 8 L21 7.4 L20 10.4 L21.6 11.2 L17.2 14.8 L17.8 16.4 L12.7 15.8 L12.7 21 L11.3 21 L11.3 15.8 L6.2 16.4 L6.8 14.8 L2.4 11.2 L4 10.4 L3 7.4 L5.8 8 L6.4 6.2 L9 8.4 L8.4 4.2 L10.4 5.2 Z"
+      />
+    </svg>
+  );
+}
+
+function Route() {
+  return (
+    <section id="route" className="section-y container-x">
+      <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
+        <div>
+          <Eyebrow>The route</Eyebrow>
+          <h2 className="heading-2">
+            <SplitText text="From McGill to the world, one city at a time." accent={["world"]} />
+          </h2>
+        </div>
+        <p className="lede text-muted lg:pb-2">
+          Season 1 took the train to Toronto. Season 2 flies to San Francisco. Every season leaves from McGill, and every
+          cohort comes home with a bigger network.
+        </p>
+      </div>
+      <Reveal className="mt-12">
+        <RouteMap />
       </Reveal>
     </section>
   );
@@ -260,9 +314,11 @@ function Season1() {
               <Image src="/photos/toronto.jpg" alt="Toronto skyline with the CN Tower" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover object-[50%_35%]" />
               <div aria-hidden className="absolute inset-0 bg-atlas-800 opacity-45 mix-blend-color" />
               <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink to-transparent" />
+              <p className="absolute bottom-5 left-5 flex items-center gap-2 rounded-lg bg-ink/70 px-3 py-2 text-sm text-atlas-100 backdrop-blur">
+                <TrainFront className="size-4 text-atlas-300" /> By train from McGill, May 2026
+              </p>
             </div>
           </Reveal>
-          <Ticket ticket={TICKETS.season1} className="relative mx-3 -mt-28 sm:mx-5" />
         </div>
       </div>
       <div className="mt-14 grid grid-flow-dense auto-rows-[11rem] grid-cols-2 gap-3 sm:auto-rows-[14rem] md:grid-cols-4">

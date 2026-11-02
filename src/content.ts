@@ -20,42 +20,43 @@ export const NAV = [
   { label: "Partners", href: "/#partners" },
 ];
 
-// Each season as a travel ticket. Season 2 sits in the hero, Season 1 beside the Toronto recap.
-export type Ticket = {
+// The route map. Every season leaves from McGill. Coordinates are [longitude, latitude].
+export const HOME = { city: "Montréal", note: "Every season leaves from McGill", at: [-73.57, 45.5] as const };
+
+export type Season = {
   season: string;
-  status: string;
-  mode: "plane" | "train";
-  from: { code: string; city: string };
-  to: { code: string; city: string };
-  details: { label: string; value: string }[];
+  city: string;
+  status: "Landed" | "Boarding now" | "Next";
+  mode: "train" | "plane" | "next";
+  at?: readonly [number, number];
+  facts: string[];
 };
 
-export const TICKETS: Record<"season1" | "season2", Ticket> = {
-  season2: {
-    season: "Season 2",
-    status: "Boarding now",
-    mode: "plane",
-    from: { code: "YUL", city: "McGill, Montréal" },
-    to: { code: "SFO", city: "San Francisco" },
-    details: [
-      { label: "Departs", value: "[Spring 2027]" },
-      { label: "Cohort", value: "15 founders" },
-      { label: "Home", value: "One shared house" },
-    ],
-  },
-  season1: {
+export const SEASONS: Season[] = [
+  {
     season: "Season 1",
+    city: "Toronto",
     status: "Landed",
     mode: "train",
-    from: { code: "MTL", city: "McGill, Montréal" },
-    to: { code: "TOR", city: "Toronto" },
-    details: [
-      { label: "Dates", value: "May 24 to 30" },
-      { label: "Ride", value: "Train from McGill" },
-      { label: "Home", value: "Student dorms" },
-    ],
+    at: [-79.38, 43.65],
+    facts: ["May 24 to 30, 2026", "Train from McGill", "20 builders, student dorms"],
   },
-};
+  {
+    season: "Season 2",
+    city: "San Francisco",
+    status: "Boarding now",
+    mode: "plane",
+    at: [-122.42, 37.77],
+    facts: ["[Spring 2027]", "Flight from McGill", "15 founders, one shared house"],
+  },
+  {
+    season: "Season 3",
+    city: "[Next city]",
+    status: "Next",
+    mode: "next",
+    facts: ["[To be announced]", "Sponsors and alumni help pick it"],
+  },
+];
 
 export const PILLARS = [
   {
