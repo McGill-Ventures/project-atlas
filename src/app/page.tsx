@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, ShieldCheck, TrainFront } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ShieldCheck, TrainFront } from "lucide-react";
 import { Button } from "@/components/Button";
 import { SponsorButton } from "@/components/SponsorButton";
 import { Footer } from "@/components/Footer";
@@ -7,7 +7,7 @@ import { Nav } from "@/components/Nav";
 import { StoryCard } from "@/components/StoryCard";
 import { RouteMap } from "@/components/RouteMap";
 import { SlotMachine } from "@/components/SlotMachine";
-import { Marquee, Reveal, SplitText, Starfield } from "@/components/motion";
+import { Marquee, Reveal, SplitText } from "@/components/motion";
 import {
   FIRMS,
   GIFTS,
@@ -58,12 +58,13 @@ function Eyebrow({ children, light, className }: { children: React.ReactNode; li
   );
 }
 
+/** One idea per screen: who Atlas is for and where it goes next. The slot is the only flourish. */
 function Hero() {
   return (
-    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-25">
-      {/* Golden Gate photo: shifted right on desktop so the tower clears the copy, graded toward Atlas purple. */}
+    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-16">
+      {/* Golden Gate photo, graded toward Atlas violet, pushing in slowly as the page opens. */}
       <div aria-hidden className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 lg:right-auto lg:w-[140%]">
+        <div className="hero-zoom absolute inset-0 lg:right-auto lg:w-[140%]">
           <Image
             src="/photos/golden-gate.jpg"
             alt=""
@@ -74,81 +75,44 @@ function Hero() {
           />
         </div>
         <div className="absolute inset-0 bg-atlas-800 opacity-45 mix-blend-color" />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/85 via-ink/55 to-ink/10 lg:bg-gradient-to-r lg:from-ink lg:via-ink/80 lg:to-ink/0" />
-        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-ink to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/85 via-ink/60 to-ink/20 lg:bg-gradient-to-r lg:from-ink lg:via-ink/75 lg:to-ink/0" />
+        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-ink to-transparent" />
       </div>
-      <Starfield count={140} comets={false} className="-z-10 [mask-image:linear-gradient(to_bottom,#000_25%,transparent_55%)]" />
 
-      <div className="container-x flex w-full flex-1 flex-col justify-center py-14">
-        <div className="max-w-2xl">
-          <h1>
-            <span className="sr-only">Project Atlas: </span>
-            {/* Logo lockup: the Atlas star beside the wordmark. */}
-            <Reveal trigger="load" variant="blur" as="span" className="flex items-center gap-3 sm:gap-5">
-              <Image
-                src="/atlas-star.png"
-                alt=""
-                width={160}
-                height={160}
-                priority
-                className="float-slow size-[clamp(4rem,9vw,7.5rem)] drop-shadow-[0_0_28px_rgba(126,78,191,0.65)]"
-              />
-              <span className="wordmark text-gradient text-[clamp(5rem,12vw,9.5rem)] leading-[0.85]">Atlas</span>
+      <div className="container-x flex w-full flex-1 flex-col justify-center py-16">
+        <div className="max-w-3xl">
+          <Reveal trigger="load" as="p" className="flex items-center gap-3 text-sm font-medium text-gold-200">
+            <Image src="/atlas-star.png" alt="" width={56} height={56} priority className="size-7" />
+            Season 2 is now forming
+          </Reveal>
+          <h1 className="font-display mt-7 text-[clamp(2.6rem,5.6vw,5rem)] leading-[1.04] text-atlas-200">
+            <Reveal trigger="load" delay={150} as="span" className="block text-balance">
+              <strong className="hero-strong">Canada&apos;s boldest student founders,</strong>
             </Reveal>
-            <Reveal
-              trigger="load"
-              delay={250}
-              as="span"
-              className="font-display mt-7 block text-[clamp(1.75rem,3.2vw,2.9rem)] leading-[1.1] font-medium text-balance text-atlas-200"
-            >
-              Where{" "}
-              <span className="whitespace-nowrap">
-                <MapleLeaf className="-mt-[0.15em] mr-[0.12em] inline size-[0.78em] text-gold-400" />
-                <strong className="hero-strong">Canada&apos;s boldest</strong>
-              </span>{" "}
-              <strong className="hero-strong">student founders</strong> go to build, together.
+            <Reveal trigger="load" delay={300} as="span" className="block">
+              from Montréal to{" "}
+              <SlotMachine
+                className="text-gold-200"
+                cities={["Toronto", "New York", "London", "Tokyo", "Berlin", "Singapore", "Paris", "Seoul", "Austin", "San Francisco"]}
+              />
+              .
             </Reveal>
           </h1>
-          <Reveal trigger="load" delay={600} as="p" className="lede mt-6 max-w-xl text-atlas-100/80">
-            Each season, 15 student founders from across Canada live, build and meet investors together. Made in
-            Montréal by <Em underline>McGill Ventures</Em>.
+          <Reveal trigger="load" delay={500} as="p" className="lede mt-7 max-w-xl text-atlas-100/75">
+            Each season, 15 founders live, build and meet investors together in a new city. Made in Montréal by{" "}
+            <span className="text-atlas-200">McGill Ventures</span>.
           </Reveal>
-          <Reveal trigger="load" delay={700} as="p" className="font-display mt-8 flex items-baseline gap-3 text-[clamp(1.5rem,2.6vw,2.25rem)]">
-            <span className="text-base font-normal text-atlas-200/70 sm:text-lg">Next stop</span>
-            <SlotMachine
-              className="text-gold-200 drop-shadow-[0_0_18px_rgba(245,185,113,0.35)]"
-              cities={["Toronto", "New York", "London", "Tokyo", "Berlin", "Singapore", "Paris", "Seoul", "Austin", "San Francisco"]}
-            />
-          </Reveal>
-          <Reveal trigger="load" delay={800} className="mt-9 flex flex-wrap gap-3">
+          <Reveal trigger="load" delay={650} className="mt-10 flex flex-wrap gap-3">
             <Button href="#season-2">
               See if you fit <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
             </Button>
-            <Button href="/stories" variant="ghost">
-              Where alumni ended up
+            <Button href="#route" variant="ghost">
+              See the route
             </Button>
           </Reveal>
         </div>
       </div>
-
-      <a href="#route" className="container-x group flex w-full items-center gap-2 pb-8 text-sm text-atlas-200/70 transition-colors hover:text-atlas-100">
-        <ArrowDown className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" />
-        See the route
-      </a>
     </section>
-  );
-}
-
-/** A simplified maple leaf, in gold so it sits in the palette instead of adding flag red. */
-function MapleLeaf({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden className={className}>
-      <path
-        fill="currentColor"
-        d="M12 2 L13.6 5.2 L15.6 4.2 L15 8.4 L17.6 6.2 L18.2 8 L21 7.4 L20 10.4 L21.6 11.2 L17.2 14.8 L17.8 16.4 L12.7 15.8 L12.7 21 L11.3 21 L11.3 15.8 L6.2 16.4 L6.8 14.8 L2.4 11.2 L4 10.4 L3 7.4 L5.8 8 L6.4 6.2 L9 8.4 L8.4 4.2 L10.4 5.2 Z"
-      />
-    </svg>
   );
 }
 
@@ -159,7 +123,7 @@ function Route() {
         <div>
           <Eyebrow>The route</Eyebrow>
           <h2 className="heading-2">
-            <SplitText text="From Montréal to the world, one city at a time." accent={["world"]} />
+            <SplitText text="One city at a time." accent={["city"]} />
           </h2>
         </div>
         <p className="lede text-muted lg:pb-2">
@@ -174,17 +138,8 @@ function Route() {
   );
 }
 
-function Em({ children, light, underline }: { children: React.ReactNode; light?: boolean; underline?: boolean }) {
-  return (
-    <span
-      className={cn(
-        light ? "accent-sweep-light" : "accent-sweep",
-        underline && "underline decoration-atlas-300/40 decoration-1 underline-offset-[5px]",
-      )}
-    >
-      {children}
-    </span>
-  );
+function Em({ children, light }: { children: React.ReactNode; light?: boolean }) {
+  return <span className={light ? "accent-sweep-light" : "accent-sweep"}>{children}</span>;
 }
 
 function Why() {

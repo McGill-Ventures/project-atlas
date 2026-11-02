@@ -80,7 +80,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6.5rem;
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -383,12 +383,9 @@ body {
   100% { transform: translateY(calc(var(--slot-steps) * -1.2em)); filter: blur(0); }
 }
 
-/* The Atlas star floats gently in the hero. */
-.float-slow { animation: float-slow 6s ease-in-out infinite; }
-@keyframes float-slow {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-6px) rotate(-4deg); }
-}
+/* Hero photo pushes in slowly once, as the slot spins. */
+.hero-zoom { animation: hero-zoom 7s cubic-bezier(0.2, 0.6, 0.2, 1) both; }
+@keyframes hero-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
 
 :focus-visible {
   outline: 2px solid var(--color-atlas-300);
