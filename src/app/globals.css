@@ -388,8 +388,8 @@ body {
 }
 .city-violet {
   --city-fill: linear-gradient(180deg, var(--color-atlas-100) 0%, var(--color-atlas-200) 30%, var(--color-atlas-300) 75%, var(--color-atlas-400) 100%);
-  /* Kept small: the slot window clips anything past 0.15em above or below. */
-  filter: drop-shadow(0 0 12px rgb(126 78 191 / 0.45));
+  /* Kept small: the slot window ends 0.1em above the tallest letters. */
+  filter: drop-shadow(0 0 8px rgb(126 78 191 / 0.45));
   animation:
     city-sheen-loop 8s var(--ease-out) calc(var(--reel-delay) + var(--reel-duration) - 0.3s) infinite both,
     city-lock 1.6s ease-out calc(var(--reel-delay) + var(--reel-duration) - 0.3s) both;
@@ -405,8 +405,8 @@ body {
 /* San Francisco locks in: a brief bloom as the reel settles. */
 @keyframes city-lock {
   0% { filter: drop-shadow(0 0 0 rgb(126 78 191 / 0)); }
-  30% { filter: drop-shadow(0 0 14px rgb(213 196 236 / 0.85)); }
-  100% { filter: drop-shadow(0 0 12px rgb(126 78 191 / 0.45)); }
+  30% { filter: drop-shadow(0 0 9px rgb(213 196 236 / 0.85)); }
+  100% { filter: drop-shadow(0 0 8px rgb(126 78 191 / 0.45)); }
 }
 
 /* Purple accent words: a soft light sweeps through them, then rests. */
@@ -434,7 +434,8 @@ body {
 }
 
 /* Hero slot reel: blurs while it spins, eases past and settles on the last city. */
-/* Lines sit 1.6em apart inside a 1.2em window, so a neighbour's descender (the g in Shanghai) never peeks in. */
+/* Lines sit 1.6em apart. The visible window runs from just above the tallest letters to just below the deepest
+   descenders, so a rolling city never reaches the line above or a neighbour peeks in. */
 .slot-reel {
   --slot-pitch: 1.6em;
   animation: slot-roll var(--reel-duration) var(--reel-ease) var(--reel-delay) both;
