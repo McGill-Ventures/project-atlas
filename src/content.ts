@@ -14,21 +14,47 @@ export const LINKS = {
 
 export const NAV = [
   { label: "Why Atlas", href: "/#why" },
-  { label: "San Francisco", href: "/#san-francisco" },
   { label: "Season 1", href: "/#season-1" },
   { label: "Stories", href: "/stories" },
+  { label: "San Francisco", href: "/#san-francisco" },
   { label: "Partners", href: "/#partners" },
 ];
 
-// The hero's boarding pass. Season 2 headline facts live here.
-export const PASS = {
-  from: { code: "YUL", city: "Montréal" },
-  to: { code: "SFO", city: "San Francisco" },
-  details: [
-    { label: "Season", value: "2" },
-    { label: "Departs", value: "[Spring 2027]" },
-    { label: "Cohort", value: "15 founders" },
-  ],
+// Each season as a travel ticket. Season 2 sits in the hero, Season 1 beside the Toronto recap.
+export type Ticket = {
+  season: string;
+  status: string;
+  mode: "plane" | "bus";
+  from: { code: string; city: string };
+  to: { code: string; city: string };
+  details: { label: string; value: string }[];
+};
+
+export const TICKETS: Record<"season1" | "season2", Ticket> = {
+  season2: {
+    season: "Season 2",
+    status: "Boarding now",
+    mode: "plane",
+    from: { code: "YUL", city: "Montréal" },
+    to: { code: "SFO", city: "San Francisco" },
+    details: [
+      { label: "Departs", value: "[Spring 2027]" },
+      { label: "Cohort", value: "15 founders" },
+      { label: "Home", value: "One shared house" },
+    ],
+  },
+  season1: {
+    season: "Season 1",
+    status: "Landed",
+    mode: "bus",
+    from: { code: "MTL", city: "Montréal" },
+    to: { code: "TOR", city: "Toronto" },
+    details: [
+      { label: "Dates", value: "May 24 to 30" },
+      { label: "Ride", value: "Bus from McGill" },
+      { label: "Home", value: "Student dorms" },
+    ],
+  },
 };
 
 export const PILLARS = [

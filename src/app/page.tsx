@@ -1,17 +1,17 @@
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Check, Plane, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/Button";
 import { SponsorButton } from "@/components/SponsorButton";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { StoryCard } from "@/components/StoryCard";
+import { Ticket } from "@/components/Ticket";
 import { Marquee, Reveal, SplitText, Starfield } from "@/components/motion";
 import {
   FIRMS,
   GIFTS,
   LINKS,
   OUTCOMES,
-  PASS,
   PILLARS,
   QUOTE,
   SEASON_1,
@@ -19,6 +19,7 @@ import {
   SPONSOR_TIERS,
   SPONSORS,
   STORIES,
+  TICKETS,
   TRUST,
   WHY_SF,
 } from "@/content";
@@ -29,13 +30,14 @@ export default function Home() {
     <>
       <Nav />
       <main>
+        {/* Promise, then proof from Season 1, then the Season 2 offer, then the ask. */}
         <Hero />
         <Why />
-        <WhySF />
-        <Season2 />
         <Season1 />
         <Quote />
         <Stories />
+        <WhySF />
+        <Season2 />
         <Partners />
         <Support />
         <Ventures />
@@ -104,46 +106,9 @@ function Hero() {
       </div>
 
       <Reveal trigger="load" delay={1050} className="container-x w-full pb-10">
-        <BoardingPass />
+        <Ticket ticket={TICKETS.season2} />
       </Reveal>
     </section>
-  );
-}
-
-/** Season 2's headline facts, set as a boarding pass from Montréal to San Francisco. */
-function BoardingPass() {
-  return (
-    <div className="grid overflow-hidden rounded-card border border-line bg-ink/55 backdrop-blur-xl md:grid-cols-[1.5fr_auto_1fr]">
-      <div className="flex items-center justify-between gap-4 p-6 sm:p-8">
-        <div>
-          <p className="text-sm text-subtle">From</p>
-          <p className="font-display text-4xl sm:text-5xl">{PASS.from.code}</p>
-          <p className="text-sm text-muted">{PASS.from.city}</p>
-        </div>
-        <div className="flex flex-1 items-center gap-2 text-atlas-300">
-          <span className="h-px flex-1 border-t border-dashed border-atlas-300/60" />
-          <Plane className="size-5" />
-          <span className="h-px flex-1 border-t border-dashed border-atlas-300/60" />
-        </div>
-        <div className="text-right">
-          <p className="text-sm text-subtle">To</p>
-          <p className="font-display text-gradient text-4xl sm:text-5xl">{PASS.to.code}</p>
-          <p className="text-sm text-muted">{PASS.to.city}</p>
-        </div>
-      </div>
-      {/* Perforation between the stub and the main ticket. */}
-      <div aria-hidden className="relative mx-6 border-t border-dashed border-line md:mx-0 md:my-6 md:border-t-0 md:border-l" />
-      <dl className="grid grid-cols-3 gap-4 p-6 sm:p-8">
-        {PASS.details.map((d) => (
-          <div key={d.label}>
-            <dt className="text-sm text-subtle">{d.label}</dt>
-            <dd className={cn("font-display mt-1 text-lg sm:text-xl", d.label === "Season" && "text-gradient text-3xl sm:text-4xl")}>
-              {d.value}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </div>
   );
 }
 
@@ -271,23 +236,33 @@ function Season2() {
 function Season1() {
   return (
     <section id="season-1" className="section-y container-x">
-      <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
-        <div className="max-w-2xl">
+      <div className="grid gap-12 lg:grid-cols-[1fr_0.85fr] lg:items-center lg:gap-20">
+        <div>
           <Eyebrow>Season 1 in Toronto</Eyebrow>
           <h2 className="heading-2">
             <Em>{SEASON_1.city}</Em>, {SEASON_1.date}
           </h2>
           <p className="lede mt-6 text-muted">{SEASON_1.blurb}</p>
+          <dl className="mt-10 flex gap-10 border-t border-line pt-8">
+            {SEASON_1.stats.map((s) => (
+              <div key={s.label}>
+                <dt className="sr-only">{s.label}</dt>
+                <dd className="font-display text-gradient text-5xl">{s.value}</dd>
+                <dd className="mt-1 text-sm text-subtle">{s.label}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <dl className="flex gap-10">
-          {SEASON_1.stats.map((s) => (
-            <div key={s.label}>
-              <dt className="sr-only">{s.label}</dt>
-              <dd className="font-display text-gradient text-5xl">{s.value}</dd>
-              <dd className="mt-1 text-sm text-subtle">{s.label}</dd>
+        <div>
+          <Reveal variant="clip" className="overflow-hidden rounded-card">
+            <div className="relative aspect-[4/5]">
+              <Image src="/photos/toronto.jpg" alt="Toronto skyline with the CN Tower" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover object-[50%_35%]" />
+              <div aria-hidden className="absolute inset-0 bg-atlas-800 opacity-30 mix-blend-color" />
+              <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink to-transparent" />
             </div>
-          ))}
-        </dl>
+          </Reveal>
+          <Ticket ticket={TICKETS.season1} className="relative mx-3 -mt-28 sm:mx-5" />
+        </div>
       </div>
       <div className="mt-14 grid grid-flow-dense auto-rows-[11rem] grid-cols-2 gap-3 sm:auto-rows-[14rem] md:grid-cols-4">
         {SEASON_1.photos.map((p, i) => (
@@ -366,14 +341,14 @@ function Stories() {
 
 function Partners() {
   return (
-    <section id="partners" className="section-y mx-2 rounded-panel bg-white text-ink sm:mx-4">
+    <section id="partners" className="section-y border-t border-line">
       <div className="container-x">
         <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
           <div>
-            <Eyebrow light>Partners</Eyebrow>
+            <Eyebrow>Partners</Eyebrow>
             <h2 className="heading-2">Season 1 was made possible by</h2>
           </div>
-          <p className="lede text-ink-muted lg:pb-2">
+          <p className="lede text-muted lg:pb-2">
             Firms and donors who backed twenty students before there was a track record. Season 2 builds on their trust.
           </p>
         </div>
@@ -384,14 +359,14 @@ function Partners() {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="card-hover flex h-28 items-center justify-center rounded-card border border-ink-line bg-white p-6"
+                className="card-hover flex h-28 items-center justify-center rounded-card border border-white/20 bg-white p-6"
               >
                 <Image src={s.logo} alt={s.name} width={160} height={64} className="max-h-14 w-auto object-contain" />
               </a>
             </li>
           ))}
         </ul>
-        <p className="mt-16 text-sm font-semibold text-ink-muted">The cohort has been in the room with</p>
+        <p className="mt-16 text-sm font-semibold text-subtle">The cohort has been in the room with</p>
       </div>
       <Marquee duration={60} gap="0.75rem" fade className="mt-5">
         {FIRMS.map((f) => (
