@@ -26,7 +26,7 @@ Open http://localhost:3000.
 ## Design rules
 
 - Colour split: about 60% ink, 30% Atlas violet (`atlas-*` tokens), 10% gold (`gold-*`).
-- Gold is the one warm accent, taken from the bridge photo's sunset. It means giving: only the Sponsor, Donate and Back Atlas buttons use it. The one exception is the route map, where San Francisco's landing ripple and the Golden Gate flash gold for a moment. The current season is shown brightest (near white), past seasons in violet.
+- Gold is the one warm accent, taken from the bridge photo's sunset. It means giving: the giving buttons share the lit violet of the main button and add a gold rim and a gold heart. The one exception is the route map, where San Francisco's landing ripple and the Golden Gate flash gold for a moment. The current season is shown brightest (near white), past seasons in violet.
 - Text that needs emphasis uses `accent-sweep` (dark backgrounds) or `accent-sweep-light` (white panels). Emphasis is colour only, never a font change.
 - Photos get a violet tint (`bg-atlas-800 mix-blend-color`) so they share one palette.
 - Fonts: Plus Jakarta Sans for all text. Instrument Serif appears only inside the "Atlas" logotype.
