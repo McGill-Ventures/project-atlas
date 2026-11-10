@@ -1,0 +1,62 @@
+.figure {
+  --side: color-mix(in oklab, var(--ink) 68%, var(--field));
+  --deep: color-mix(in oklab, var(--ink) 38%, var(--field));
+  display: block;
+  width: calc(var(--cols) * var(--lu, 2px));
+  height: calc(40 * var(--lu, 2px));
+}
+.ink {
+  fill: var(--ink);
+}
+.side {
+  fill: var(--side);
+}
+.deep {
+  fill: var(--deep);
+}
+.ground {
+  fill: var(--shade);
+}
+.accent {
+  fill: var(--accent, var(--ink));
+}
+
+/* one signature colour per landmark, picked to read on its own field */
+.season1 {
+  --accent: #f5c84c;
+}
+.builders {
+  --accent: #ffffff;
+}
+.events {
+  --accent: #8f3f1f;
+}
+.team {
+  --accent: #ffd34d;
+}
+.back {
+  --accent: #ff6a5c;
+}
+.contact {
+  --accent: #e0473c;
+}
+
+/* the lights blink three times once the header has built the model, then stay on */
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-in]) .blink {
+    animation: beacon 2400ms steps(1) 960ms 3;
+  }
+  :global([data-in]) .team .blink {
+    animation: window 7s steps(1) 960ms 3;
+  }
+}
+@keyframes beacon {
+  30% {
+    opacity: 0;
+  }
+}
+@keyframes window {
+  86% {
+    opacity: 0;
+  }
+}

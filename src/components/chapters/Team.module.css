@@ -1,0 +1,171 @@
+/* four equal cards. Each card's rows join the list's grid, so names, roles and bios line up across a row. */
+.crew {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@container (min-width: 560px) {
+  .crew {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (min-width: 880px) {
+  .crew {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.cell {
+  --d: 8px;
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+.card {
+  --n: 8px;
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding: clamp(20px, 2.4cqi, 28px);
+  background: var(--ink);
+  color: var(--night-ink);
+}
+.card h3 {
+  margin: 0 0 8px;
+  color: var(--field);
+}
+.card :global(.label) {
+  margin: 0;
+  color: var(--field);
+}
+.card .bio {
+  margin: 12px 0 0;
+  padding-top: 16px;
+  border-top: 2px solid color-mix(in srgb, var(--night-ink) 16%, transparent);
+  font-size: var(--step-small);
+  line-height: 1.5;
+}
+/* the pixel octagon, 12 units across */
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  aspect-ratio: 1;
+  margin-bottom: 20px;
+  overflow: hidden;
+  background: var(--tint);
+  color: var(--ink);
+  font: 900 2.5rem / 1 var(--display);
+  letter-spacing: -0.02em;
+  clip-path: polygon(
+    33.33% 0,
+    66.67% 0,
+    66.67% 8.33%,
+    83.33% 8.33%,
+    83.33% 16.67%,
+    91.67% 16.67%,
+    91.67% 33.33%,
+    100% 33.33%,
+    100% 66.67%,
+    91.67% 66.67%,
+    91.67% 83.33%,
+    83.33% 83.33%,
+    83.33% 91.67%,
+    66.67% 91.67%,
+    66.67% 100%,
+    33.33% 100%,
+    33.33% 91.67%,
+    16.67% 91.67%,
+    16.67% 83.33%,
+    8.33% 83.33%,
+    8.33% 66.67%,
+    0 66.67%,
+    0 33.33%,
+    8.33% 33.33%,
+    8.33% 16.67%,
+    16.67% 16.67%,
+    16.67% 8.33%,
+    33.33% 8.33%
+  );
+}
+/* fine pointers: on hover the octagon coarsens twice and snaps back to sharp */
+@keyframes coarsen {
+  0%,
+  67% {
+    clip-path: polygon(
+      33.33% 0,
+      66.67% 0,
+      66.67% 16.67%,
+      83.33% 16.67%,
+      83.33% 33.33%,
+      100% 33.33%,
+      100% 66.67%,
+      83.33% 66.67%,
+      83.33% 83.33%,
+      66.67% 83.33%,
+      66.67% 100%,
+      33.33% 100%,
+      33.33% 83.33%,
+      16.67% 83.33%,
+      16.67% 66.67%,
+      0 66.67%,
+      0 33.33%,
+      16.67% 33.33%,
+      16.67% 16.67%,
+      33.33% 16.67%
+    );
+  }
+  33% {
+    clip-path: polygon(
+      25% 0,
+      75% 0,
+      75% 25%,
+      100% 25%,
+      100% 75%,
+      75% 75%,
+      75% 100%,
+      25% 100%,
+      25% 75%,
+      0 75%,
+      0 25%,
+      25% 25%
+    );
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .cell:hover .avatar {
+    animation: coarsen 300ms step-end;
+  }
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* phones: one column, the avatar beside the words */
+@container (max-width: 559px) {
+  .cell,
+  .card {
+    grid-row: auto;
+    grid-template-rows: none;
+  }
+  .card {
+    grid-template-columns: 72px minmax(0, 1fr);
+    column-gap: 16px;
+    align-content: start;
+  }
+  .avatar {
+    grid-row: 1 / span 3;
+    width: 72px;
+    margin: 0;
+    font-size: 1.75rem;
+  }
+  .card > :not(.avatar) {
+    grid-column: 2;
+  }
+}

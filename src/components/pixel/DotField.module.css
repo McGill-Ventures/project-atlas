@@ -1,0 +1,51 @@
+/* The field is its own container, so in a narrow column the pitch shrinks in whole pixels instead of overflowing. */
+.field {
+  container-type: inline-size;
+}
+.dots {
+  --pitch: clamp(2px, round(down, (100cqi + var(--gap)) / var(--cols), 1px), var(--cell) + var(--gap));
+  --c: max(1px, round(var(--pitch) * var(--k), 1px));
+  position: relative;
+  width: calc(var(--cols) * var(--pitch) - var(--pitch) + var(--c));
+  height: calc(var(--rows) * var(--pitch) - var(--pitch) + var(--c));
+}
+.dots::before,
+.dots::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  background: conic-gradient(at var(--c) var(--c), transparent 75%, currentColor 0) 0 0 / var(--pitch) var(--pitch);
+}
+.dots::before {
+  top: 0;
+  width: 100%;
+  height: calc(var(--full) * var(--pitch));
+}
+.dots::after {
+  top: calc(var(--full) * var(--pitch));
+  width: calc(var(--rest) * var(--pitch));
+  height: var(--pitch);
+}
+.ink {
+  color: var(--ink);
+}
+.shade {
+  color: var(--shade);
+}
+.tint {
+  color: var(--tint);
+}
+
+@keyframes rows {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :global(.js) .field:not([data-in]) .dots {
+    clip-path: inset(0 0 100% 0);
+  }
+  .field[data-in] .dots {
+    animation: rows var(--dur) steps(var(--rows), jump-start);
+  }
+}

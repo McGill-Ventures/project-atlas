@@ -1,0 +1,309 @@
+/* the ask is the only yellow on the page, so it wins the eye by isolation. Field stays the chapter blue. */
+.back {
+  --donate: #ffd23f;
+  --donate-ink: var(--night-ink);
+  --donate-shadow: var(--night);
+  display: contents;
+}
+:global(.chapter) .top {
+  margin-top: clamp(28px, 5cqi, 56px);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+}
+:global(.chapter) .intro :global(.lead) {
+  margin-bottom: 32px;
+}
+:global(.chapter) .intro .donate:global(.big) {
+  min-height: 72px;
+  margin-top: 0;
+  padding-block: 12px;
+  color: var(--donate-ink);
+  font-size: clamp(1.5rem, 8cqi, 2rem);
+}
+:global(.chapter) .donate:global(.button)::before {
+  background: var(--donate);
+}
+:global(.chapter) .donate:global(.button)::after {
+  background: var(--donate-shadow);
+}
+:global(.chapter) .companies {
+  margin: 28px 0 0;
+}
+/* inline padding grows the tap target without moving the line */
+.companies a {
+  padding-block: 4px;
+}
+
+/* budget: one block per $1,000 in the legend's tones. --c is one block, sized so 25 span the column. */
+.budget {
+  --tint: color-mix(in oklab, var(--field) 60%, var(--ink));
+  /* the darkest tone goes to night so it parts from the field (2.5:1) and the tint (6.4:1) */
+  --shade: var(--night);
+}
+.meter,
+.legend {
+  --c: calc((100cqi - 24 * 4px) / 25);
+}
+@container (max-width: 759px) {
+  .budget {
+    margin-top: 36px;
+  }
+}
+.meter {
+  --meter-cell: var(--c);
+  --meter-gap: 4px;
+  /* the travel blocks keep a full-ink outline, so the three tones also differ in shape */
+  --rule: var(--ink);
+  margin-bottom: 24px;
+}
+@container (max-width: 439px) {
+  .meter,
+  .legend {
+    --c: calc((100cqi - 9 * 4px) / 10);
+  }
+  .meter {
+    --meter-cols: 10;
+  }
+}
+.legend {
+  --s: min(var(--c), 24px);
+  width: 100%;
+  border-collapse: collapse;
+}
+.legend tr {
+  border-top: 2px solid var(--rule);
+}
+.legend tfoot tr {
+  border-top-color: var(--ink);
+}
+.legend th,
+.legend td {
+  padding: 12px 0;
+  vertical-align: top;
+  text-align: left;
+  font-weight: 400;
+}
+.legend td:first-child {
+  width: calc(var(--s) + 12px);
+  padding-top: calc(12px + (1.5em - var(--s)) / 2);
+}
+.legend tfoot :is(th, td) {
+  padding-bottom: 0;
+}
+.legend b {
+  display: block;
+  font-weight: 500;
+}
+.legend th span {
+  display: block;
+  max-width: 34ch;
+  font-size: var(--step-small);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.legend td:last-child {
+  padding-left: 16px;
+  text-align: right;
+  white-space: nowrap;
+  font: 900 var(--display-s) / 1.5rem var(--display);
+  font-size: clamp(1.125rem, 5cqi, 1.5rem);
+  letter-spacing: -0.01em;
+}
+.swatch {
+  display: block;
+  width: var(--s);
+  height: var(--s);
+}
+.ink {
+  background: var(--ink);
+}
+.tint {
+  background: var(--tint);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.shade {
+  background: var(--shade);
+}
+
+/* tiers: three tickets, stub over perks, torn along a row of square holes */
+.tiers {
+  container: tiers / inline-size;
+  display: grid;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@container (min-width: 880px) {
+  .tiers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto 8px 1fr auto;
+    row-gap: 0;
+  }
+}
+.tiers > li {
+  container: ticket / inline-size;
+  display: grid;
+}
+/* the .block shadow without its press: only the button inside should move */
+.ticket {
+  display: grid;
+  filter: drop-shadow(6px 6px 0 var(--shade));
+}
+/* side by side, every ticket shares the stub, perforation and perks rows, so the perk lists start on one line */
+@container tiers (min-width: 880px) {
+  /* a container cannot be a subgrid, so the tickets measure against the row instead */
+  .tiers > li {
+    container-type: normal;
+  }
+  .tiers > li,
+  .tiers .ticket,
+  .tiers .paper {
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+  }
+}
+.paper {
+  display: grid;
+  grid-template-rows: auto 8px 1fr auto;
+  background: #fff;
+  color: var(--night-ink);
+}
+.stub {
+  padding: 24px 24px 20px;
+}
+:global(.chapter) .stub h3 {
+  margin: 0 0 8px;
+}
+:global(.chapter) .price {
+  margin: 0;
+  color: var(--field);
+  font: 900 clamp(2.5rem, 16cqi, 3.5rem) / 0.9 var(--display);
+  letter-spacing: -0.03em;
+}
+/* side by side the ticket is no container, so size the type from one ticket's share of the row */
+@container tiers (min-width: 880px) {
+  :global(.chapter) .stub h3 {
+    font-size: clamp(1.125rem, (100cqi - 48px) * 0.012, 1.75rem);
+  }
+  :global(.chapter) .price {
+    font-size: clamp(2.5rem, (100cqi - 48px) * 0.16 / 3, 3.5rem);
+  }
+}
+.perf {
+  margin: 0 4px 0 12px;
+  background: linear-gradient(90deg, var(--field) 0 8px, transparent 0) 0 0 / 16px 8px space no-repeat;
+}
+.perks {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  margin: 0;
+  padding: 20px 24px 28px;
+  list-style: none;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.perks li {
+  position: relative;
+  padding-left: 20px;
+  text-wrap: pretty;
+}
+.perks li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(0.75em - 4px);
+  width: 8px;
+  height: 8px;
+  background: var(--field);
+}
+/* each ticket's own action, on the shared last row so the three line up. Blue, so the yellow Donate stays alone. */
+:global(.chapter) .cta:global(.button) {
+  --d: 4px;
+  margin: 0 24px 28px;
+  padding: 10px 16px;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+}
+/* one line in every ticket: three across, size from one ticket's share of the row */
+@container tiers (min-width: 880px) {
+  :global(.chapter) .cta:global(.button) {
+    font-size: clamp(14px, (100cqi - 48px) * 0.0155, 16px);
+  }
+}
+@container ticket (max-width: 320px) {
+  :global(.chapter) .cta:global(.button) {
+    padding-inline: 8px;
+    font-size: 15px;
+  }
+}
+:global(.chapter) .cta:global(.button)::before {
+  background: var(--field);
+}
+:global(.chapter) .cta:global(.button):focus-visible {
+  outline-color: var(--field);
+}
+/* a lone full-width ticket turns sideways: stub on the left, perforation running down */
+@container ticket (min-width: 560px) {
+  .paper {
+    grid-template-rows: 1fr auto;
+    grid-template-columns: minmax(0, 14rem) 8px minmax(0, 1fr);
+  }
+  .stub,
+  .perf {
+    grid-row: 1 / 3;
+  }
+  .perks,
+  :global(.chapter) .cta:global(.button) {
+    grid-column: 3;
+  }
+  :global(.chapter) .cta:global(.button) {
+    justify-self: start;
+    margin-left: 28px;
+  }
+  .perf {
+    margin: 12px 0 4px;
+    background: linear-gradient(var(--field) 0 8px, transparent 0) 0 0 / 8px 16px no-repeat space;
+  }
+  .perks {
+    padding: 24px 24px 28px 28px;
+  }
+}
+
+:global(.chapter) .after {
+  margin: 32px 0 0;
+}
+
+.close {
+  display: grid;
+  gap: 12px 48px;
+  margin-top: clamp(56px, 8cqi, 96px);
+  padding-top: 20px;
+}
+:global(.chapter) .close p {
+  margin: 0;
+  max-width: 46ch;
+}
+.close a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  justify-self: start;
+  font-weight: 500;
+  font-size: var(--step-lead);
+  line-height: 1.32;
+  overflow-wrap: anywhere;
+}
+@container (min-width: 760px) {
+  .close {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+  }
+}

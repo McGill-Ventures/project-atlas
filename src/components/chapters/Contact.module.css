@@ -1,0 +1,155 @@
+/* the night field swallows a darkened shadow, so blocks here cast the lilac one the nav uses */
+.root {
+  --shade: var(--purple);
+  --tint: color-mix(in oklab, var(--field) 86%, var(--ink));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+:global(.chapter) .root .email {
+  display: inline-block;
+  max-width: 100%;
+  font: 900 clamp(1.75rem, 5.4cqi, 4rem) / 1.05 var(--display);
+  letter-spacing: -0.03em;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.12em;
+  overflow-wrap: anywhere;
+}
+@media (hover: hover) and (pointer: fine) {
+  :global(.chapter) .root .email:hover {
+    text-decoration-color: var(--purple);
+  }
+}
+
+.socials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@container (min-width: 640px) {
+  .socials {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+.socials li {
+  display: grid;
+}
+:global(.chapter) .root .tile {
+  --d: 6px;
+  display: grid;
+  text-decoration: none;
+}
+/* one icon unit in whole pixels: the logo, the arrow and the nudge all step on it */
+.face {
+  --px: 3px;
+  --pad: 16px;
+  display: grid;
+  grid-template:
+    "icon arrow" auto
+    "name name" 1fr
+    / minmax(0, 1fr) auto;
+  row-gap: 24px;
+  padding: var(--pad);
+  background: var(--tint);
+  color: var(--ink);
+}
+@container (min-width: 640px) {
+  .face {
+    --pad: 20px;
+    row-gap: 32px;
+  }
+}
+.icon {
+  grid-area: icon;
+  display: block;
+  width: calc(16 * var(--px));
+  height: calc(16 * var(--px));
+}
+.arrow {
+  grid-area: arrow;
+  display: block;
+  width: calc(7 * var(--px));
+  height: calc(7 * var(--px));
+}
+.name {
+  grid-area: name;
+  align-self: end;
+  margin-bottom: -0.175em;
+  font: 900 clamp(1rem, 2.4cqi, 1.75rem) / 1.05 var(--display);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.tile:focus-visible .face {
+  background: var(--ink);
+  color: var(--field);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover .face {
+    background: var(--ink);
+    color: var(--field);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .arrow {
+    transition: translate 160ms steps(2);
+  }
+  .tile:is(:hover, :focus-visible) .arrow {
+    translate: calc(2 * var(--px)) calc(-2 * var(--px));
+  }
+}
+
+/* the closing bar: both links centre the same text line, so they share a baseline */
+.bar {
+  display: grid;
+  gap: 8px 24px;
+  margin-top: clamp(64px, 9cqi, 112px);
+  padding-top: 16px;
+}
+@container (min-width: 640px) {
+  .bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+.sign,
+.up {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  font-weight: 500;
+}
+.sign {
+  gap: 12px;
+}
+:global(.chapter) .sign img {
+  display: block;
+  flex: none;
+  width: 40px;
+  height: auto;
+}
+:global(.chapter) .root .sign {
+  text-decoration: none;
+}
+.sign span {
+  text-wrap: balance;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.upArrow {
+  width: 14px;
+  height: 14px;
+  margin-left: 8px;
+}
+:global(.chapter) .root .credits {
+  grid-column: 1 / -1;
+  margin: 12px 0 0;
+  max-width: 72ch;
+  color: color-mix(in srgb, var(--ink) 60%, var(--field));
+}

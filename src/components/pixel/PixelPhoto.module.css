@@ -1,0 +1,64 @@
+.figure {
+  display: grid;
+  align-content: start;
+}
+/* the tag shares the frame's cell so it stays on the photo's bottom edge even when the figure is stretched */
+.figure > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+/* room for the caption tag that hangs over the bottom edge */
+.captioned {
+  padding-bottom: calc(var(--u, 4px) * 3);
+}
+.frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--px-ratio);
+  background: var(--tint);
+}
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mosaic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.tag {
+  align-self: end;
+  justify-self: start;
+  max-width: calc(100% - var(--u, 4px) * 6);
+  margin: 0 0 0 calc(var(--u, 4px) * 3);
+  translate: 0 50%;
+  padding: var(--u, 4px) calc(var(--u, 4px) * 2);
+  background: var(--ink);
+  color: var(--field);
+}
+/* a whole-pixel line box, so the tag is 28px tall and sits exactly half over the edge */
+.tag > span {
+  display: block;
+  line-height: 20px;
+}
+
+/* The mosaic. Without JS or under reduced motion the image shows straight away. */
+@keyframes hold {
+  from,
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* before hydration, hidden for at most 3s in case the script never runs */
+  :global(.js) .figure:not([data-px]) .frame img {
+    animation: hold 3s;
+  }
+  :global(.js) .figure[data-px="hold"] .frame img {
+    opacity: 0;
+  }
+}

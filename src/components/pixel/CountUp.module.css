@@ -1,0 +1,11 @@
+/* the final value holds the width, the counting value is laid over it */
+.count {
+  display: inline-grid;
+  font-variant-numeric: tabular-nums;
+}
+.count > * {
+  grid-area: 1 / 1;
+}
+.ghost {
+  color: transparent;
+}

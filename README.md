@@ -20,9 +20,13 @@ Open http://localhost:3000.
 ## Where things live
 
 - `src/content.ts` holds the links, the section list (`CHAPTERS`) and the data behind every list on the page.
-- `src/app/page.tsx` is the page: the hero mount points, then one `Chapter` per section.
-- `src/components/Nav.tsx` is the top nav, which highlights the section on screen.
-- `src/app/globals.css` is all the styling, in plain CSS.
+- `src/app/page.tsx` is the page: the hero mount points, then one chapter per section.
+- `src/components/chapters/` has one component and one CSS module per section.
+- `src/components/Chapter.tsx` is the shared section header: the pin tag, the landmark name, the landmark figure and the title.
+- `src/components/pixel/` is the pixel kit: `PixelPhoto`, `CountUp`, `BlockMeter`, `DotField`, `Landmark`, `SfMap`, `SocialIcon`, `Plane`.
+- `src/components/Nav.tsx` is the top nav, which highlights the section on screen and moves the plane with scroll.
+- `src/components/InView.tsx` marks `[data-reveal]` elements with `data-in` once they are on screen. The CSS does the rest.
+- `src/app/globals.css` holds the hero, the nav, the tokens and the shared utilities (`.label`, `.notch`, `.block`, `.button`).
 - `public/flight/flight.js` is the hero (three.js plus the flight and map code).
 - `public/photos/` holds the photos used in the sections.
 
@@ -47,15 +51,19 @@ The section ids and colours in `CHAPTERS` must match the pins inside the bundle.
 
 ## Design rules
 
-- Fonts: Red Hat Display 900 for display type, Red Hat Text for everything else.
+- Fonts: Red Hat Display 900 for display type, Red Hat Text for everything else, Jersey 15 only for small labels (the `.label` class).
 - Each section has one field colour and one ink colour, set in `CHAPTERS` and shared with its map pin.
-- Buttons are square-cornered.
+- Everything sits on a 4px grid. Corners are stair-stepped (`.notch`), never rounded. Shadows are hard offsets (`.block`), never blurred.
+- Data is drawn with blocks, to scale, with no unit notes.
+- Motion runs in steps, once, when a thing enters view. Hidden start states only apply under `.js` and `prefers-reduced-motion: no-preference`.
+- The Donate button is the only yellow element on the page. Keep it that way.
 - Without WebGL or JavaScript the hero is dropped and the sections stand on their own.
 - The flight is skipped under `prefers-reduced-motion`.
 
 ## Photo sources
 
 - `cohort-osler.jpg` was supplied by the team.
-- `north-star.jpg` comes from the McGill Ventures site (`public/events/northstar_2026/ns26_03.jpg`).
-- The other photos and posters were taken from the Atlas Flight artifact.
+- The Toronto, North Star and Scarlet Pitch photos and the two headshots come from the McGill Ventures site repo (`public/events/` and `public/headshots/team/`), scaled down to 2000px.
+- The Cal Hacks photos (`calhacks-*.jpg`, `sf-night.jpg`) are Thai's own, from his Cal Hacks 13.0 write-up.
+- The two posters were taken from the Atlas Flight artifact.
 - Map credits are listed in the Contact section of the page.

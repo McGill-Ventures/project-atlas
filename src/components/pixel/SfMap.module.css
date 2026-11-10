@@ -1,0 +1,222 @@
+.map {
+  container: sfmap / inline-size;
+  margin: 0;
+  --land: color-mix(in oklab, var(--field) 80%, var(--ink));
+  --muted: color-mix(in srgb, var(--night-ink) 68%, var(--ink));
+}
+/* a 2px rule around the water, stepped at the corners like every frame on the page */
+.plate {
+  padding: 2px;
+  background: color-mix(in srgb, var(--ink) 28%, var(--field));
+}
+.chart {
+  position: relative;
+  aspect-ratio: 104 / 60;
+  background: var(--field);
+}
+.chart svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.shadow {
+  fill: var(--shade);
+}
+.land {
+  fill: var(--land);
+}
+.park {
+  fill: color-mix(in oklab, var(--field) 86%, #000);
+}
+.road {
+  fill: color-mix(in oklab, var(--field) 60%, var(--ink));
+}
+.bridge {
+  fill: color-mix(in oklab, var(--field) 40%, var(--night-ink));
+}
+.leader {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4px;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: square;
+}
+
+.sea,
+.bay,
+.north {
+  position: absolute;
+  line-height: 20px;
+}
+.sea {
+  left: calc(var(--u) * 6);
+  top: 60%;
+}
+.bay {
+  right: calc(var(--u) * 6);
+  bottom: calc(var(--u) * 6);
+  text-align: right;
+}
+.north {
+  top: calc(var(--u) * 6);
+  right: calc(var(--u) * 6);
+  display: grid;
+  justify-items: center;
+  gap: var(--u);
+}
+/* a stepped arrow over the N */
+.north::before {
+  content: "";
+  width: 12px;
+  height: 8px;
+  background: var(--ink);
+  clip-path: polygon(4px 0, 8px 0, 8px 4px, 12px 4px, 12px 8px, 0 8px, 0 4px, 4px 4px);
+}
+
+.marker {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  translate: -50% -50%;
+  background: var(--ink);
+  box-shadow: 4px 4px 0 var(--night-ink);
+}
+.tag {
+  position: absolute;
+  display: grid;
+  padding: var(--u) calc(var(--u) * 2);
+  translate: 0 -50%;
+  background: var(--ink);
+  color: var(--field);
+  white-space: nowrap;
+}
+.left {
+  translate: -100% -50%;
+}
+.name {
+  font-size: var(--step-small);
+  font-weight: 500;
+  line-height: 20px;
+}
+.note {
+  color: var(--muted);
+  line-height: 20px;
+}
+.tag .letter {
+  display: none;
+}
+
+.caption {
+  position: relative;
+  display: table;
+  margin: -14px 0 0 calc(var(--u) * 3);
+  padding: var(--u) calc(var(--u) * 2);
+  background: var(--ink);
+  color: var(--field);
+  line-height: 20px;
+}
+/* wide: the tags name the places, so the list is only for screen readers */
+.legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* narrow: lettered chips at the end of each leader and a legend under the map */
+@container sfmap (max-width: 879px) {
+  .marker {
+    width: 8px;
+    height: 8px;
+    box-shadow: 2px 2px 0 var(--night-ink);
+  }
+  .leader {
+    stroke-width: 2px;
+  }
+  .tag {
+    padding: 0;
+  }
+  .tag :is(.name, .note) {
+    display: none;
+  }
+  .tag .letter {
+    display: block;
+  }
+  .letter {
+    width: 16px;
+    height: 16px;
+    background: var(--ink);
+    color: var(--field);
+    font-weight: 400;
+    line-height: 16px;
+    text-align: center;
+  }
+  .legend {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    display: grid;
+    gap: calc(var(--u) * 4) calc(var(--u) * 6);
+    margin: calc(var(--u) * 6) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .legend li {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr);
+    column-gap: calc(var(--u) * 3);
+    align-items: baseline;
+  }
+  .legend .letter {
+    grid-row: span 2;
+    align-self: start;
+    margin-top: 2px;
+  }
+  .legend .name {
+    font-size: var(--step-body);
+    line-height: 24px;
+  }
+  .legend .note {
+    color: var(--ink);
+  }
+}
+@container sfmap (min-width: 520px) and (max-width: 879px) {
+  .legend {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container sfmap (max-width: 559px) {
+  .sea,
+  .bay {
+    display: none;
+  }
+}
+
+/* the pins drop onto the map one after another, then their leaders and tags appear */
+@media (prefers-reduced-motion: no-preference) {
+  .marker {
+    transition:
+      opacity 240ms steps(3),
+      translate 240ms steps(3);
+    transition-delay: calc(var(--i) * 120ms + 200ms);
+  }
+  .tag,
+  .leader {
+    transition: opacity 160ms steps(2);
+    transition-delay: calc(var(--i) * 120ms + 440ms);
+  }
+  :global(.js) .map:not([data-in]) .marker {
+    opacity: 0;
+    translate: -50% calc(-50% - 24px);
+  }
+  :global(.js) .map:not([data-in]) :is(.tag, .leader) {
+    opacity: 0;
+  }
+}

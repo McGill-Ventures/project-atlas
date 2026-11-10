@@ -1,0 +1,305 @@
+.body {
+  display: grid;
+  gap: calc(var(--u) * 12) calc(var(--u) * 16);
+  align-items: start;
+}
+.copy :global(.lead) {
+  text-box: trim-start cap alphabetic;
+}
+@container (min-width: 960px) {
+  /* the pass stretches to the copy column, so both end on one line */
+  .body {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: stretch;
+  }
+}
+.passBox > :global(.block),
+.pass {
+  height: 100%;
+}
+.cta {
+  margin-top: calc(var(--u) * 2);
+}
+
+/* the boarding pass: white paper, dark print and band, a stub behind a perforation */
+.passBox {
+  container: pass / inline-size;
+  min-width: 0;
+}
+.pass {
+  --paper-ink: var(--night-ink);
+  --muted: color-mix(in srgb, var(--night-ink) 68%, var(--ink));
+  --hair: color-mix(in srgb, var(--night-ink) 16%, var(--ink));
+  --band: calc(var(--u) * 10);
+  --pad: calc(var(--u) * 6);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--u) * 6) calc(var(--u) * 40);
+  background: var(--ink);
+  color: var(--paper-ink);
+}
+.passBox .pass :is(p, dl, dd) {
+  margin: 0;
+  max-width: none;
+}
+.pass :global(.label) {
+  color: var(--muted);
+}
+.passBox .band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 4);
+  height: var(--band);
+  padding: 0 var(--pad);
+  background: var(--night-ink);
+  color: var(--paper);
+  white-space: nowrap;
+}
+
+.main {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.cities {
+  flex: 1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-content: center;
+  gap: calc(var(--u) * 4);
+  padding: calc(var(--u) * 8) var(--pad);
+  font-size: clamp(1.75rem, 16cqi - 10px, 4.5rem);
+}
+.port {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.port b {
+  font: 900 1em / 1 var(--display);
+  letter-spacing: -0.02em;
+}
+.port :global(.label),
+.leg :global(.label) {
+  margin-top: calc(var(--u) * 2);
+  color: var(--paper-ink);
+}
+.to {
+  align-items: flex-end;
+  text-align: right;
+}
+.leg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+.leg :global(.label) {
+  color: var(--muted);
+  white-space: nowrap;
+}
+.route {
+  position: relative;
+  align-self: stretch;
+  height: 1em;
+  color: var(--field);
+}
+.route::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 2px);
+  height: 4px;
+  background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 12px);
+}
+.plane {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  translate: 0 -50%;
+  box-sizing: content-box;
+  padding: 0 var(--u);
+  font-size: round(clamp(22px, 7cqi, 33px), 11px);
+  background: var(--ink);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  border-top: 2px solid var(--hair);
+  background: var(--hair);
+}
+.fields > div {
+  padding: calc(var(--u) * 4) var(--pad) var(--pad);
+  background: var(--ink);
+}
+.fields dd {
+  margin-top: calc(var(--u) * 2);
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: balance;
+  text-box: trim-end alphabetic;
+}
+
+/* holes in field colour. Each tile carries its trailing gap, so "space" spreads whole holes evenly. */
+.perf {
+  position: relative;
+  background: linear-gradient(var(--night-ink) 0 0) top / 100% var(--band) no-repeat, var(--ink);
+}
+.perf::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--band) + var(--u) * 2) 0 0;
+  background: var(--field);
+  mask: linear-gradient(#000 50%, transparent 0) center / calc(var(--u) * 2) calc(var(--u) * 4) no-repeat space;
+}
+
+/* wide stub: the numeral, then a barcode that grows to the pass's last baseline */
+.stub {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.season {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 3);
+  padding: var(--pad) var(--pad) 0;
+}
+.season b {
+  font: 900 6rem / 1 var(--display);
+  letter-spacing: -0.02em;
+  text-box: trim-both cap alphabetic;
+}
+.mini {
+  width: 11px;
+  height: 11px;
+  vertical-align: -1px;
+}
+.barcode {
+  flex: 1;
+  display: flex;
+  min-height: calc(var(--u) * 12);
+  margin: var(--pad);
+}
+.barcode i {
+  flex: none;
+}
+.barcode i:nth-child(odd) {
+  background: var(--paper-ink);
+}
+
+/* narrow: the stub tears off under the main part */
+@container pass (max-width: 559px) {
+  .pass {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .perf {
+    height: calc(var(--u) * 6);
+    background: var(--ink);
+  }
+  .perf::before {
+    inset: 0 0 0 calc(var(--u) * 2);
+    mask: linear-gradient(90deg, #000 50%, transparent 0) center / calc(var(--u) * 4) calc(var(--u) * 2) space
+      no-repeat;
+  }
+  .stub {
+    display: grid;
+    grid-template: auto / auto auto minmax(0, 1fr);
+    align-items: end;
+    column-gap: calc(var(--u) * 4);
+    padding: calc(var(--u) * 3) var(--pad) var(--pad);
+  }
+  .passBox .stub .band {
+    grid-area: 1 / 2;
+    height: auto;
+    padding: 0;
+    background: none;
+    color: var(--muted);
+    text-box: trim-end alphabetic;
+  }
+  .season {
+    grid-area: 1 / 1;
+    justify-content: flex-start;
+    gap: calc(var(--u) * 2);
+    padding: 0;
+  }
+  .season b {
+    font-size: 3rem;
+  }
+  .barcode {
+    grid-area: 1 / 3;
+    justify-self: end;
+    height: calc(var(--u) * 12);
+    margin: 0;
+  }
+}
+@container pass (max-width: 419px) {
+  .pass {
+    --pad: calc(var(--u) * 4);
+  }
+}
+/* the label row no longer fits: the distance rides above the route and the city names may run under it */
+@container (max-width: 339px) {
+  .leg {
+    position: relative;
+  }
+  .leg :global(.label) {
+    position: absolute;
+    top: calc(var(--u) * -1);
+    left: 50%;
+    translate: -50% -100%;
+    margin: 0;
+  }
+  .port :global(.label) {
+    display: flex;
+    width: 0;
+    white-space: nowrap;
+  }
+  .to :global(.label) {
+    justify-content: flex-end;
+  }
+}
+/* phones: the fields become a label and value table so short values never break */
+@container pass (max-width: 319px) {
+  .passBox .stub .band {
+    display: none;
+  }
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fields > div {
+    display: grid;
+    grid-template-columns: calc(var(--u) * 24) minmax(0, 1fr);
+    align-items: baseline;
+    padding-block: calc(var(--u) * 3);
+  }
+  .fields dd {
+    margin: 0;
+    text-box: none;
+  }
+}
+
+.body + .map {
+  margin-top: round(clamp(48px, 8cqi, 96px), 4px);
+}
+
+/* one flight, in steps: the dots fill in behind the plane and it lands at the end of the route */
+@media (prefers-reduced-motion: no-preference) {
+  .plane {
+    transition: right 640ms steps(8) 240ms;
+  }
+  .route::before {
+    clip-path: inset(0);
+    transition: clip-path 640ms steps(8) 240ms;
+  }
+  :global(.js) .route:not([data-in]) .plane {
+    right: calc(100% - 1em - var(--u) * 2);
+  }
+  :global(.js) .route:not([data-in])::before {
+    clip-path: inset(0 100% 0 0);
+  }
+}
