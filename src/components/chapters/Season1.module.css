@@ -17,6 +17,19 @@
     --g: 24px;
   }
 }
+.trip {
+  --lu: 2px;
+}
+@container (min-width: 600px) {
+  .trip {
+    --lu: 3px;
+  }
+}
+@container (min-width: 900px) {
+  .trip {
+    --lu: 4px;
+  }
+}
 
 /* the week as a route: Montreal, Toronto, Montreal. Phones read it down, wider screens across. */
 .trip {
@@ -71,10 +84,31 @@
   background: linear-gradient(var(--ink) 0 4px, transparent 0) 0 0 / 4px 8px no-repeat space;
   transform-origin: top;
 }
+/* Toronto's model, one art unit per --lu like the header ones: beside the stop on phones, on the route line wider */
+.tower {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+.stop:nth-child(2) {
+  min-height: calc(var(--th) * var(--lu));
+  padding-right: calc(var(--tw) * var(--lu) + 16px);
+}
 @container (min-width: 560px) {
   .trip {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--g);
+    margin-top: 32px;
+    padding-top: calc(var(--th) * var(--lu) - var(--mk) / 2 + 2px);
+  }
+  .stop:nth-child(2) {
+    min-height: 0;
+    padding-right: 0;
+  }
+  .tower {
+    right: auto;
+    bottom: calc(100% - var(--mk) / 2 + 2px);
+    left: calc(var(--mk) + 12px);
   }
   .stop {
     grid-template-columns: minmax(0, 1fr);
@@ -263,6 +297,15 @@
   }
   .stop::after {
     transition: scale 300ms steps(6) calc(var(--i, 0) * 360ms + 160ms);
+  }
+  /* once Toronto lights, its tower builds up from the base in ten bands of six units, then the beacon blinks */
+  .tower {
+    --blink-at: 1200ms;
+    clip-path: inset(0);
+    transition: clip-path 600ms steps(10) 600ms;
+  }
+  :global(.js) .trip:not([data-in]) .tower {
+    clip-path: inset(100% 0 0 0);
   }
   :global(.js) .trip:not([data-in]) :is(.marker, .date, .what) {
     opacity: 0;
