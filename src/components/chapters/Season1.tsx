@@ -1,5 +1,6 @@
 import { Chapter } from "@/components/Chapter";
 import { CountUp } from "@/components/pixel/CountUp";
+import { Landmark, landmarkCols, landmarkRows } from "@/components/pixel/Landmark";
 import { PixelPhoto } from "@/components/pixel/PixelPhoto";
 import { SEASON_1_LEAD, SEASON_1_PHOTOS, SEASON_1_TALLY, SEASON_1_TRIP } from "@/content";
 import styles from "./Season1.module.css";
@@ -11,12 +12,17 @@ export function Season1() {
     <Chapter id="season1">
       <p className="lead">{SEASON_1_LEAD}</p>
 
-      <ol className={styles.trip} data-reveal="route">
+      <ol
+        className={styles.trip}
+        data-reveal="route"
+        style={{ "--tw": landmarkCols("cnTower"), "--th": landmarkRows("cnTower") } as React.CSSProperties}
+      >
         {SEASON_1_TRIP.map((stop, i) => (
           <li key={stop.date} className={styles.stop} style={{ "--i": i } as React.CSSProperties}>
             <span className={styles.marker} aria-hidden="true" />
             <p className={`${styles.date} label`}>{stop.date}</p>
             <p className={styles.what}>{stop.text}</p>
+            {i === 1 && <Landmark id="cnTower" className={styles.tower} />}
           </li>
         ))}
       </ol>

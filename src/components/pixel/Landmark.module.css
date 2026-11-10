@@ -3,7 +3,7 @@
   --deep: color-mix(in oklab, var(--ink) 38%, var(--field));
   display: block;
   width: calc(var(--cols) * var(--lu, 2px));
-  height: calc(40 * var(--lu, 2px));
+  height: calc(var(--rows) * var(--lu, 2px));
 }
 .ink {
   fill: var(--ink);
@@ -40,11 +40,14 @@
 .contact {
   --accent: #e0473c;
 }
+.cnTower {
+  --accent: #ff5a4f;
+}
 
 /* the lights blink three times once the header has built the model, then stay on */
 @media (prefers-reduced-motion: no-preference) {
   :global([data-in]) .blink {
-    animation: beacon 2400ms steps(1) 960ms 3;
+    animation: beacon 2400ms steps(1) var(--blink-at, 960ms) 3;
   }
   :global([data-in]) .team .blink {
     animation: window 7s steps(1) 960ms 3;
