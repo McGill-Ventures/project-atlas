@@ -1,0 +1,278 @@
+.trip,
+.bento,
+.strip {
+  --g: 16px;
+}
+@container (min-width: 560px) {
+  .trip,
+  .bento,
+  .strip {
+    --g: 20px;
+  }
+}
+@container (min-width: 900px) {
+  .trip,
+  .bento,
+  .strip {
+    --g: 24px;
+  }
+}
+
+/* the week as a route: Montreal, Toronto, Montreal. Phones read it down, wider screens across. */
+.trip {
+  --mk: 16px;
+  display: grid;
+  gap: calc(var(--g) + 8px);
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--mk) minmax(0, 1fr);
+  align-content: start;
+  column-gap: 16px;
+}
+.marker {
+  align-self: center;
+  width: var(--mk);
+  height: var(--mk);
+  background: var(--ink);
+  box-shadow: 4px 4px 0 var(--shade);
+}
+/* the two Montreal ends are open blocks, Toronto is solid */
+.stop:not(:nth-child(2)) .marker {
+  background: var(--field);
+  box-shadow:
+    inset 0 0 0 4px var(--ink),
+    4px 4px 0 var(--shade);
+}
+:global(.chapter) .date {
+  margin: 0;
+  line-height: 20px;
+}
+:global(.chapter) .what {
+  grid-column: 2;
+  max-width: 34ch;
+  margin: 8px 0 0;
+  font-size: var(--step-small);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+/* a dotted block line from this stop to the next */
+.stop:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--mk) + 12px);
+  bottom: calc(-1 * (var(--g) + 8px) + 8px);
+  left: calc(var(--mk) / 2 - 2px);
+  width: 4px;
+  background: linear-gradient(var(--ink) 0 4px, transparent 0) 0 0 / 4px 8px no-repeat space;
+  transform-origin: top;
+}
+@container (min-width: 560px) {
+  .trip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--g);
+  }
+  .stop {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .marker {
+    margin-bottom: 16px;
+  }
+  :global(.chapter) .what {
+    grid-column: 1;
+  }
+  .stop:not(:last-child)::after {
+    top: calc(var(--mk) / 2 - 2px);
+    bottom: auto;
+    left: calc(var(--mk) + 12px);
+    right: calc(-1 * var(--g) + 8px);
+    width: auto;
+    height: 4px;
+    background: linear-gradient(90deg, var(--ink) 0 4px, transparent 0) 0 0 / 8px 4px space no-repeat;
+    transform-origin: left;
+  }
+}
+
+/* the lead photo with the tally: rows of tiles on phones, a bento from 900px */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--g);
+  margin-top: 48px;
+}
+.bento .photo {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.tally {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  gap: inherit;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cell {
+  --d: 6px;
+  --n: 8px;
+  display: grid;
+  grid-column: 1 / -1;
+}
+.face {
+  display: grid;
+  grid-template-columns: 2.55em minmax(0, 1fr);
+  align-items: center;
+  column-gap: 16px;
+  padding: 16px;
+  background: var(--ink);
+  color: var(--night-ink);
+  font-size: 2.25rem;
+}
+.value {
+  color: var(--field);
+  font: 900 1em / 0.9 var(--display);
+  letter-spacing: -0.03em;
+}
+.text {
+  font-size: var(--step-small);
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+@container (min-width: 560px) {
+  .cell {
+    grid-column: span 2;
+  }
+  .big {
+    grid-column: span 3;
+  }
+  .face {
+    grid-template-columns: none;
+    align-content: space-between;
+    align-items: start;
+    row-gap: 20px;
+    padding: 20px;
+  }
+  .value {
+    font-size: clamp(2.5rem, 7cqi, 3.5rem);
+  }
+  .big .value {
+    font-size: clamp(3rem, 9cqi, 4.5rem);
+  }
+  .text {
+    max-width: 26ch;
+  }
+}
+
+@container (min-width: 900px) {
+  .face {
+    padding: 24px;
+  }
+  .value {
+    font-size: clamp(3rem, 4.8cqi, 3.75rem);
+  }
+  .big .value {
+    font-size: clamp(3.5rem, 7.4cqi, 5.5rem);
+  }
+  .tally {
+    grid-row: 1 / span 3;
+    grid-template-rows: subgrid;
+  }
+  .bento .photo {
+    grid-column: 1 / span 4;
+    grid-row: 1 / span 2;
+    z-index: 1;
+    align-content: stretch;
+    /* the caption tag hangs into the gap, so the frame's bottom lines up with the tile beside it */
+    margin-bottom: -12px;
+  }
+  /* both sizes set, so the inline aspect-ratio steps aside and the frame fills its rows */
+  .bento .photo :global(.notch) {
+    width: 100%;
+    height: 100%;
+  }
+  .big {
+    grid-column: 5 / span 2;
+  }
+  .cell:not(.big) {
+    grid-row: 3;
+    grid-column: span 2;
+  }
+}
+
+.strip {
+  display: grid;
+  gap: var(--g);
+  margin-top: var(--g);
+}
+.strip .shot {
+  margin: 0;
+}
+@container (min-width: 560px) {
+  .strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .strip .shot:first-child {
+    grid-column: 1 / -1;
+  }
+  /* a band, so the wide shot does not outweigh the lead photo above it */
+  .strip .shot:first-child :global(.notch) {
+    aspect-ratio: 2 / 1;
+  }
+}
+@container (min-width: 900px) {
+  .strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .strip .shot:first-child {
+    grid-column: auto;
+  }
+  .strip .shot:first-child :global(.notch) {
+    aspect-ratio: 3 / 2;
+  }
+}
+/* captions never wrap: on the narrowest screens the tag drops to Jersey 15's native 15px */
+.photo figcaption,
+.shot figcaption {
+  max-width: none;
+  white-space: nowrap;
+}
+@container (max-width: 359px) {
+  .photo figcaption,
+  .shot figcaption {
+    padding-inline: 6px;
+  }
+  .photo figcaption :global(.label),
+  .shot figcaption :global(.label) {
+    font-size: 15px;
+  }
+}
+
+/* the route draws itself once: stops light up in order, the dotted line runs to the next one */
+@media (prefers-reduced-motion: no-preference) {
+  .marker,
+  .date,
+  .what {
+    transition: opacity 240ms steps(3) calc(var(--i, 0) * 360ms);
+  }
+  .stop::after {
+    transition: scale 300ms steps(6) calc(var(--i, 0) * 360ms + 160ms);
+  }
+  :global(.js) .trip:not([data-in]) :is(.marker, .date, .what) {
+    opacity: 0;
+  }
+  :global(.js) .trip:not([data-in]) .stop::after {
+    scale: 1 0;
+  }
+  @container (min-width: 560px) {
+    :global(.js) .trip:not([data-in]) .stop::after {
+      scale: 0 1;
+    }
+  }
+}

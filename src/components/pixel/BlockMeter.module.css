@@ -1,0 +1,48 @@
+/* callers resize a meter with --meter-cols, --meter-cell and --meter-gap, which win over the props */
+.meter {
+  --_cols: var(--meter-cols, var(--cols));
+  --_cell: var(--meter-cell, var(--cell));
+  --_gap: var(--meter-gap, var(--gap));
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--_cell));
+  gap: var(--_gap);
+}
+/* a fixed column count shrinks the blocks to fit narrow columns, in whole pixels so they stay crisp */
+.fixed {
+  grid-template-columns: repeat(
+    var(--_cols),
+    max(1px, round(down, min(var(--_cell), (100% - (var(--_cols) - 1) * var(--_gap)) / var(--_cols)), 1px))
+  );
+}
+.meter i {
+  aspect-ratio: 1;
+}
+.ink {
+  background: var(--ink);
+}
+.shade {
+  background: var(--shade);
+}
+.tint {
+  background: var(--tint);
+  box-shadow: inset 0 0 0 2px var(--rule);
+}
+.hollow {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+@keyframes fill {
+  from {
+    background: transparent;
+    box-shadow: inset 0 0 0 2px var(--rule);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :global(.js) .meter:not([data-in]) .on {
+    background: transparent;
+    box-shadow: inset 0 0 0 2px var(--rule);
+  }
+  .meter[data-in] .on {
+    animation: fill 1ms steps(1) calc(var(--i) * var(--step)) backwards;
+  }
+}

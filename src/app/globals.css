@@ -1,8 +1,10 @@
-/* The hero and chapter styles are ported from Yueran's "Atlas Flight" build. The page layout around them starts at "one page". */
+/* Hero and chapter styles are ported from Yueran's "Atlas Flight" build. The page layout starts at "one page". */
 :root {
   color-scheme: dark;
+  --u: 4px;
   --night: #0b0a1e;
   --ink: #1b1830;
+  --night-ink: #1b1830;
   --paper: #f6f4fb;
   --purple: #a989cc;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -18,6 +20,7 @@
   --display-s: clamp(1.125rem, 3.6cqi, 1.75rem);
   --display: var(--font-display), "Arial Black", "Helvetica Neue", sans-serif;
   --text: var(--font-text), "Helvetica Neue", Arial, sans-serif;
+  --pixel: var(--font-pixel), var(--text);
 }
 * {
   box-sizing: border-box;
@@ -59,6 +62,7 @@ button {
   outline-offset: 3px;
 }
 /* these sit on a background that matches their own text colour, so currentColor would vanish */
+.skip:focus-visible,
 .button:focus-visible,
 .nav-links a[aria-current]:focus-visible {
   outline-color: var(--paper);
@@ -121,7 +125,7 @@ button {
 }
 #ui[data-mode="map"] .bar {
   top: auto;
-  bottom: max(4vh, env(safe-area-inset-bottom, 0px));
+  bottom: max(5vh, 52px, env(safe-area-inset-bottom, 0px));
   padding-top: 0;
 }
 /* the page nav carries the brand, and the chapters live in the page instead of the side panel */
@@ -146,20 +150,56 @@ button {
   width: 40px;
   height: auto;
 }
-.plain {
-  min-height: 44px;
-  padding: 0 12px;
-  background: var(--night);
-  font-weight: 500;
+/* the hero chips ("Replay the flight", "Skip the flight", the scroll cue) are a night .button: same notch and press */
+.plain,
+.cue {
+  --d: 4px;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px;
+  color: var(--paper);
   font-size: var(--step-small);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 2px;
-  transition: opacity 160ms var(--ease-out);
+  font-weight: 500;
+  text-decoration: none;
+}
+.plain {
+  position: relative;
+}
+.plain::before,
+.cue::before,
+.plain::after,
+.cue::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--night);
+}
+.plain::after,
+.cue::after {
+  z-index: -2;
+  background: var(--purple);
+  translate: var(--d) var(--d);
+}
+.plain:active,
+.cue:active {
+  translate: var(--d) var(--d);
+}
+.plain:active::after,
+.cue:active::after {
+  translate: 0 0;
 }
 @media (hover: hover) and (pointer: fine) {
-  .plain:hover {
-    opacity: 0.72;
+  .plain:hover,
+  .cue:hover {
+    translate: var(--d) var(--d);
+  }
+  .plain:hover::after,
+  .cue:hover::after {
+    translate: 0 0;
   }
 }
 
@@ -214,7 +254,7 @@ button {
 .odo {
   position: absolute;
   right: var(--gutter-r);
-  bottom: max(4vh, env(safe-area-inset-bottom, 0px));
+  bottom: max(4vh, 48px, env(safe-area-inset-bottom, 0px));
   margin: 0;
   font-size: var(--step-small);
   font-weight: 500;
@@ -235,7 +275,7 @@ button {
 .intro {
   position: absolute;
   left: var(--gutter);
-  bottom: max(5vh, env(safe-area-inset-bottom, 0px));
+  bottom: max(5vh, 52px, env(safe-area-inset-bottom, 0px));
   width: min(29vw, 30rem);
   transition:
     opacity 200ms var(--ease-out),
@@ -260,28 +300,6 @@ button {
 @media (prefers-reduced-motion: no-preference) {
   [data-mode="map"] .intro {
     animation: settle 280ms var(--ease-out) both;
-  }
-}
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 0 20px;
-  background: var(--paper);
-  color: var(--ink);
-  font-weight: 500;
-  text-decoration: none;
-  transition:
-    transform 120ms var(--ease-out),
-    background-color 160ms var(--ease-out);
-}
-.button:active {
-  transform: scale(0.97);
-}
-@media (hover: hover) and (pointer: fine) {
-  .button:hover {
-    background: #fff;
   }
 }
 
@@ -379,16 +397,7 @@ button {
 .cue {
   position: fixed;
   left: 50%;
-  bottom: max(4vh, env(safe-area-inset-bottom, 0px));
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 14px;
-  background: var(--night);
-  font-size: var(--step-small);
-  font-weight: 500;
-  text-decoration: none;
+  bottom: max(5vh, 52px, env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
 }
 @keyframes nudge {
@@ -398,7 +407,7 @@ button {
 }
 @media (prefers-reduced-motion: no-preference) {
   .cue span {
-    animation: nudge 1.6s var(--ease-out) infinite;
+    animation: nudge 1.6s steps(2) infinite;
   }
 }
 
@@ -410,6 +419,174 @@ button {
 }
 .no-flight main {
   margin-top: 0;
+}
+
+/* pixel utilities, shared by every chapter */
+.label {
+  font: 400 17px / 1.1 var(--pixel);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.rule-top {
+  border-top: 2px solid var(--rule);
+}
+/* clip-path also clips focus rings, so focusable things notch a pseudo-element instead of themselves */
+.notch,
+.button::before,
+.button::after,
+.plain::before,
+.plain::after,
+.cue::before,
+.cue::after,
+.nav-links a[aria-current]::before {
+  clip-path: polygon(
+    calc(2 * var(--n, 4px)) 0,
+    calc(100% - 2 * var(--n, 4px)) 0,
+    calc(100% - 2 * var(--n, 4px)) var(--n, 4px),
+    calc(100% - var(--n, 4px)) var(--n, 4px),
+    calc(100% - var(--n, 4px)) calc(2 * var(--n, 4px)),
+    100% calc(2 * var(--n, 4px)),
+    100% calc(100% - 2 * var(--n, 4px)),
+    calc(100% - var(--n, 4px)) calc(100% - 2 * var(--n, 4px)),
+    calc(100% - var(--n, 4px)) calc(100% - var(--n, 4px)),
+    calc(100% - 2 * var(--n, 4px)) calc(100% - var(--n, 4px)),
+    calc(100% - 2 * var(--n, 4px)) 100%,
+    calc(2 * var(--n, 4px)) 100%,
+    calc(2 * var(--n, 4px)) calc(100% - var(--n, 4px)),
+    var(--n, 4px) calc(100% - var(--n, 4px)),
+    var(--n, 4px) calc(100% - 2 * var(--n, 4px)),
+    0 calc(100% - 2 * var(--n, 4px)),
+    0 calc(2 * var(--n, 4px)),
+    var(--n, 4px) calc(2 * var(--n, 4px)),
+    var(--n, 4px) var(--n, 4px),
+    calc(2 * var(--n, 4px)) var(--n, 4px)
+  );
+}
+.block {
+  filter: drop-shadow(var(--d, 6px) var(--d, 6px) 0 var(--shade, #000));
+}
+:is(a.block, .block:has(a)):active {
+  translate: var(--d, 6px) var(--d, 6px);
+  filter: drop-shadow(0 0 0 var(--shade, #000));
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(a.block, .block:has(a)):hover {
+    translate: var(--d, 6px) var(--d, 6px);
+    filter: drop-shadow(0 0 0 var(--shade, #000));
+  }
+}
+
+/* a notched face with a hard shadow under it. On press the face sinks into the shadow. */
+.button {
+  --d: 6px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  color: var(--night-ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+.button::before,
+.button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.button::before {
+  z-index: -1;
+  background: var(--paper);
+}
+.button::after {
+  z-index: -2;
+  background: var(--shade, var(--purple));
+  translate: var(--d) var(--d);
+}
+.button:active {
+  translate: var(--d) var(--d);
+}
+.button:active::after {
+  translate: 0 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    translate: var(--d) var(--d);
+  }
+  .button:hover::after {
+    translate: 0 0;
+  }
+}
+.button.big {
+  --d: 8px;
+  min-height: 64px;
+  padding: 0 32px;
+  font: 900 var(--step-lead) / 1 var(--display);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+/* reveal: InView sets data-in. Start states only exist with JS and motion, so everyone else sees the final state. */
+@media (prefers-reduced-motion: no-preference) {
+  .button,
+  .button::after,
+  .plain,
+  .plain::after,
+  .cue,
+  .cue::after,
+  :is(a.block, .block:has(a)) {
+    transition:
+      translate 160ms steps(2),
+      filter 160ms steps(2);
+  }
+  .js [data-reveal="rise"] {
+    transition:
+      opacity 320ms steps(4),
+      translate 320ms steps(4);
+    transition-delay: calc(var(--i, 0) * 60ms);
+  }
+  .js [data-reveal="rise"]:not([data-in]) {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  /* the log line draws in, the stem grows from its foot, then the tag drops onto the stem */
+  .js [data-reveal="pin"] .chapter-meta::after {
+    transition: scale 480ms steps(8);
+  }
+  .js [data-reveal="pin"] .chapter-meta::before {
+    transition: scale 180ms steps(3) 120ms;
+  }
+  .js [data-reveal="pin"] .chapter-tag {
+    transition:
+      opacity 300ms steps(4) 300ms,
+      translate 300ms steps(4) 300ms;
+  }
+  .js [data-reveal="pin"]:not([data-in]) .chapter-meta::after {
+    scale: 0 1;
+  }
+  .js [data-reveal="pin"]:not([data-in]) .chapter-meta::before {
+    scale: 1 0;
+  }
+  .js [data-reveal="pin"]:not([data-in]) .chapter-tag {
+    opacity: 0;
+    translate: 0 -24px;
+  }
+  /* once the log line is down, the model builds up from its base in eight bands */
+  .js [data-reveal="pin"] .chapter-landmark {
+    clip-path: inset(0);
+    transition: clip-path 480ms steps(8) 480ms;
+  }
+  .js [data-reveal="pin"]:not([data-in]) .chapter-landmark {
+    clip-path: inset(100% 0 0 0);
+  }
 }
 
 /* one page: the nav */
@@ -436,18 +613,29 @@ button {
   margin-left: auto;
 }
 .nav-links a {
-  padding: 6px 10px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 10px;
   font-size: var(--step-small);
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
 }
 .nav-links a[aria-current] {
-  background: var(--field);
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-thickness: 2px;
+}
+.nav-links a[aria-current]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--field);
 }
 @media (hover: hover) and (pointer: fine) {
   .nav-links a:not([aria-current]):hover {
@@ -457,6 +645,7 @@ button {
   }
 }
 .nav .button {
+  --d: 4px;
   min-height: 40px;
   padding: 0 16px;
   font-size: var(--step-small);
@@ -468,6 +657,96 @@ button {
   font-size: var(--step-small);
   font-weight: 500;
 }
+/* the flight so far: a dotted route on the nav's bottom edge, the plane under the chapter being read */
+.nav-route {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter-r);
+  bottom: 0;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, rgb(246 244 251 / 0.3) 0 4px, transparent 4px 12px);
+  pointer-events: none;
+  opacity: var(--show, 0);
+}
+.nav.open .nav-route {
+  visibility: hidden;
+}
+/* translate and scale, not left and width, so a scroll frame repaints without a layout */
+.nav-flown {
+  position: absolute;
+  inset: 0;
+  background: var(--purple);
+  scale: var(--flown, 0) 1;
+  transform-origin: left;
+}
+/* one block per chapter stop, sitting on the line, purple once flown past */
+.nav-stop {
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  background: rgb(246 244 251 / 0.6);
+  translate: var(--m, 0px) 0;
+}
+.nav-stop[data-passed] {
+  background: var(--purple);
+}
+.nav-plane {
+  position: absolute;
+  left: 0;
+  translate: var(--x, 0px) 0;
+  bottom: -9px;
+  display: block;
+  width: 22px;
+  height: 22px;
+  color: var(--paper);
+  /* a one-unit night outline, so the wing hanging below the nav still reads on light fields */
+  filter: drop-shadow(2px 0 0 var(--night)) drop-shadow(-2px 0 0 var(--night)) drop-shadow(0 2px 0 var(--night))
+    drop-shadow(0 -2px 0 var(--night));
+}
+/* flying back: mirrored round its centre, the outline is the same on every side so it mirrors cleanly */
+.nav-route[data-dir="left"] .nav-plane {
+  scale: -1 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav-route[data-moving] .nav-plane {
+    transform: translateY(-2px);
+  }
+  .nav-route[data-dir="left"] .nav-plane {
+    animation: nav-turn-left 210ms step-end;
+  }
+  .nav-route[data-dir="right"] .nav-plane {
+    animation: nav-turn-right 210ms step-end;
+  }
+}
+/* banking round in three held frames, the half-pixel nudge keeps the 11px-wide frames on whole pixels */
+@keyframes nav-turn-left {
+  0% {
+    scale: 1 1;
+  }
+  33.333% {
+    scale: 0.5 1;
+    translate: calc(var(--x, 0px) + 0.5px) 0;
+  }
+  66.667% {
+    scale: -0.5 1;
+    translate: calc(var(--x, 0px) + 0.5px) 0;
+  }
+}
+@keyframes nav-turn-right {
+  0% {
+    scale: -1 1;
+  }
+  33.333% {
+    scale: -0.5 1;
+    translate: calc(var(--x, 0px) + 0.5px) 0;
+  }
+  66.667% {
+    scale: 0.5 1;
+    translate: calc(var(--x, 0px) + 0.5px) 0;
+  }
+}
 @media (pointer: coarse) {
   .brand,
   .nav-links a,
@@ -475,6 +754,9 @@ button {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+  }
+  .nav-links a {
+    height: 44px;
   }
 }
 @media (max-width: 1120px) {
@@ -506,7 +788,7 @@ button {
   .nav-links a {
     display: flex;
     align-items: center;
-    min-height: 48px;
+    height: 48px;
     padding: 0 12px;
     font-size: var(--step-lead);
   }
@@ -555,12 +837,34 @@ main {
   background: var(--night); /* chapters meet at fractional pixels, this keeps the map from showing in the seam */
 }
 .chapter {
-  background: var(--field);
+  --shade: color-mix(in oklab, var(--field) 72%, #000);
+  --tint: color-mix(in oklab, var(--field) 90%, var(--ink));
+  --rule: color-mix(in srgb, var(--ink) 28%, transparent);
+  position: relative;
   color: var(--ink);
+  background: repeating-conic-gradient(color-mix(in srgb, var(--ink) 3%, transparent) 0 25%, transparent 0 50%) 0 0 / 8px
+    8px var(--field);
+}
+/* in-chapter anchors (like #tiers) land clear of the fixed nav */
+.chapter [id] {
+  scroll-margin-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 24px);
+}
+/* the seam: a stepped skyline in this field, biting into what sits above. 32px, so the dither stays in phase. */
+.chapter::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: 33px;
+  background: inherit;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 33'%3E%3Cpath d='M0 33V8H48V16H96V24H120V16H168V24H184V16H208V24H216V16H264V8H280V24H296V8H320V24H328V16H352V24H376V16H392V0H424V24H448V16H464V24H480V33Z'/%3E%3C/svg%3E")
+    0 0 / 480px 33px repeat-x;
+  pointer-events: none;
 }
 .wrap {
   container-type: inline-size;
-  max-width: 76rem;
+  max-width: 1216px;
   margin: 0 auto;
   padding: clamp(88px, 13vh, 144px) max(clamp(16px, 4vw, 48px), env(safe-area-inset-right, 0px)) clamp(64px, 13vh, 144px)
     max(clamp(16px, 4vw, 48px), env(safe-area-inset-left, 0px));
@@ -569,16 +873,72 @@ main {
   background: var(--ink);
   color: var(--field);
 }
-.tile ::selection,
-.people li ::selection,
-.tickets article ::selection {
-  background: var(--field);
-  color: var(--ink);
+
+/* the chapter header: a map pin (tag on a stem) planted on the place, then the title */
+.chapter .chapter-tag {
+  display: table;
+  margin: 0 var(--lm-room) 12px 0;
+  padding: 4px 12px;
+  background: var(--ink);
+  color: var(--field);
+  font-size: var(--step-small);
+  font-weight: 500;
+  line-height: 20px;
+}
+.chapter .chapter-meta {
+  position: relative;
+  margin: 0 0 20px;
+  max-width: none;
+  padding: 0 var(--lm-room) 8px 12px;
+  line-height: 20px;
+}
+/* the stem: 12px under the tag, then down beside the place it marks to the log line */
+.chapter-meta::before,
+.chapter-meta::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+}
+.chapter-meta::before {
+  z-index: 1;
+  top: -12px;
+  width: 4px;
+  background: var(--ink);
+  transform-origin: bottom;
+}
+/* the log line: a 2px rule from the foot of the stem across the column */
+.chapter-meta::after {
+  right: 0;
+  height: 2px;
+  background: var(--rule);
+  transform-origin: left;
+}
+/* the landmark model stands on the log line at its right end. One art unit is --lu, so it stays crisp. */
+.chapter > .wrap > header {
+  --lu: 2px;
+  --lm-room: calc(var(--lm-cols, 0) * var(--lu) + 16px);
+  padding-top: max(0px, 40 * var(--lu) - 120px);
+}
+@container (min-width: 600px) {
+  .chapter > .wrap > header {
+    --lu: 3px;
+  }
+}
+@container (min-width: 900px) {
+  .chapter > .wrap > header {
+    --lu: 4px;
+  }
+}
+.chapter-landmark {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
 }
 .chapter h2 {
-  margin: 0 0 clamp(20px, 4cqi, 44px);
+  margin: 0 0 clamp(28px, 5cqi, 56px);
   max-width: 15em;
-  font: 900 var(--display-l) / 0.94 var(--display);
+  font: 900 clamp(1.75rem, 6.6cqi, 4.25rem) / 0.94 var(--display);
   letter-spacing: -0.03em;
   text-transform: uppercase;
   text-wrap: balance;
@@ -588,10 +948,12 @@ main {
   font: 900 var(--display-s) / 1.05 var(--display);
   letter-spacing: -0.02em;
   text-transform: uppercase;
+  text-wrap: balance;
 }
 .chapter p {
   margin: 0 0 1em;
   max-width: 60ch;
+  text-wrap: pretty;
 }
 .chapter .lead {
   font-size: var(--step-lead);
@@ -601,6 +963,18 @@ main {
 }
 .chapter .note {
   font-size: var(--step-small);
+}
+/* a log-entry head: 2px rule, pixel label on the left, a unit or figure on the right */
+.chapter .log-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: none;
+  margin: 0 0 20px;
+  padding-top: 12px;
+}
+.chapter .log-head.section {
+  margin-top: clamp(64px, 9cqi, 112px);
 }
 .chapter a:not(.button) {
   text-decoration-thickness: 2px;
@@ -620,19 +994,17 @@ main {
 }
 /* inside a chapter --ink is the chapter's text colour, so the button takes the inverse of the field to stay visible */
 .chapter .button {
-  background: var(--ink);
   color: var(--field);
 }
+.chapter .button::before {
+  background: var(--ink);
+}
 .chapter .button.big {
-  min-height: 64px;
   margin-top: 12px;
-  padding: 0 32px;
-  font-size: var(--step-lead);
 }
 
 /* two columns on wide screens. Each column is a container, so display type scales to its column. */
-.split,
-.tiles {
+.split {
   display: grid;
   gap: 28px clamp(24px, 5cqi, 64px);
 }
@@ -640,283 +1012,16 @@ main {
   container-type: inline-size;
   min-width: 0;
 }
-.split figure,
-.split .facts {
+.split figure {
   margin: 0;
 }
-.wrap > * + .split,
-.wrap > * + .tickets,
-.wrap > .tally + figure {
+.wrap > * + .split {
   margin-top: clamp(28px, 5cqi, 56px);
 }
-
-.facts {
-  list-style: none;
-  margin: 28px 0;
-  padding: 0;
-  display: grid;
-  gap: 10px;
-  font: 900 var(--display-l) / 1 var(--display);
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
-}
-
-.stats,
-.tally,
-.lines,
-.people,
-.rows,
-.tickets ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.stats {
-  display: grid;
-  gap: 26px;
-  margin-bottom: 36px;
-}
-.stats b {
-  display: block;
-  font: 900 var(--display-l) / 1 var(--display);
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-}
-.stats span {
-  display: block;
-  max-width: 44ch;
-  margin-top: 6px;
-}
-.stats cite {
-  display: block;
-  margin-top: 4px;
-  font-size: var(--step-small);
-  font-style: normal;
-}
-
-.tally {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 26px 20px;
-  margin-top: 12px;
-}
-.tally li.big {
-  grid-column: 1 / -1;
-}
-.tally b {
-  display: block;
-  font: 900 var(--display-l) / 1 var(--display);
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-}
-.tally .big b {
-  font-size: var(--display-xl);
-  line-height: 0.92;
-}
-.tally span {
-  display: block;
-  margin-top: 4px;
-  max-width: 26ch;
-}
-
-.tile {
-  padding: clamp(18px, 4cqi, 32px);
-  background: var(--ink);
-  color: var(--field);
-}
-.tile p:last-child {
-  margin-bottom: 0;
-}
-
-.lines li {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 13px 0;
-}
-.lines span {
-  font: 900 var(--display-s) / 1.08 var(--display);
-  letter-spacing: -0.015em;
-  text-transform: uppercase;
-}
-.lines b {
-  font: 900 var(--display-m) / 1 var(--display);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.03em;
-}
-.lines small {
-  display: block;
-  margin-top: 4px;
-  font: 400 var(--step-small) / 1.35 var(--text);
-  letter-spacing: 0;
-  text-transform: none;
-  max-width: 40ch;
-}
-.chapter .lines-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  max-width: none;
-  margin: 0;
-  padding-bottom: 8px;
-  border-bottom: 2px solid currentColor;
-  font-size: var(--step-small);
-  font-weight: 500;
-}
-.wall {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px 16px;
-}
-.wall .wide {
-  grid-column: 1 / -1;
-}
-
-.people {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-.people li {
-  padding: clamp(14px, 3cqi, 24px);
-  background: var(--ink);
-  color: var(--field);
-}
-.people b {
-  display: block;
-  font-weight: 500;
-}
-.people span {
-  display: block;
-  margin-top: 6px;
-  font-size: var(--step-small);
-  line-height: 1.4;
-}
-.people img ~ span {
-  clear: both;
-}
-.people img {
-  float: left;
-  width: clamp(46px, 12cqi, 88px);
-  margin: 0 clamp(10px, 2.4cqi, 14px) 12px 0;
-  clip-path: polygon(
-    33.33% 0,
-    66.67% 0,
-    66.67% 8.33%,
-    83.33% 8.33%,
-    83.33% 16.67%,
-    91.67% 16.67%,
-    91.67% 33.33%,
-    100% 33.33%,
-    100% 66.67%,
-    91.67% 66.67%,
-    91.67% 83.33%,
-    83.33% 83.33%,
-    83.33% 91.67%,
-    66.67% 91.67%,
-    66.67% 100%,
-    33.33% 100%,
-    33.33% 91.67%,
-    16.67% 91.67%,
-    16.67% 83.33%,
-    8.33% 83.33%,
-    8.33% 66.67%,
-    0 66.67%,
-    0 33.33%,
-    8.33% 33.33%,
-    8.33% 16.67%,
-    16.67% 16.67%,
-    16.67% 8.33%,
-    33.33% 8.33%
-  );
-}
-
-.tickets {
-  display: grid;
-  gap: 12px;
-  margin: 26px 0 12px;
-}
-.tickets article {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 4px 16px;
-  padding: clamp(16px, 3.4cqi, 26px);
-  background: var(--ink);
-  color: var(--field);
-}
-.tickets h3 {
-  margin: 0;
-  align-self: center;
-}
-.tickets b {
-  font: 900 var(--display-m) / 1 var(--display);
-  letter-spacing: -0.03em;
-}
-.tickets ul {
-  grid-column: 1 / -1;
-  margin-top: 8px;
-  font-size: var(--step-small);
-  line-height: 1.45;
-}
-.tickets li {
-  margin-top: 3px;
-}
-
-.address {
-  font: 900 var(--display-s) / 1.05 var(--display);
-  letter-spacing: -0.02em;
-  overflow-wrap: anywhere;
-}
-.rows {
-  margin: 20px 0 36px;
-}
-.rows li {
-  padding: 8px 0;
-}
-.rows a {
-  font: 900 var(--display-l) / 1 var(--display);
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
-}
-
 @container (min-width: 760px) {
-  .split,
-  .tiles {
+  .split {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
-  }
-  .stats {
-    gap: 32px;
-    margin-bottom: 0;
-  }
-  .stats li {
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    gap: 0 32px;
-  }
-  .stats b {
-    grid-row: span 2;
-  }
-  .stats span {
-    margin-top: 0;
-  }
-}
-@container (min-width: 900px) {
-  .tally {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 40px 24px;
-  }
-  .tally li.big {
-    grid-column: span 2;
-  }
-  .tickets {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: stretch;
-  }
-  .tickets article {
-    grid-template-columns: minmax(0, 1fr);
-    align-content: start;
   }
 }
 
@@ -946,8 +1051,17 @@ main {
     bottom: 22vh;
   }
 }
+/* landscape phones: keep the intro short so the pins have room under it */
+@media (max-width: 760px) and (max-height: 480px) {
+  .intro h2 {
+    font-size: 1.75rem;
+  }
+  .intro p {
+    max-width: 60ch;
+    font-size: var(--step-small);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .button,
   .pin .tag i {
     transition: none;
   }

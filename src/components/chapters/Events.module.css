@@ -1,0 +1,155 @@
+.grid {
+  display: grid;
+  gap: 48px;
+}
+
+/* the departures board */
+.shadow {
+  --d: 8px;
+  container-type: inline-size;
+}
+.board {
+  --n: 8px;
+  --rule: rgb(246 244 251 / 0.2);
+  --pad: clamp(20px, 5cqi, 32px);
+  --g: 4px;
+  /* one block size for every bar: as large as the widest bar allows, in whole pixels, 6 to 16 */
+  --c: clamp(6px, round(down, (100cqi - 2 * var(--pad) - (var(--cols) - 1) * var(--g)) / var(--cols), 1px), 16px);
+  position: relative;
+  width: 100%;
+  padding: 8px var(--pad) 4px;
+  border-spacing: 0;
+  background: var(--night);
+  color: var(--paper);
+}
+.board th,
+.board td {
+  padding: 0;
+  text-align: left;
+  font-weight: 400;
+}
+.board thead th {
+  padding: 16px 0 12px;
+  color: rgb(246 244 251 / 0.72);
+}
+/* the head sits over the counts without widening their column, so names keep the room */
+.board thead th:last-child > span {
+  position: absolute;
+  top: 24px;
+  right: var(--pad);
+}
+.board thead th:last-child,
+.board .count {
+  width: 1%;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* each event is a name row (name and count on one baseline) over a bar row */
+.event > * {
+  padding-top: 24px;
+  border-top: 2px solid var(--rule);
+  vertical-align: baseline;
+}
+.event > th {
+  padding-right: 16px;
+}
+.board tbody .event:first-child > *,
+.board tfoot > tr > * {
+  border-top-color: var(--paper);
+}
+.barRow td {
+  padding: 12px 0 24px;
+}
+.name {
+  font: 900 clamp(1.125rem, 4.4cqi, 1.75rem) / 1.12 var(--display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+/* the blocks take the chapter colour, lit on the dark board */
+.bar {
+  --ink: var(--field);
+  --meter-cell: var(--c);
+  --meter-gap: var(--g);
+}
+.count {
+  font: 900 clamp(1.75rem, 6.4cqi, 2.75rem) / 1 var(--display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.board tfoot > tr > * {
+  padding: 24px 0;
+  border-top: 2px solid var(--paper);
+  vertical-align: baseline;
+}
+/* the wall: two landscapes, then the two square posters side by side */
+.wall {
+  --d: 8px;
+  --ratio: 3 / 2;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 16px;
+  align-content: start;
+}
+.wall .photo {
+  margin: 0;
+}
+.wide {
+  grid-column: 1 / -1;
+}
+/* --fill is only set beside the board, where the landscapes share whatever height the board leaves them */
+.wall .wide {
+  align-content: stretch;
+}
+.wide > div,
+.wide > div > div {
+  height: var(--fill, auto);
+}
+/* the posters carry their own names, so no tag: the same 12px keeps their frames on the board's last line */
+.wall .poster {
+  padding-bottom: calc(var(--u) * 3);
+}
+@container (min-width: 600px) {
+  .wide {
+    grid-column: auto;
+  }
+}
+
+@container (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* the photo frames end 12px above their figures (the caption tag hangs into that room), so the board does too */
+  .shadow {
+    margin-bottom: 12px;
+  }
+  .wall {
+    --ratio: auto;
+    --fill: 100%;
+    grid-template-rows: minmax(160px, 1fr) minmax(160px, 1fr) auto;
+  }
+}
+
+/* phones: smaller gaps keep the blocks reading as blocks, not dots */
+@container (max-width: 440px) {
+  .board {
+    --pad: 16px;
+    --g: 2px;
+  }
+  .event > * {
+    padding-top: 20px;
+  }
+  .barRow td {
+    padding: 12px 0 20px;
+  }
+  .board tfoot > tr > * {
+    padding: 20px 0;
+  }
+  .name {
+    font-size: 1.0625rem;
+  }
+  .count {
+    font-size: 1.5rem;
+  }
+}

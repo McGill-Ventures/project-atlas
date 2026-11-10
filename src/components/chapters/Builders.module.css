@@ -1,0 +1,225 @@
+.entries {
+  --a: var(--field);
+  --b: var(--ink);
+  display: grid;
+  gap: calc(var(--u) * 10);
+}
+.entries > * {
+  filter: drop-shadow(8px 8px 0 var(--shade));
+}
+
+/* the card inverts the chapter: its field is the chapter's ink, so tags and rules inside follow along */
+.card {
+  --field: var(--b);
+  --ink: var(--a);
+  --rule: color-mix(in srgb, var(--ink) 28%, transparent);
+  --shade: color-mix(in oklab, var(--ink) 38%, var(--field));
+  --n: 8px;
+  display: grid;
+  gap: calc(var(--u) * 8);
+  padding: calc(var(--u) * 5);
+  background: var(--field);
+  color: var(--paper);
+}
+.card .media {
+  margin: 0;
+}
+/* captions never wrap: on the narrowest cards the tag drops to Jersey 15's native 15px */
+.media figcaption {
+  max-width: none;
+  white-space: nowrap;
+}
+@container (max-width: 359px) {
+  /* outlet and date stack instead of leaving the dot at a line end */
+  .dateline {
+    display: grid;
+  }
+  .dot {
+    display: none;
+  }
+  .media figcaption {
+    padding-inline: calc(var(--u) * 1.5);
+  }
+  .media figcaption :global(.label) {
+    font-size: 15px;
+  }
+}
+
+.details {
+  container-type: inline-size;
+  min-width: 0;
+}
+.details h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.5rem, 8cqi, 2.75rem);
+  line-height: 0.95;
+}
+.card .role {
+  margin: calc(var(--u) * 3) 0 0;
+  color: var(--ink);
+}
+.outcomes {
+  margin: calc(var(--u) * 6) 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 2px solid var(--rule);
+  font-weight: 500;
+}
+.outcomes li {
+  position: relative;
+  padding: calc(var(--u) * 2) 0 calc(var(--u) * 2) calc(var(--u) * 6);
+  border-top: 2px solid var(--rule);
+  text-wrap: balance;
+}
+.outcomes li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(var(--u) * 2 + 0.75em - 4px);
+  width: 8px;
+  height: 8px;
+  background: var(--ink);
+}
+.body {
+  margin-top: calc(var(--u) * 6);
+}
+.body p:last-child {
+  margin-bottom: 0;
+}
+
+/* the press strip: one link across the bottom of the card */
+.card .press {
+  display: grid;
+  gap: calc(var(--u) * 2);
+  padding-top: calc(var(--u) * 5);
+  border-top: 2px solid var(--rule);
+  color: var(--paper);
+  text-decoration: none;
+}
+.press :global(.label) {
+  color: var(--ink);
+}
+.headline {
+  font-weight: 500;
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
+  text-wrap: balance;
+}
+@media (hover: hover) and (pointer: fine) {
+  .press:hover .headline {
+    color: var(--ink);
+  }
+}
+
+/* Frank's two small photos sit right under the main one */
+.more {
+  --thumb: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--u) * 4);
+  margin-top: calc(var(--u) * -4);
+}
+.card .thumb {
+  margin: 0;
+  grid-template-rows: minmax(0, 1fr);
+}
+.thumb > :global(.block),
+.thumb :global(.notch) {
+  height: 100%;
+}
+.thumb :global(.notch) {
+  min-height: 120px;
+}
+
+/* Dylan's pulled quote is a band across the top of his card */
+.quote {
+  display: grid;
+  gap: calc(var(--u) * 5);
+  padding: calc(var(--u) * 6);
+  background: var(--ink);
+  color: var(--field);
+}
+/* stacked, the quote sizes to its own band. Side by side it is a subgrid, which cannot be a container. */
+@container (max-width: 759px) {
+  .quote {
+    container-type: inline-size;
+  }
+  .by {
+    padding-top: calc(var(--u) * 5);
+    border-top: 2px solid color-mix(in srgb, currentColor 28%, transparent);
+  }
+}
+.mark {
+  display: block;
+  width: 60px;
+  height: 36px;
+}
+.quote blockquote {
+  margin: 0;
+}
+.card .quote blockquote p {
+  margin: 0;
+  font: 900 clamp(3rem, 26cqi, 6.5rem) / 0.9 var(--display);
+  letter-spacing: -0.04em;
+}
+/* the attribution: name, role and the question he answered, printed on the band */
+.by h3,
+.card .by .role {
+  color: inherit;
+}
+.card .by .ask {
+  margin: calc(var(--u) * 4) 0 0;
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.dylan .outcomes,
+.dylan .aside {
+  margin-top: 0;
+}
+
+/* wide: two columns of the same 5 to 7 split. Frank's photos fill the media column down to his last line. */
+@container (min-width: 760px) {
+  .card {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: calc(var(--u) * 10);
+    padding: calc(var(--u) * 8);
+  }
+  .frank {
+    grid-template-rows: auto 1fr auto;
+  }
+  .more {
+    --thumb: auto;
+    grid-area: 2 / 1;
+  }
+  .frank .details {
+    grid-area: 1 / 2 / span 2;
+  }
+  /* the press strip runs under both columns, its dateline and headline on the same columns */
+  .card .press {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    column-gap: calc(var(--u) * 10);
+    align-items: first baseline;
+  }
+  .quote {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    column-gap: calc(var(--u) * 10);
+    padding: calc(var(--u) * 8);
+  }
+  .mark {
+    grid-column: 1;
+  }
+  .quote blockquote {
+    grid-area: 2 / 1;
+  }
+  .card .quote blockquote p {
+    font-size: clamp(3rem, 8.5cqi, 6.5rem);
+  }
+  .by {
+    grid-area: 1 / 2 / span 2;
+    align-self: last baseline;
+  }
+}

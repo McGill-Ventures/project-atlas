@@ -1,0 +1,121 @@
+/* Text is trimmed to cap height and baseline, so every gap below is measured ink to ink. */
+.stats {
+  border-bottom: 2px solid var(--rule);
+}
+.row {
+  display: grid;
+  gap: calc(var(--u) * 10) calc(var(--u) * 16);
+  align-items: start;
+  padding: calc(var(--u) * 10) 0;
+  border-top: 2px solid var(--rule);
+}
+@container (min-width: 760px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+.fact {
+  container-type: inline-size;
+  min-width: 0;
+}
+.stats p {
+  margin: 0;
+  text-box: trim-both cap alphabetic;
+}
+.stats .value {
+  font: 900 clamp(2.75rem, 15cqi, 5.5rem) / 0.9 var(--display);
+  letter-spacing: -0.03em;
+}
+.stats .text {
+  max-width: 40ch;
+  margin-top: calc(var(--u) * 8);
+  font-weight: 500;
+  line-height: 1.4;
+}
+.stats .source {
+  margin-top: calc(var(--u) * 4);
+  font-size: var(--step-small);
+}
+.source :global(.label) {
+  margin-right: calc(var(--u) * 2);
+}
+
+/* the charts share one block size, so each gap is drawn to the same kind of scale */
+.chart {
+  min-width: 0;
+}
+.series + .series {
+  margin-top: calc(var(--u) * 6);
+}
+.stats .name {
+  margin-bottom: calc(var(--u) * 3);
+  font-size: var(--step-small);
+  font-weight: 500;
+}
+.small {
+  width: calc((100% + 2px) * var(--of) - 2px);
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 3) calc(var(--u) * 6);
+  margin: calc(var(--u) * 5) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--step-small);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.legend li {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--u) * 2);
+}
+.legend i {
+  flex: none;
+  width: calc(var(--u) * 3);
+  height: calc(var(--u) * 3);
+}
+.ink {
+  background: var(--ink);
+}
+.hollow {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+/* the photo stretches to the copy, so both columns end on the last baseline */
+.stats + .story:global(.split) {
+  margin-top: round(clamp(48px, 8cqi, 96px), 4px);
+  column-gap: calc(var(--u) * 16);
+  align-items: stretch;
+}
+.copy p {
+  text-box: trim-both cap alphabetic;
+}
+.copy :global(.lead) {
+  margin-bottom: calc(var(--u) * 10);
+  text-wrap: balance;
+}
+.copy p:last-child {
+  margin-bottom: 0;
+}
+.story .photo {
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;
+  padding-bottom: 0;
+}
+.photo > :global(.block),
+.photo :global(.notch) {
+  height: 100%;
+}
+/* at least 16 / 9 of the full width when stacked */
+.photo :global(.notch) {
+  min-height: 56.25cqi;
+}
+/* the caption tag sits inside the frame, clear of the hard shadow */
+.story .photo figcaption {
+  align-self: end;
+  position: relative;
+  margin: 0 0 calc(var(--u) * 3) calc(var(--u) * 3);
+  translate: none;
+}

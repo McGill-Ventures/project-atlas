@@ -1,0 +1,287 @@
+/* --s is screen px per raster pixel (one raster pixel is never smaller than 1px), --t the tile, --l the leader */
+.map {
+  --frame: color-mix(in srgb, var(--ink) 28%, var(--field));
+  --water: #3090f0;
+  --s: 1px;
+  --px: 1px;
+  --t: 24px;
+  --l: 10px;
+  --dot: 5px;
+  --sh: 2px;
+  --nudge: 4px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--u) * 8);
+  margin: 0;
+}
+/* the small raster where even one pixel per raster pixel would cut into the city */
+@media (max-width: 371.98px) {
+  .map {
+    --s: 0.5px;
+    --t: 16px;
+    --l: 8px;
+    --dot: 3px;
+    --nudge: 0px;
+  }
+}
+@container (min-width: 700px) {
+  .map {
+    --s: 2px;
+    --px: 2px;
+    --t: 32px;
+    --l: 16px;
+    --dot: 6px;
+    --sh: 4px;
+    --nudge: 0px;
+  }
+}
+
+/* a 2px rule around the map, stepped at the corners like every frame on the page */
+.plate {
+  padding: 2px;
+  background: var(--frame);
+}
+/* whole-number scale only: spare width reads as more bay, and a narrow frame trims open water */
+.chart {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--water);
+}
+.canvas {
+  position: relative;
+  flex: none;
+  width: calc(372 * var(--s));
+  height: round(up, 357 * var(--s), 1px);
+  translate: var(--nudge) 0;
+}
+.canvas img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.sea,
+.bay,
+.north {
+  position: absolute;
+  color: #fff;
+  line-height: 20px;
+  filter: drop-shadow(2px 2px 0 var(--night-ink));
+}
+/* on the frame, not the raster, so a trimmed edge never cuts it */
+.sea {
+  left: calc(var(--u) * 4);
+  top: 20%;
+}
+/* the open bay between Alcatraz and Treasure Island */
+.bay {
+  left: 62%;
+  top: 6%;
+}
+/* open water south of Hunters Point at every scale */
+.north {
+  right: calc(var(--u) * 5);
+  bottom: calc(var(--u) * 4);
+  display: grid;
+  justify-items: center;
+  gap: var(--u);
+}
+/* a stepped arrow over the N */
+.north::before {
+  content: "";
+  width: 12px;
+  height: 8px;
+  background: currentColor;
+  clip-path: polygon(4px 0, 8px 0, 8px 4px, 12px 4px, 12px 8px, 0 8px, 0 4px, 4px 4px);
+}
+@container (max-width: 699px) {
+  .sea,
+  .bay {
+    display: none;
+  }
+}
+
+/* a pin: the spot as a dark square ringed in white, a stem, and the place tile at the stem's end */
+.pin {
+  position: absolute;
+  left: calc(round(down, var(--x) * var(--s), 1px) + var(--px) / 2);
+  top: calc(round(down, var(--y) * var(--s), 1px) + var(--px) / 2);
+}
+.pin::before,
+.pin::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  background: var(--night-ink);
+}
+.pin::after {
+  width: var(--dot);
+  height: var(--dot);
+  translate: -50% -50%;
+  box-shadow: 0 0 0 2px #fff;
+}
+.pin[data-side="up"]::before {
+  left: -1px;
+  bottom: 0;
+  width: 2px;
+  height: var(--l);
+}
+.pin:not([data-side="up"])::before {
+  top: -1px;
+  width: var(--l);
+  height: 2px;
+}
+.pin[data-side="right"]::before {
+  left: 0;
+}
+.pin[data-side="left"]::before {
+  right: 0;
+}
+.tile {
+  position: absolute;
+  display: block;
+  font-size: var(--t);
+  filter: var(--ring,) drop-shadow(var(--sh) var(--sh) 0 var(--night-ink));
+}
+.pin[data-side="up"] .tile {
+  left: calc(var(--t) / -2);
+  bottom: var(--l);
+}
+.pin:not([data-side="up"]) .tile {
+  top: calc(var(--t) / -2);
+}
+.pin[data-side="right"] .tile {
+  left: var(--l);
+}
+.pin[data-side="left"] .tile {
+  right: var(--l);
+}
+
+/* the key: same frame as the map, one row per place split by 2px rules */
+.map > .legend {
+  margin: 0;
+}
+.key {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--field);
+}
+.key .head {
+  display: flex;
+  max-width: none;
+  align-items: center;
+  height: calc(var(--u) * 10);
+  margin: 0;
+  padding: 0 calc(var(--u) * 6);
+  border-bottom: 2px solid var(--frame);
+}
+.list {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  background: var(--frame);
+  list-style: none;
+}
+.list li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  column-gap: calc(var(--u) * 4);
+  align-content: center;
+  padding: calc(var(--u) * 3) calc(var(--u) * 6);
+  background: var(--field);
+}
+.icon {
+  grid-row: span 2;
+  align-self: center;
+  font-size: 32px;
+}
+.name {
+  font: 900 1.125rem / 24px var(--display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.note {
+  margin-top: var(--u);
+}
+
+/* wide: map and key side by side, sharing top and bottom edges */
+@container (min-width: 1100px) {
+  .map {
+    grid-template-columns: calc(744px + 4px) minmax(0, 1fr);
+    gap: calc(var(--u) * 16);
+  }
+  .keyPlate {
+    height: 100%;
+  }
+  .list {
+    grid-template-rows: repeat(7, minmax(0, 1fr));
+  }
+}
+@container (min-width: 600px) and (max-width: 1099px) {
+  .list {
+    grid-template: repeat(4, auto) / repeat(2, minmax(0, 1fr));
+    grid-auto-flow: column;
+  }
+  /* fills the eighth cell so the frame does not show through */
+  .list::after {
+    content: "";
+    background: var(--field);
+  }
+}
+
+/* a row and its pin point at each other */
+@media (hover: hover) and (pointer: fine) {
+  .list li:hover,
+  .map:has(.pin[data-p="0"]:hover) li[data-p="0"],
+  .map:has(.pin[data-p="1"]:hover) li[data-p="1"],
+  .map:has(.pin[data-p="2"]:hover) li[data-p="2"],
+  .map:has(.pin[data-p="3"]:hover) li[data-p="3"],
+  .map:has(.pin[data-p="4"]:hover) li[data-p="4"],
+  .map:has(.pin[data-p="5"]:hover) li[data-p="5"],
+  .map:has(.pin[data-p="6"]:hover) li[data-p="6"] {
+    background: var(--tint);
+  }
+  .pin:hover,
+  .map:has(li[data-p="0"]:hover) .pin[data-p="0"],
+  .map:has(li[data-p="1"]:hover) .pin[data-p="1"],
+  .map:has(li[data-p="2"]:hover) .pin[data-p="2"],
+  .map:has(li[data-p="3"]:hover) .pin[data-p="3"],
+  .map:has(li[data-p="4"]:hover) .pin[data-p="4"],
+  .map:has(li[data-p="5"]:hover) .pin[data-p="5"],
+  .map:has(li[data-p="6"]:hover) .pin[data-p="6"] {
+    z-index: 1;
+    --lift: 4px;
+    --ring: drop-shadow(2px 0 0 var(--night-ink)) drop-shadow(-2px 0 0 var(--night-ink))
+      drop-shadow(0 2px 0 var(--night-ink)) drop-shadow(0 -2px 0 var(--night-ink));
+  }
+  .pin .tile {
+    translate: 0 calc(var(--lift, 0px) * -1);
+  }
+  .pin[data-side="up"]::before {
+    height: calc(var(--l) + var(--lift, 0px));
+  }
+}
+
+/* the pins drop onto the map one after another and each row arrives with its pin */
+@media (prefers-reduced-motion: no-preference) {
+  .pin,
+  .list li {
+    transition:
+      opacity 240ms steps(3),
+      margin-top 240ms steps(3);
+    transition-delay: calc(var(--i) * 120ms + 200ms);
+  }
+  :global(.js) .map:not([data-in]) .pin {
+    opacity: 0;
+    margin-top: -24px;
+  }
+  :global(.js) .map:not([data-in]) .list li {
+    opacity: 0;
+  }
+}
