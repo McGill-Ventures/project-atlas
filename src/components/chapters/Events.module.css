@@ -106,11 +106,9 @@
 .wide > div > div {
   height: var(--fill, auto);
 }
-/* the posters carry their own names, and a two-line tag would cover half of one */
-@container (max-width: 479px) {
-  .poster figcaption {
-    display: none;
-  }
+/* the posters carry their own names, so no tag: the same 12px keeps their frames on the board's last line */
+.wall .poster {
+  padding-bottom: calc(var(--u) * 3);
 }
 @container (min-width: 600px) {
   .wide {

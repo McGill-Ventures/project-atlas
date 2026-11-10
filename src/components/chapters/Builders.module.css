@@ -139,7 +139,16 @@
   padding: calc(var(--u) * 6);
   background: var(--ink);
   color: var(--field);
-  container-type: inline-size;
+}
+/* stacked, the quote sizes to its own band. Side by side it is a subgrid, which cannot be a container. */
+@container (max-width: 759px) {
+  .quote {
+    container-type: inline-size;
+  }
+  .by {
+    padding-top: calc(var(--u) * 5);
+    border-top: 2px solid color-mix(in srgb, currentColor 28%, transparent);
+  }
 }
 .mark {
   display: block;
@@ -149,21 +158,23 @@
 .quote blockquote {
   margin: 0;
 }
-.card .quote p {
+.card .quote blockquote p {
   margin: 0;
   font: 900 clamp(3rem, 26cqi, 6.5rem) / 0.9 var(--display);
   letter-spacing: -0.04em;
 }
-.quote figcaption {
-  margin: 0;
-  font-size: var(--step-small);
+/* the attribution: name, role and the question he answered, printed on the band */
+.by h3,
+.card .by .role {
+  color: inherit;
+}
+.card .by .ask {
+  margin: calc(var(--u) * 4) 0 0;
   font-weight: 500;
   line-height: 1.35;
   text-wrap: balance;
 }
-.card .quote {
-  margin: 0;
-}
+.dylan .outcomes,
 .dylan .aside {
   margin-top: 0;
 }
@@ -204,12 +215,11 @@
   .quote blockquote {
     grid-area: 2 / 1;
   }
-  .card .quote p {
-    font-size: clamp(3rem, 10cqi, 6.5rem);
+  .card .quote blockquote p {
+    font-size: clamp(3rem, 8.5cqi, 6.5rem);
   }
-  .quote figcaption {
-    grid-area: 2 / 2;
+  .by {
+    grid-area: 1 / 2 / span 2;
     align-self: last baseline;
-    font-size: var(--step-body);
   }
 }

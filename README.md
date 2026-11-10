@@ -23,12 +23,13 @@ Open http://localhost:3000.
 - `src/app/page.tsx` is the page: the hero mount points, then one chapter per section.
 - `src/components/chapters/` has one component and one CSS module per section.
 - `src/components/Chapter.tsx` is the shared section header: the pin tag, the landmark name, the landmark figure and the title.
-- `src/components/pixel/` is the pixel kit: `PixelPhoto`, `CountUp`, `BlockMeter`, `DotField`, `Landmark`, `SfMap`, `SocialIcon`, `Plane`.
+- `src/components/pixel/` is the pixel kit: `PixelPhoto`, `CountUp`, `BlockMeter`, `DotField`, `Landmark`, `SfMap`, `PlaceIcon`, `SocialIcon`, `Plane`.
 - `src/components/Nav.tsx` is the top nav, which highlights the section on screen and moves the plane with scroll.
 - `src/components/InView.tsx` marks `[data-reveal]` elements with `data-in` once they are on screen. The CSS does the rest.
 - `src/app/globals.css` holds the hero, the nav, the tokens and the shared utilities (`.label`, `.notch`, `.block`, `.button`).
 - `public/flight/flight.js` is the hero (three.js plus the flight and map code).
 - `public/photos/` holds the photos used in the sections.
+- `public/maps/sf.png` is the San Francisco map in Season 2, generated from OpenStreetMap data. Regenerate it, never hand-edit it.
 
 ## The hero bundle
 
@@ -63,7 +64,8 @@ The section ids and colours in `CHAPTERS` must match the pins inside the bundle.
 ## Photo sources
 
 - `cohort-osler.jpg` was supplied by the team.
-- The Toronto, North Star and Scarlet Pitch photos and the two headshots come from the McGill Ventures site repo (`public/events/` and `public/headshots/team/`), scaled down to 2000px.
+- The Toronto, North Star and Scarlet Pitch photos and Emiko's headshot come from the McGill Ventures site repo (`public/events/` and `public/growth-studio/`), scaled down to 2000px.
+- The other three headshots were supplied by the team.
 - The Cal Hacks photos (`calhacks-*.jpg`, `sf-night.jpg`) are Thai's own, from his Cal Hacks 13.0 write-up.
 - The two posters were taken from the Atlas Flight artifact.
 - Map credits are listed in the Contact section of the page.

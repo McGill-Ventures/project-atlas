@@ -82,6 +82,7 @@ export function Events() {
               photo={photo}
               className={`${styles.photo} ${styles.poster}`}
               ratio="1 / 1"
+              caption={false}
               sizes="(min-width: 1216px) 260px, (min-width: 1000px) 22vw, 46vw"
             />
           ))}

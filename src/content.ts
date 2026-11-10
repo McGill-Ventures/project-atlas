@@ -15,7 +15,7 @@ export const CHAPTERS = [
     label: "Season 2",
     field: "#c0362c",
     ink: "#ffffff",
-    title: "Season 2 goes to San Francisco",
+    title: "The destination",
     place: "Golden Gate Bridge",
     coords: "37.82°N 122.48°W",
   },
@@ -24,7 +24,7 @@ export const CHAPTERS = [
     label: "Why Atlas",
     field: "#e4e1ef",
     ink: "#1b1830",
-    title: "Quebec builders are thinking too small",
+    title: "The gap",
     place: "Transamerica Pyramid",
     coords: "37.80°N 122.40°W",
   },
@@ -33,7 +33,7 @@ export const CHAPTERS = [
     label: "Season 1",
     field: "#0f5f7d",
     ink: "#ffffff",
-    title: "Season 1 went to Toronto",
+    title: "The first trip",
     place: "Ferry Building",
     coords: "37.80°N 122.39°W",
   },
@@ -42,7 +42,7 @@ export const CHAPTERS = [
     label: "The builders",
     field: "#f2a6ba",
     ink: "#1b1830",
-    title: "Where two of them went next",
+    title: "The alumni",
     place: "Painted Ladies",
     coords: "37.78°N 122.43°W",
   },
@@ -51,7 +51,7 @@ export const CHAPTERS = [
     label: "Events",
     field: "#d98f5e",
     ink: "#1b1830",
-    title: "Six events, one community",
+    title: "The community",
     place: "Palace of Fine Arts",
     coords: "37.80°N 122.45°W",
   },
@@ -60,7 +60,7 @@ export const CHAPTERS = [
     label: "The team",
     field: "#1f6b46",
     ink: "#f6f4fb",
-    title: "Who is flying this",
+    title: "The crew",
     place: "Coit Tower",
     coords: "37.80°N 122.41°W",
   },
@@ -69,7 +69,7 @@ export const CHAPTERS = [
     label: "Back Season 2",
     field: "#1e4fa3",
     ink: "#ffffff",
-    title: "Build Season 2 with us",
+    title: "The fuel",
     place: "Salesforce Tower",
     coords: "37.79°N 122.40°W",
   },
@@ -78,7 +78,7 @@ export const CHAPTERS = [
     label: "Contact",
     field: "#15122b",
     ink: "#ffffff",
-    title: "Send us a signal",
+    title: "The signal",
     place: "Sutro Tower",
     coords: "37.76°N 122.45°W",
   },
@@ -93,8 +93,8 @@ export const FLIGHT = {
   from: { code: "YUL", city: "Montreal" },
   to: { code: "SFO", city: "San Francisco" },
   distance: "4,076 km",
+  builders: 15,
   fields: [
-    { label: "Passengers", value: "15 builders" },
     { label: "Crew", value: "4 organizers, 1 creator in residence" },
     { label: "Boarding", value: "Summer 2027" },
     { label: "Run by", value: "McGill Ventures" },
@@ -102,7 +102,7 @@ export const FLIGHT = {
 };
 
 export const SEASON_2_LEAD =
-  "Season 1 took Montreal builders to Toronto. Season 2 takes a cohort of fifteen to San Francisco, " +
+  "Season 1 took Montreal builders to Toronto. Season 2 takes a cohort to San Francisco, " +
   "an international hub of startup talent, network and capital.";
 export const SEASON_2_BODY =
   "Quebec's most ambitious young founders, learning how to leverage international perspectives " +
@@ -110,15 +110,14 @@ export const SEASON_2_BODY =
 
 // Pins on the Season 2 map of San Francisco, north to south. Addresses checked November 2026.
 export const SF_PLACES = [
-  { name: "Golden Gate Bridge", note: "Presidio shoreline", lat: 37.8114, lon: -122.4777 },
-  { name: "Founders, Inc.", note: "Founder campus", lat: 37.8065, lon: -122.432 },
-  { name: "Ferry Building", note: "Market St's bay end", lat: 37.7955, lon: -122.3937 },
-  { name: "Anthropic", note: "Claude maker", lat: 37.7886, lon: -122.3966 },
-  { name: "Hayes Valley", note: "AI hacker-house hub", lat: 37.7765, lon: -122.4241 },
-  { name: "Airbnb", note: "HQ, 888 Brannan St", lat: 37.7717, lon: -122.4052 },
-  { name: "OpenAI", note: "ChatGPT maker", lat: 37.7684, lon: -122.3899 },
-  { name: "Y Combinator", note: "Startup accelerator", lat: 37.7607, lon: -122.387 },
-];
+  { name: "Golden Gate Bridge", note: "Presidio shoreline", lat: 37.814, lon: -122.4779 },
+  { name: "Founders, Inc.", note: "Founder campus", lat: 37.8067, lon: -122.4314 },
+  { name: "Ferry Building", note: "Market St's bay end", lat: 37.7955, lon: -122.3935 },
+  { name: "Anthropic", note: "Claude maker", lat: 37.7885, lon: -122.3967 },
+  { name: "Hayes Valley", note: "AI hacker-house hub", lat: 37.7762, lon: -122.4244 },
+  { name: "OpenAI", note: "ChatGPT maker", lat: 37.77, lon: -122.3888 },
+  { name: "Y Combinator", note: "Startup accelerator", lat: 37.7608, lon: -122.3861 },
+] as const;
 
 // `compare` drives the pixel chart beside each number: two values drawn to the same scale.
 export const WHY_STATS = [
@@ -165,13 +164,13 @@ export const SEASON_1_TALLY = [
   { value: "10", text: "new professional connections per builder, on average" },
 ];
 
-export const SEASON_1_LEAD = "Toronto Tech Week, May 2026. Thirty Montreal builders, moving together.";
+export const SEASON_1_LEAD = "Toronto Tech Week, May 2026. One cohort, moving together.";
 
-// The week, from the Season 1 event page.
+// The week. The cohort took the train both ways (the Season 1 event page said bus, which was wrong).
 export const SEASON_1_TRIP = [
-  { date: "May 24", text: "The bus leaves McGill. Pitch Night in Toronto that evening." },
-  { date: "May 25 to 29", text: "Toronto Tech Week, with more than 315 events to explore." },
-  { date: "May 30", text: "The bus back to Montreal." },
+  { date: "May 24", text: "The train leaves Montreal. Pitch Night in Toronto that evening." },
+  { date: "May 25 to 29", text: "More than 315 events to explore." },
+  { date: "May 30", text: "The train home." },
 ];
 
 // Toronto Tech Week, May 2026. The first photo is the lead.
@@ -202,7 +201,7 @@ export const SEASON_1_PHOTOS: Photo[] = [
     width: 2000,
     height: 1333,
     alt: "Three builders arm in arm in front of the RBC step-and-repeat.",
-    caption: "Toronto Tech Week",
+    caption: "At the RBC backdrop",
   },
 ];
 
@@ -210,10 +209,12 @@ export const BUILDERS = [
   {
     name: "Frank Guo",
     role: "Founder, Larpy",
-    outcomes: ["2nd of 650+ projects at Cal Hacks 13.0", "Won Cartesia's voice AI challenge", "Closing a pre-seed"],
+    outcomes: ["2nd of 650+ projects at Cal Hacks 13.0", "Founded Larpy, raising a $1M+ pre-seed"],
     paragraphs: [
-      "CS and Entrepreneurship at McGill. After Atlas he founded Larpy, AI-powered hiring infrastructure for live interviews, held a launch party in September and is closing a pre-seed.",
-      "He met cohort member Thai Tran at Toronto Tech Week through Atlas. A few months later they built Silent Voice, a way for people who lost their voice box to speak again, in 36 hours at Cal Hacks in San Francisco.",
+      "CS and Entrepreneurship at McGill. After Atlas he founded Larpy, AI-powered hiring infrastructure for live " +
+        "interviews, and held a launch party in September.",
+      "He met cohort member Thai Tran at Toronto Tech Week through Atlas. A few months later they built Silent Voice, " +
+        "a way for people who lost their voice box to speak again, in 36 hours in San Francisco.",
     ],
     photo: {
       src: "/photos/calhacks-win.jpg",
@@ -251,8 +252,8 @@ export const BUILDERS = [
     role: "Co-founder and CTO, Cervolve",
     outcomes: ["Backed by Front Row Ventures", "PhD research at Mila", "Building the NeuroLipid foundation model"],
     paragraphs: [
-      "Co-founder and CTO of Cervolve, a life sciences startup backed by Front Row Ventures, drawing on his PhD research at Mila to build the NeuroLipid foundation model for neurodegenerative drug discovery.",
-      'On Atlas he connected with Tom Masterson, COO of Deep Genomics, and Neelam Bance, co-founder and CEO of ODINsight. Asked whether he could have reached them without Atlas, he said: "Unlikely."',
+      "Cervolve is a life sciences startup, and NeuroLipid is its model for neurodegenerative drug discovery.",
+      "On Atlas he connected with Tom Masterson, COO of Deep Genomics, and Neelam Bance, co-founder and CEO of ODINsight.",
     ],
   },
 ];
@@ -297,26 +298,36 @@ export const EVENT_PHOTOS: Photo[] = [
   },
 ];
 
-// Equal cards, in this order. A member without a photo gets a pixel monogram.
-export const TEAM: { name: string; role: string; bio: string; photo?: string }[] = [
+// Equal cards, in this order. Each name links to the member's LinkedIn.
+export const TEAM: { name: string; role: string; bio: string; photo: string; linkedin: string }[] = [
   {
     name: "David Li",
     role: "Co-Lead",
     bio: "CS and Econ at McGill. Applied AI Engineer at Fitzrovia.",
-    photo: "/photos/david-li.jpg",
+    photo: "/photos/david-li-2.jpg",
+    linkedin: "https://www.linkedin.com/in/david-li-3588b81b2/",
   },
   {
     name: "Emiko McLean",
     role: "Co-Lead",
     bio: "Biotechnology at McGill. Investment Fellow at Front Row Ventures.",
     photo: "/photos/emiko-mclean.jpg",
+    linkedin: "https://www.linkedin.com/in/emiko-mclean/",
   },
   {
     name: "Olivier Cesar",
     role: "Deputy Lead",
     bio: "Business Administration at HEC. Member of Atlas's inaugural cohort.",
+    photo: "/photos/olivier-cesar.jpg",
+    linkedin: "https://www.linkedin.com/in/olicesar/",
   },
-  { name: "Naureen Ahmed", role: "Senior Advisor", bio: "Growth at Planned. Co-Organizer of North Star." },
+  {
+    name: "Naureen Ahmed",
+    role: "Senior Advisor",
+    bio: "Growth at Planned. Co-Organizer of North Star.",
+    photo: "/photos/naureen-ahmed.jpg",
+    linkedin: "https://www.linkedin.com/in/naureen-ahm/",
+  },
 ];
 
 export const GOAL = { amount: "$50,000", thousands: 50 };

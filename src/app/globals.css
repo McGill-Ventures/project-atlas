@@ -657,7 +657,7 @@ button {
   font-size: var(--step-small);
   font-weight: 500;
 }
-/* the flight so far: a dotted route on the nav's bottom edge, with the plane at the reader's place in <main> */
+/* the flight so far: a dotted route on the nav's bottom edge, the plane under the chapter being read */
 .nav-route {
   position: absolute;
   left: var(--gutter);
@@ -666,10 +666,10 @@ button {
   height: 4px;
   background: repeating-linear-gradient(90deg, rgb(246 244 251 / 0.3) 0 4px, transparent 4px 12px);
   pointer-events: none;
-  visibility: hidden;
+  opacity: var(--show, 0);
 }
-.nav.solid:not(.open) .nav-route {
-  visibility: visible;
+.nav.open .nav-route {
+  visibility: hidden;
 }
 /* translate and scale, not left and width, so a scroll frame repaints without a layout */
 .nav-flown {
@@ -678,6 +678,19 @@ button {
   background: var(--purple);
   scale: var(--flown, 0) 1;
   transform-origin: left;
+}
+/* one block per chapter stop, sitting on the line, purple once flown past */
+.nav-stop {
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  background: rgb(246 244 251 / 0.6);
+  translate: var(--m, 0px) 0;
+}
+.nav-stop[data-passed] {
+  background: var(--purple);
 }
 .nav-plane {
   position: absolute;
@@ -688,6 +701,51 @@ button {
   width: 22px;
   height: 22px;
   color: var(--paper);
+  /* a one-unit night outline, so the wing hanging below the nav still reads on light fields */
+  filter: drop-shadow(2px 0 0 var(--night)) drop-shadow(-2px 0 0 var(--night)) drop-shadow(0 2px 0 var(--night))
+    drop-shadow(0 -2px 0 var(--night));
+}
+/* flying back: mirrored round its centre, the outline is the same on every side so it mirrors cleanly */
+.nav-route[data-dir="left"] .nav-plane {
+  scale: -1 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav-route[data-moving] .nav-plane {
+    transform: translateY(-2px);
+  }
+  .nav-route[data-dir="left"] .nav-plane {
+    animation: nav-turn-left 210ms step-end;
+  }
+  .nav-route[data-dir="right"] .nav-plane {
+    animation: nav-turn-right 210ms step-end;
+  }
+}
+/* banking round in three held frames, the half-pixel nudge keeps the 11px-wide frames on whole pixels */
+@keyframes nav-turn-left {
+  0% {
+    scale: 1 1;
+  }
+  33.333% {
+    scale: 0.5 1;
+    translate: calc(var(--x, 0px) + 0.5px) 0;
+  }
+  66.667% {
+    scale: -0.5 1;
+    translate: calc(var(--x, 0px) + 0.5px) 0;
+  }
+}
+@keyframes nav-turn-right {
+  0% {
+    scale: -1 1;
+  }
+  33.333% {
+    scale: -0.5 1;
+    translate: calc(var(--x, 0px) + 0.5px) 0;
+  }
+  66.667% {
+    scale: 0.5 1;
+    translate: calc(var(--x, 0px) + 0.5px) 0;
+  }
 }
 @media (pointer: coarse) {
   .brand,

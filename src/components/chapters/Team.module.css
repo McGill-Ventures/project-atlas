@@ -25,14 +25,27 @@
   row-gap: 0;
 }
 .card {
-  --n: 8px;
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-row: span 4;
   grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr) auto;
   row-gap: 0;
   padding: clamp(20px, 2.4cqi, 28px);
-  background: var(--ink);
   color: var(--night-ink);
+}
+/* the notch lives on a backing layer so the link's focus ring around the card is not clipped */
+.face {
+  --n: 8px;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ink);
+}
+.card h3,
+.card p {
+  grid-column: 1 / -1;
 }
 .card h3 {
   margin: 0 0 8px;
@@ -51,16 +64,11 @@
 }
 /* the pixel octagon, 12 units across */
 .avatar {
-  display: grid;
-  place-items: center;
+  grid-column: 1;
   width: 96px;
   aspect-ratio: 1;
   margin-bottom: 20px;
   overflow: hidden;
-  background: var(--tint);
-  color: var(--ink);
-  font: 900 2.5rem / 1 var(--display);
-  letter-spacing: -0.02em;
   clip-path: polygon(
     33.33% 0,
     66.67% 0,
@@ -142,9 +150,56 @@
   }
 }
 .avatar img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* the LinkedIn mark and arrow sit top-right on the avatar's row */
+.link {
+  --px: 2px;
+  grid-area: 1 / 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--field);
+}
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.link:focus-visible {
+  outline: none;
+}
+.link:focus-visible::after {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.icon {
+  display: block;
+  width: calc(16 * var(--px));
+  height: calc(16 * var(--px));
+}
+.arrow {
+  display: block;
+  width: calc(7 * var(--px));
+  height: calc(7 * var(--px));
+}
+@media (hover: hover) and (pointer: fine) {
+  .cell:has(.link:focus-visible) {
+    translate: var(--d) var(--d);
+    filter: drop-shadow(0 0 0 var(--shade));
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .arrow {
+    transition: translate 160ms steps(2);
+  }
+  .cell:is(:hover, :has(.link:focus-visible)) .arrow {
+    translate: calc(2 * var(--px)) calc(-2 * var(--px));
+  }
 }
 
 /* phones: one column, the avatar beside the words */
@@ -155,7 +210,7 @@
     grid-template-rows: none;
   }
   .card {
-    grid-template-columns: 72px minmax(0, 1fr);
+    grid-template-columns: 72px minmax(0, 1fr) auto;
     column-gap: 16px;
     align-content: start;
   }
@@ -163,9 +218,14 @@
     grid-row: 1 / span 3;
     width: 72px;
     margin: 0;
-    font-size: 1.75rem;
   }
-  .card > :not(.avatar) {
+  .card p {
+    grid-column: 2 / -1;
+  }
+  .card h3 {
     grid-column: 2;
+  }
+  .link {
+    grid-area: 1 / 3;
   }
 }

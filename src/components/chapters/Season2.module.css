@@ -6,19 +6,25 @@
 .copy :global(.lead) {
   text-box: trim-start cap alphabetic;
 }
+.copy > :last-child {
+  margin-bottom: 0;
+  text-box: trim-end alphabetic;
+}
 @container (min-width: 960px) {
   /* the pass stretches to the copy column, so both end on one line */
   .body {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     align-items: stretch;
   }
+  .copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
 }
 .passBox > :global(.block),
 .pass {
   height: 100%;
-}
-.cta {
-  margin-top: calc(var(--u) * 2);
 }
 
 /* the boarding pass: white paper, dark print and band, a stub behind a perforation */
@@ -132,6 +138,9 @@
   border-top: 2px solid var(--hair);
   background: var(--hair);
 }
+.fields > div:first-child {
+  grid-column: 1 / -1;
+}
 .fields > div {
   padding: calc(var(--u) * 4) var(--pad) var(--pad);
   background: var(--ink);
@@ -157,11 +166,13 @@
   mask: linear-gradient(#000 50%, transparent 0) center / calc(var(--u) * 2) calc(var(--u) * 4) no-repeat space;
 }
 
-/* wide stub: the numeral, then a barcode that grows to the pass's last baseline */
+/* wide stub: the band runs on, then the numeral and a barcode that grows to the pass's last baseline */
 .stub {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  padding-top: var(--band);
+  background: linear-gradient(var(--night-ink) 0 0) top / 100% var(--band) no-repeat;
 }
 .season {
   display: flex;
@@ -173,11 +184,6 @@
   font: 900 6rem / 1 var(--display);
   letter-spacing: -0.02em;
   text-box: trim-both cap alphabetic;
-}
-.mini {
-  width: 11px;
-  height: 11px;
-  vertical-align: -1px;
 }
 .barcode {
   flex: 1;
@@ -208,18 +214,11 @@
   }
   .stub {
     display: grid;
-    grid-template: auto / auto auto minmax(0, 1fr);
+    grid-template: auto / auto minmax(0, 1fr);
     align-items: end;
     column-gap: calc(var(--u) * 4);
     padding: calc(var(--u) * 3) var(--pad) var(--pad);
-  }
-  .passBox .stub .band {
-    grid-area: 1 / 2;
-    height: auto;
-    padding: 0;
     background: none;
-    color: var(--muted);
-    text-box: trim-end alphabetic;
   }
   .season {
     grid-area: 1 / 1;
@@ -231,7 +230,7 @@
     font-size: 3rem;
   }
   .barcode {
-    grid-area: 1 / 3;
+    grid-area: 1 / 2;
     justify-self: end;
     height: calc(var(--u) * 12);
     margin: 0;
@@ -265,9 +264,6 @@
 }
 /* phones: the fields become a label and value table so short values never break */
 @container pass (max-width: 319px) {
-  .passBox .stub .band {
-    display: none;
-  }
   .fields {
     grid-template-columns: minmax(0, 1fr);
   }

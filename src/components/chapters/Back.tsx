@@ -16,7 +16,6 @@ export function Back() {
           <div className={styles.intro}>
             <p className="log-head rule-top label">
               <span>Goal</span>
-              <span className="num">{GOAL.amount}</span>
             </p>
             <p className="lead">{BACK_LEAD}</p>
             <a className={`${styles.donate} button big`} href={LINKS.donate} target="_blank" rel="noopener">
@@ -25,7 +24,7 @@ export function Back() {
             </a>
             <p className={`${styles.companies} note`}>
               Giving as a company? <a className="nowrap" href="#tiers">
-                See the sponsorship tiers
+                See the tiers
               </a>
             </p>
           </div>
@@ -56,21 +55,12 @@ export function Back() {
                   </tr>
                 ))}
               </tbody>
-              <tfoot>
-                <tr>
-                  <td aria-hidden="true" />
-                  <th scope="row">
-                    <b>Total</b>
-                  </th>
-                  <td className="num">{GOAL.amount}</td>
-                </tr>
-              </tfoot>
             </table>
           </div>
         </div>
 
         <p id="tiers" className="log-head section rule-top label">
-          <span>Companies: pick a tier</span>
+          <span>Sponsorship tiers</span>
         </p>
         <ul className={styles.tiers}>
           {TIERS.map(({ name, price, perks }, n) => (
@@ -88,7 +78,8 @@ export function Back() {
                     ))}
                   </ul>
                   <a className={`${styles.cta} button`} href={sponsorMail(name)}>
-                    {name === "Community" ? "Become a Community sponsor" : `Become a ${name}`}
+                    Choose this tier
+                    <span className="sr-only">: {name}</span>
                   </a>
                 </div>
               </div>
@@ -99,7 +90,7 @@ export function Back() {
 
         <div className={`${styles.close} rule-top`}>
           <p>{BACK_CLOSE}</p>
-          <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>
+          <a href="#contact">Get in touch</a>
         </div>
       </div>
     </Chapter>

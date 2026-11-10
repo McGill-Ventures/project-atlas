@@ -8,16 +8,13 @@ import styles from "./Season2.module.css";
 const RUNS = [2, 1, 1, 1, 3, 1, 1, 2, 2, 1, 1, 1, 3, 1, 2, 1, 1, 1, 2];
 
 export function Season2() {
-  const { from, to, distance, fields } = FLIGHT;
+  const { from, to, distance, builders, fields } = FLIGHT;
   return (
     <Chapter id="season2">
       <div className={styles.body}>
         <div className={styles.copy}>
           <p className="lead">{SEASON_2_LEAD}</p>
           <p>{SEASON_2_BODY}</p>
-          <a className={`button ${styles.cta}`} href="#back">
-            Back Season 2
-          </a>
         </div>
 
         <div className={styles.passBox}>
@@ -28,10 +25,7 @@ export function Season2() {
               style={{ "--n": "6px" } as React.CSSProperties}
             >
               <div className={styles.main}>
-                <p className={`label ${styles.band}`}>
-                  <span>Boarding pass</span>
-                  <span>Project Atlas</span>
-                </p>
+                <p className={`label ${styles.band}`}>Boarding pass</p>
                 <div className={styles.cities}>
                   <p className={styles.port}>
                     <b>{from.code}</b>
@@ -59,13 +53,8 @@ export function Season2() {
               </div>
               <i className={styles.perf} aria-hidden="true" />
               <div className={styles.stub}>
-                <p className={`label ${styles.band}`} aria-hidden="true">
-                  <span>
-                    {from.code} <Plane className={styles.mini} /> {to.code}
-                  </span>
-                </p>
                 <p className={styles.season}>
-                  <span className="label">Season</span> <b className="num">2</b>
+                  <span className="label">Builders</span> <b className="num">{builders}</b>
                 </p>
                 <span className={styles.barcode} aria-hidden="true">
                   {RUNS.map((n, k) => (

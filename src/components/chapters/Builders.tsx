@@ -10,17 +10,22 @@ const [FRANK, DYLAN] = BUILDERS;
 // A pixel quotation mark: two blocks, each with a tail.
 const QUOTE = "M0 0h4v4h-2v2h-2zM6 0h4v4h-2v2h-2z";
 
-function Head({ builder }: { builder: Builder }) {
+function Name({ builder }: { builder: Builder }) {
   return (
     <>
       <h3>{keepWhole(builder.name)}</h3>
       <p className={`label ${styles.role}`}>{builder.role}</p>
-      <ul className={styles.outcomes}>
-        {builder.outcomes.map((outcome) => (
-          <li key={outcome}>{outcome}</li>
-        ))}
-      </ul>
     </>
+  );
+}
+
+function Outcomes({ builder }: { builder: Builder }) {
+  return (
+    <ul className={styles.outcomes}>
+      {builder.outcomes.map((outcome) => (
+        <li key={outcome}>{outcome}</li>
+      ))}
+    </ul>
   );
 }
 
@@ -44,6 +49,7 @@ export function Builders() {
             <PixelPhoto
               photo={FRANK.photo!}
               ratio="4 / 3"
+              caption={false}
               className={styles.media}
               sizes="(min-width: 1216px) 440px, (min-width: 840px) 38vw, 100vw"
             />
@@ -61,7 +67,8 @@ export function Builders() {
               ))}
             </div>
             <div className={styles.details}>
-              <Head builder={FRANK} />
+              <Name builder={FRANK} />
+              <Outcomes builder={FRANK} />
               <Body builder={FRANK} />
             </div>
             <a className={styles.press} href={press!.url} target="_blank" rel="noopener">
@@ -81,18 +88,19 @@ export function Builders() {
         </div>
         <div data-reveal="rise" style={{ "--i": 1 } as React.CSSProperties}>
           <article className={`notch ${styles.card} ${styles.dylan}`}>
-            <figure className={`notch ${styles.quote}`}>
+            <div className={`notch ${styles.quote}`}>
               <svg className={styles.mark} viewBox="0 0 10 6" shapeRendering="crispEdges" aria-hidden="true">
                 <path d={QUOTE} fill="currentColor" />
               </svg>
               <blockquote>
                 <p>Unlikely.</p>
               </blockquote>
-              <figcaption>Dylan, asked whether he could have reached these leaders without Atlas</figcaption>
-            </figure>
-            <div className={styles.details}>
-              <Head builder={DYLAN} />
+              <div className={`${styles.details} ${styles.by}`}>
+                <Name builder={DYLAN} />
+                <p className={styles.ask}>Asked whether he could have reached these leaders without Atlas</p>
+              </div>
             </div>
+            <Outcomes builder={DYLAN} />
             <Body builder={DYLAN} className={styles.aside} />
           </article>
         </div>

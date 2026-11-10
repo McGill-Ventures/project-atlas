@@ -29,8 +29,13 @@
 :global(.chapter) .donate:global(.button)::after {
   background: var(--donate-shadow);
 }
+/* side by side the note sinks to the budget's last line, so both columns end together */
+:global(.chapter) .top {
+  align-items: stretch;
+}
 :global(.chapter) .companies {
-  margin: 28px 0 0;
+  margin: auto 0 0;
+  padding-top: 28px;
 }
 /* inline padding grows the tap target without moving the line */
 .companies a {
@@ -76,9 +81,6 @@
 .legend tr {
   border-top: 2px solid var(--rule);
 }
-.legend tfoot tr {
-  border-top-color: var(--ink);
-}
 .legend th,
 .legend td {
   padding: 12px 0;
@@ -86,12 +88,12 @@
   text-align: left;
   font-weight: 400;
 }
+.legend tr:last-child > * {
+  padding-bottom: 0;
+}
 .legend td:first-child {
   width: calc(var(--s) + 12px);
   padding-top: calc(12px + (1.5em - var(--s)) / 2);
-}
-.legend tfoot :is(th, td) {
-  padding-bottom: 0;
 }
 .legend b {
   display: block;
