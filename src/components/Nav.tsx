@@ -1,129 +1,73 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
-import { LINKS, NAV } from "@/content";
-import { Button } from "./Button";
-import { cn } from "@/lib/utils";
-
-export function Logo() {
-  return (
-    <Link href="/" className="flex items-center gap-2.5" aria-label="Project Atlas home">
-      <span className="grid size-9 place-items-center rounded-full bg-gradient-to-r from-atlas-300 to-atlas-500 p-[1.5px]">
-        <span className="grid size-full place-items-center rounded-full bg-ink">
-          <Image src="/atlas-star.png" alt="" width={22} height={22} />
-        </span>
-      </span>
-      <span className="wordmark text-[1.7rem] leading-none">Atlas</span>
-    </Link>
-  );
-}
+import { CHAPTERS, LINKS, type ChapterId } from "@/content";
 
 export function Nav() {
+  const [active, setActive] = useState<ChapterId | null>(null);
   const [open, setOpen] = useState(false);
-  // Transparent over the hero, solid once the page scrolls.
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-  const pathname = usePathname();
   const toggle = useRef<HTMLButtonElement>(null);
-  // Escape closes the menu and hands focus back to its button.
+
+  useEffect(() => {
+    const showing = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) showing.add(entry.target.id);
+          else showing.delete(entry.target.id);
+        }
+        setActive(CHAPTERS.find((c) => showing.has(c.id))?.id ?? null);
+      },
+      { rootMargin: "-80px 0px -60% 0px" },
+    );
+    for (const { id } of CHAPTERS) observer.observe(document.getElementById(id)!);
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
       setOpen(false);
       toggle.current?.focus();
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
   }, [open]);
-  const solid = scrolled || open;
+
   return (
-    <header
-      // Tabbing out of the header closes the menu.
-      onBlur={(e) => open && !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 border-b",
-        // The open menu is solid at once. Only the scroll change fades.
-        open
-          ? "border-line bg-ink"
-          : cn(
-              "transition-[background-color,border-color,backdrop-filter] duration-500",
-              solid ? "border-line bg-ink/85 backdrop-blur-lg" : "border-transparent bg-transparent",
-            ),
-      )}
-    >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-        <Logo />
-        <nav aria-label="Main" className="hidden items-center gap-7 text-sm text-muted lg:flex">
-          {NAV.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              aria-current={pathname === l.href ? "page" : undefined}
-              className="py-2.5 transition-colors hover:text-white aria-[current=page]:text-white"
-            >
-              {l.label}
-            </Link>
-          ))}
+    <header className={`nav${active || open ? " solid" : ""}${open ? " open" : ""}`}>
+      <a className="brand" href="#" onClick={() => setOpen(false)}>
+        <Image src="/atlas-star-mark.png" width={40} height={28} alt="" priority />
+        Project Atlas
+      </a>
+      <button
+        ref={toggle}
+        type="button"
+        className="nav-toggle"
+        aria-expanded={open}
+        aria-controls="nav-links"
+        onClick={() => setOpen(!open)}
+      >
+        {open ? "Close" : "Menu"}
+      </button>
+      <nav id="nav-links" className="nav-links" aria-label="Sections">
+        {CHAPTERS.map((chapter) => (
           <a
-            href={LINKS.ventures}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 py-2.5 transition-colors hover:text-white"
+            key={chapter.id}
+            href={`#${chapter.id}`}
+            style={{ "--field": chapter.field, "--ink": chapter.ink } as React.CSSProperties}
+            aria-current={active === chapter.id ? "true" : undefined}
+            onClick={() => setOpen(false)}
           >
-            McGill Ventures <ArrowUpRight className="size-3.5" />
+            {chapter.label}
           </a>
-        </nav>
-        <div className="flex items-center gap-2 justify-self-end">
-          <Button href="/#support" variant="giving" className="max-sm:hidden">
-            Support
-          </Button>
-          <Button href="/#support" variant="giving" iconOnly className="sm:hidden">
-            Support Atlas
-          </Button>
-          <button
-            type="button"
-            ref={toggle}
-            onClick={() => setOpen(!open)}
-            aria-expanded={open}
-            aria-label={open ? "Close menu" : "Open menu"}
-            className="grid size-11 place-items-center rounded-[10px] border border-white/15 bg-white/[0.06] lg:hidden"
-          >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
-          </button>
-        </div>
-      </div>
-      {open && (
-        <nav className="border-t border-line px-4 pb-6 lg:hidden">
-          {[...NAV, { label: "Support Atlas", href: "/#support" }].map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              onClick={() => setOpen(false)}
-              className="block border-b border-line py-3.5 text-lg"
-            >
-              {l.label}
-            </Link>
-          ))}
-          <a
-            href={LINKS.ventures}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1 py-3.5 text-lg text-atlas-300"
-          >
-            McGill Ventures <ArrowUpRight className="size-4" />
-          </a>
-        </nav>
-      )}
+        ))}
+      </nav>
+      <a className="button" href={LINKS.donate} target="_blank" rel="noopener">
+        Donate
+      </a>
     </header>
   );
 }
