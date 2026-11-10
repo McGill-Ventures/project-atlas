@@ -1,581 +1,298 @@
 import Image from "next/image";
-import { ArrowUpRight, Check, ShieldCheck, TrainFront } from "lucide-react";
-import { Button } from "@/components/Button";
-import { Footer } from "@/components/Footer";
+import Script from "next/script";
 import { Nav } from "@/components/Nav";
-import { StoryCard } from "@/components/StoryCard";
-import { RouteMap } from "@/components/RouteMap";
-import { SlotMachine } from "@/components/SlotMachine";
-import { Marquee, Reveal, SplitText } from "@/components/motion";
 import {
-  FIRMS,
-  GIFTS,
-  HERO_CITIES,
+  BUDGET,
+  BUILDERS,
+  CHAPTERS,
+  EVENTS,
   LINKS,
-  OUTCOMES,
-  PILLARS,
-  QUOTE,
-  SEASON_1,
-  SEASON_2,
-  SPONSOR_TIERS,
-  SPONSORS,
-  STORIES,
-  TRUST,
-  WHY_SF,
+  SEASON_1_TALLY,
+  SEASON_2_FACTS,
+  TEAM,
+  TIERS,
+  WHY_STATS,
+  type ChapterId,
 } from "@/content";
-import { cn } from "@/lib/utils";
-import { Eyebrow } from "@/components/Eyebrow";
+
+const HALF = "(min-width: 1216px) 540px, (min-width: 826px) 50vw, 100vw";
+const QUARTER = "(min-width: 1216px) 270px, (min-width: 826px) 25vw, 50vw";
+
+function Chapter({ id, children }: { id: ChapterId; children: React.ReactNode }) {
+  const { field, ink, title } = CHAPTERS.find((chapter) => chapter.id === id)!;
+  return (
+    <section id={id} className="chapter" style={{ "--field": field, "--ink": ink } as React.CSSProperties}>
+      <div className="wrap">
+        <h2>{title}</h2>
+        {children}
+      </div>
+    </section>
+  );
+}
+
+function Photo(props: {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+  sizes?: string;
+  className?: string;
+}) {
+  const { alt, caption, className, sizes = HALF, ...image } = props;
+  return (
+    <figure className={className}>
+      <Image {...image} alt={alt} sizes={sizes} />
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
 
 export default function Home() {
   return (
     <>
       <Nav />
+      <h1 className="sr-only">Project Atlas</h1>
+
+      {/* The hero. public/flight/flight.js draws on the canvas and builds everything inside #ui. */}
+      <canvas id="world" role="img" aria-label="A block model of the Earth" />
+      <div
+        id="ui"
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: '<p class="boot">Preparing the flight</p>' }}
+      />
+      <a href="#season2" className="cue">
+        Scroll <span aria-hidden="true">↓</span>
+      </a>
+      <Script src="/flight/flight.js" strategy="afterInteractive" />
+
       <main id="main">
-        {/* Promise, then proof from Season 1, then the Season 2 offer, then the ask. */}
-        <Hero />
-        <Route />
-        <Why />
-        <Season1 />
-        <Quote />
-        <Stories />
-        <WhySF />
-        <Season2 />
-        <Partners />
-        <Support />
-        <Ventures />
-        <Closing />
-      </main>
-      <Footer />
-    </>
-  );
-}
-
-/** One statement over a city reel that spins with the slot and lands on San Francisco. */
-function Hero() {
-  return (
-    <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden">
-      {/*
-        The trip in one shot. Montréal holds, then a reel of tech cities spins upward in lockstep with the
-        headline's slot and lands on the Golden Gate. The extra San Francisco panel covers the reel's overshoot.
-      */}
-      <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
-        <div
-          className="hero-reel absolute inset-x-0 top-0"
-          style={
-            {
-              height: `${(HERO_CITIES.length + 1) * 100}%`,
-              "--reel-shift": `${(-(HERO_CITIES.length - 1) / (HERO_CITIES.length + 1)) * 100}%`,
-            } as React.CSSProperties
-          }
-        >
-          {[...HERO_CITIES, HERO_CITIES[HERO_CITIES.length - 1]].map((c, i) => {
-            const landing = i >= HERO_CITIES.length - 1;
-            return (
-              <div key={i} className="relative overflow-hidden" style={{ height: `${100 / (HERO_CITIES.length + 1)}%` }}>
-                <div className={cn("absolute inset-0", landing && "hero-zoom lg:right-auto lg:w-[140%]")}>
-                  <Image
-                    src={c.photo}
-                    alt=""
-                    fill
-                    priority={landing}
-                    loading={landing ? undefined : "eager"}
-                    sizes={landing ? "(min-width: 1024px) 140vw, 100vw" : "60vw"}
-                    quality={landing ? 75 : 55}
-                    className={cn("object-cover", landing && "lg:!object-[0%_30%]")}
-                    style={{ objectPosition: c.position }}
-                  />
-                </div>
-              </div>
-            );
-          })}
-        </div>
-        <div className="hero-depart absolute inset-0">
-          <Image src="/photos/montreal.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[55%_70%]" />
-        </div>
-        <div className="absolute inset-0 bg-atlas-800 opacity-50 mix-blend-color" />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/60 to-ink/30 lg:bg-gradient-to-r lg:from-ink/95 lg:via-ink/70 lg:to-ink/5" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />
-      </div>
-
-      <div className="container-x w-full pt-28 pb-20">
-        <h1 className="font-display text-[clamp(2.5rem,7.6vw,7rem)] leading-[1] tracking-[-0.05em] text-atlas-50">
-          <span className="sr-only">Project Atlas: </span>
-          <Reveal trigger="load" variant="blur" duration={1400} as="span" className="block">
-            From <span className="city-silver">Montréal</span>
-          </Reveal>
-          <Reveal trigger="load" variant="blur" duration={1400} delay={180} as="span" className="block">
-            to{" "}
-            <SlotMachine className="text-atlas-300" landingClassName="city-violet" cities={HERO_CITIES.map((c) => c.city)} />
-          </Reveal>
-        </h1>
-        <Reveal trigger="load" delay={700} duration={1200} as="p" className="lede mt-8 max-w-md text-atlas-100/70">
-          <strong className="font-semibold text-atlas-50">Canada&apos;s boldest student founders</strong>, living and building together,
-          one city at a time.
-        </Reveal>
-        <Reveal trigger="load" delay={850} duration={1200} className="mt-10 flex flex-wrap items-center gap-3">
-          <Button href="#season-2" beam>
-            Join Season 2
-          </Button>
-          <Button href="#why" variant="secondary">
-            What is Atlas?
-          </Button>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-function Route() {
-  return (
-    <section id="route" className="section-y container-x">
-      <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
-        <div>
-          <Eyebrow>The route</Eyebrow>
-          <h2 className="heading-2">
-            <SplitText text="One city at a time." accent={["city"]} />
-          </h2>
-        </div>
-        <p className="lede text-muted lg:pb-2">
-          Season 1 took the train to Toronto. Season 2 flies to San Francisco. Every season starts in Montréal, brings
-          founders from across Canada, and comes home with a bigger network.
-        </p>
-      </div>
-      <Reveal className="mt-12">
-        <RouteMap />
-      </Reveal>
-    </section>
-  );
-}
-
-function Em({ children, light }: { children: React.ReactNode; light?: boolean }) {
-  return <span className={light ? "accent-sweep-light" : "accent-sweep"}>{children}</span>;
-}
-
-function Why() {
-  return (
-    <section id="why" className="section-y container-x">
-      <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
-        <div>
-          <Eyebrow>Why Atlas</Eyebrow>
-          <h2 className="heading-2">
-            <SplitText text="More than a trip to San Francisco." accent={["San", "Francisco"]} />
-          </h2>
-        </div>
-        <p className="lede text-muted lg:pb-2">
-          Most programmes fly you somewhere and hand you a lanyard. Atlas is built around the people you go with: who you
-          live with, who you build next to, and who picks up the phone a year later.
-        </p>
-      </div>
-      <ul className="mt-14 grid gap-4 md:grid-cols-2">
-        {PILLARS.map((p, i) => (
-          <Reveal
-            key={p.title}
-            as="li"
-            delay={(i % 2) * 110}
-            className="grid overflow-hidden rounded-card border border-line bg-surface sm:grid-cols-[0.9fr_1fr]"
-          >
-            <div className="relative aspect-[16/10] overflow-hidden sm:aspect-auto sm:min-h-56">
-              <Image
-                src={p.photo}
-                alt=""
-                fill
-                sizes="(min-width: 768px) 22vw, 100vw"
-                className="object-cover"
-              />
-              <div aria-hidden className="absolute inset-0 bg-atlas-800 opacity-25 mix-blend-color" />
-            </div>
-            <div className="p-6 sm:p-7">
-              <h3 className="font-display text-xl">{p.title}</h3>
-              <p className="mt-2 text-muted">{p.body}</p>
-            </div>
-          </Reveal>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-function WhySF() {
-  return (
-    <section id="san-francisco" className="relative overflow-hidden border-t border-line">
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_55%_50%_at_85%_10%,rgba(126,78,191,0.25),transparent)]" />
-      <div className="section-y container-x relative">
-        <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
-          <div>
-            <Eyebrow>Next stop</Eyebrow>
-            <h2 className="heading-2">
-              <SplitText text={WHY_SF.title} accent={["San", "Francisco"]} />
-            </h2>
-          </div>
-          <p className="lede text-muted lg:pb-2">{WHY_SF.lede}</p>
-        </div>
-        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {WHY_SF.reasons.map((r, i) => (
-            <Reveal key={r.title} as="li" delay={i * 90} className="rounded-card border border-line bg-surface p-7">
-              <h3 className="font-display text-xl">{r.title}</h3>
-              <p className="mt-3 text-muted">{r.body}</p>
-            </Reveal>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
-function Season2() {
-  return (
-    <section id="season-2" className="mx-2 rounded-panel bg-white text-ink sm:mx-4">
-      <div className="section-y container-x grid gap-14 lg:grid-cols-2 lg:gap-20">
-        <div>
-          <Eyebrow light>Season 2 in San Francisco</Eyebrow>
-          <h2 className="heading-2">
-            We&apos;re not asking you to apply. We&apos;re looking for a <Em light>fit.</Em>
-          </h2>
-          <p className="lede mt-6 text-ink-muted">{SEASON_2.when}</p>
-          <ul className="mt-10 space-y-4">
-            {SEASON_2.fit.map((f, i) => (
-              <Reveal key={f} as="li" delay={i * 80} className="flex gap-3.5 text-lg">
-                <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-atlas-500 text-white">
-                  <Check className="size-3.5" strokeWidth={3} />
-                </span>
-                {f}
-              </Reveal>
-            ))}
-          </ul>
-          <Button href={LINKS.interest} variant="inverse" className="mt-12">
-            Send us your startup
-          </Button>
-        </div>
-        <div className="flex flex-col gap-4">
-          <Reveal variant="clip" className="overflow-hidden rounded-card">
-            <div className="relative aspect-[4/3]">
-              <Image src="/photos/lounge-2.jpg" alt="Season 1 cohort working in a shared lounge" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
-            </div>
-          </Reveal>
-          <div className="rounded-card bg-atlas-50 p-7">
-            <h3 className="font-display text-xl">Where your support goes</h3>
-            <div className="mt-5 grid gap-5 sm:grid-cols-3">
-              {SEASON_2.support.map((s) => (
-                <div key={s.label}>
-                  <p className="font-semibold text-atlas-700">{s.label}</p>
-                  <p className="mt-1 text-sm text-ink-muted">{s.body}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Season1() {
-  return (
-    <section id="season-1" className="section-y container-x">
-      <div className="grid gap-12 lg:grid-cols-[1fr_0.85fr] lg:items-center lg:gap-20">
-        <div>
-          <Eyebrow>Season 1 in Toronto</Eyebrow>
-          <h2 className="heading-2">
-            <Em>{SEASON_1.city}</Em>, {SEASON_1.date}
-          </h2>
-          <p className="lede mt-6 text-muted">{SEASON_1.blurb}</p>
-          <dl className="mt-10 flex gap-10 border-t border-line pt-8">
-            {SEASON_1.stats.map((s) => (
-              <div key={s.label}>
-                <dt className="sr-only">{s.label}</dt>
-                <dd className="font-display text-gradient text-5xl">{s.value}</dd>
-                <dd className="mt-1 text-sm text-subtle">{s.label}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-        <div>
-          <Reveal variant="clip" className="overflow-hidden rounded-card">
-            <div className="relative aspect-[4/5]">
-              <Image src="/photos/toronto.jpg" alt="Toronto skyline with the CN Tower" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover object-[50%_35%]" />
-              <div aria-hidden className="absolute inset-0 bg-atlas-800 opacity-45 mix-blend-color" />
-              <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink to-transparent" />
-              <p className="absolute bottom-5 left-5 flex items-center gap-2 rounded-lg bg-ink/70 px-3 py-2 text-sm text-atlas-100 backdrop-blur">
-                <TrainFront className="size-4 text-atlas-300" /> By train from Montréal, May 2026
+        <Chapter id="season2">
+          <div className="split">
+            <div>
+              <p className="lead">
+                Season 1 took Montreal builders to Toronto. Season 2 takes a cohort of fifteen to San Francisco, an
+                international hub of startup talent, network, and capital.
+              </p>
+              <p>
+                Quebec&apos;s most ambitious young founders, learning how to leverage international perspectives to
+                build Canada&apos;s next unicorn.
               </p>
             </div>
-          </Reveal>
-        </div>
-      </div>
-      <div className="mt-14 grid grid-flow-dense auto-rows-[11rem] grid-cols-2 gap-3 sm:auto-rows-[14rem] md:grid-cols-4">
-        {SEASON_1.photos.map((p, i) => (
-          <Reveal key={p.src} variant="clip" delay={(i % 4) * 90} className={cn("group overflow-hidden rounded-card", p.wide && "col-span-2")}>
-            <div className="relative h-full">
-              <Image
-                src={p.src}
-                alt={p.alt}
-                fill
-                sizes={p.wide ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"}
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+            <ul className="facts">
+              {SEASON_2_FACTS.map((fact) => (
+                <li key={fact}>{fact}</li>
+              ))}
+            </ul>
+          </div>
+        </Chapter>
+
+        <Chapter id="why">
+          <ul className="stats">
+            {WHY_STATS.map((stat) => (
+              <li key={stat.value}>
+                <b>{stat.value}</b>
+                <span>{stat.text}</span>
+                <cite>{stat.source}</cite>
+              </li>
+            ))}
+          </ul>
+          <div className="split">
+            <div>
+              <p className="lead">
+                Project Atlas is a community that connects Montreal&apos;s young builders to the broader Canadian and
+                international innovation ecosystems.
+              </p>
+              <p>
+                A name enriched by scale-up capital and networks, but a community that stays rooted in its origins.
+                When we show up, we show up together and make Montreal&apos;s ambition undeniable.
+              </p>
+            </div>
+            <Photo
+              src="/photos/scarlet-pitch.jpg"
+              width={1100}
+              height={729}
+              alt="A large group of students and founders posing together at Scarlet Pitch."
+              caption="Scarlet Pitch, 2025"
+            />
+          </div>
+        </Chapter>
+
+        <Chapter id="season1">
+          <p className="lead">Toronto Tech Week, May 2026. Thirty Montreal builders, moving together.</p>
+          <ul className="tally">
+            {SEASON_1_TALLY.map((item) => (
+              <li key={item.text} className={item.big ? "big" : undefined}>
+                <b>{item.value}</b>
+                <span>{item.text}</span>
+              </li>
+            ))}
+          </ul>
+          <Photo
+            src="/photos/cohort-osler.jpg"
+            width={2000}
+            height={1333}
+            alt="The Season 1 cohort at Osler"
+            caption="Season 1 cohort at Osler"
+            sizes="(min-width: 1216px) 1120px, 100vw"
+          />
+        </Chapter>
+
+        <Chapter id="builders">
+          <div className="tiles">
+            {BUILDERS.map((builder) => (
+              <article key={builder.name} className="tile">
+                <h3>{builder.name}</h3>
+                {builder.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </article>
+            ))}
+          </div>
+        </Chapter>
+
+        <Chapter id="events">
+          <div className="split">
+            <div>
+              <p className="lines-head">
+                <span>Event</span>
+                <span>Attendees</span>
+              </p>
+              <ul className="lines">
+                {EVENTS.map((event) => (
+                  <li key={event.name}>
+                    <span>{event.name}</span>
+                    <b>{event.attendees}</b>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="wall">
+              <Photo
+                className="wide"
+                src="/photos/startupfest.jpg"
+                width={1100}
+                height={654}
+                alt="A crowd at an outdoor reception with the Montreal skyline behind them."
+                caption="Startupfest, a partner event, Montreal"
               />
-              <div aria-hidden className="absolute inset-0 bg-atlas-800 opacity-25 mix-blend-color" />
-            </div>
-          </Reveal>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-/** One alum, one sentence, one concrete outcome. After Cansbridge's pull quote. */
-function Quote() {
-  return (
-    <section className="px-2 sm:px-4">
-      <figure className="relative isolate overflow-hidden rounded-panel bg-gradient-to-br from-atlas-600 via-atlas-700 to-atlas-900">
-        <Image src="/atlas-star.png" alt="" width={420} height={420} aria-hidden className="absolute -top-16 -right-16 -z-10 opacity-15" />
-        <div className="section-y container-x max-w-5xl text-center">
-          <blockquote className="font-display text-[clamp(1.75rem,3.6vw,3rem)] leading-[1.15] text-balance">
-            &ldquo;{QUOTE.text}&rdquo;
-          </blockquote>
-          <figcaption className="mt-8 text-atlas-100">
-            <span className="font-semibold text-white">{QUOTE.name}</span>
-            <span className="mt-1 block text-sm">{QUOTE.outcome}</span>
-          </figcaption>
-        </div>
-      </figure>
-    </section>
-  );
-}
-
-function Stories() {
-  const [featured, ...rest] = STORIES;
-  return (
-    <section className="relative overflow-hidden border-t border-line bg-gradient-to-b from-atlas-900/70 to-ink">
-      <div className="section-y container-x">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <Eyebrow>Stories</Eyebrow>
-            <h2 className="heading-2">
-              <SplitText text="The trip ends. The momentum doesn't." accent={["momentum"]} />
-            </h2>
-          </div>
-          <Button href="/stories" variant="secondary" className="self-start md:self-auto">
-            All stories
-          </Button>
-        </div>
-        <dl className="mt-14 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-3">
-          {OUTCOMES.map((o) => (
-            <div key={o.label} className="bg-ink/80 p-6 sm:p-7">
-              <dt className="sr-only">{o.label}</dt>
-              <dd className="font-display text-gradient text-4xl">{o.value}</dd>
-              <dd className="mt-2 text-sm text-muted">{o.label}</dd>
-            </div>
-          ))}
-        </dl>
-        <StoryCard story={featured} className="mt-4" />
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {rest.slice(0, 3).map((s) => (
-            <StoryCard key={s.slug} story={s} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Partners() {
-  return (
-    <section id="partners" className="section-y border-t border-line">
-      <div className="container-x">
-        <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
-          <div>
-            <Eyebrow>Partners</Eyebrow>
-            <h2 className="heading-2">Season 1 was made possible by</h2>
-          </div>
-          <p className="lede text-muted lg:pb-2">
-            Firms and donors who backed twenty students before there was a track record. Season 2 builds on their trust.
-          </p>
-        </div>
-        <ul className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {SPONSORS.map((s) => (
-            <li key={s.name}>
-              <a
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="card-hover flex h-28 items-center justify-center rounded-card border border-white/20 bg-white p-6"
-              >
-                <Image src={s.logo} alt={s.name} width={160} height={64} className="max-h-14 w-auto object-contain" />
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-16 text-sm font-semibold text-subtle">The cohort has been in the room with</p>
-      </div>
-      <Marquee duration={60} gap="0.75rem" fade className="mt-5">
-        {FIRMS.map((f) => (
-          <div key={f.name} className="flex h-20 w-40 items-center justify-center rounded-card border border-ink-line bg-white px-5">
-            <Image src={f.logo} alt={f.name} width={120} height={48} className={cn("max-h-10 w-auto object-contain", f.mono && "brightness-0")} />
-          </div>
-        ))}
-      </Marquee>
-    </section>
-  );
-}
-
-function Support() {
-  return (
-    <section id="support" className="relative overflow-hidden">
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_0%,rgba(126,78,191,0.3),transparent)]" />
-      <div className="section-y container-x relative">
-        <div className="mx-auto max-w-2xl text-center">
-          <Eyebrow className="justify-center">Back Atlas</Eyebrow>
-          <h2 className="heading-2">
-            Fund the next founder&apos;s <Em>first big room.</Em>
-          </h2>
-          <p className="lede mt-6 text-muted">Atlas is free for the cohort. Sponsors and donors cover the house, the flights and the programme.</p>
-        </div>
-        <div className="mt-14 grid gap-4 lg:grid-cols-[1.1fr_1fr]">
-          {/* Donors: a face, amounts tied to impact, and the trust lines right beside the ask. */}
-          <div className="flex flex-col overflow-hidden rounded-card border border-line bg-surface">
-            <div className="relative aspect-[16/7]">
-              <Image src="/photos/cohort-osler.jpg" alt="Season 1 cohort" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-[50%_35%]" />
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" />
-              <p className="font-display absolute bottom-5 left-6 text-2xl sm:left-8">Donate</p>
-            </div>
-            <div className="flex flex-1 flex-col p-6 sm:p-8">
-              <p className="text-muted">Alumni, parents, angels: pick what your gift covers, or give any amount.</p>
-              <ul className="mt-6 space-y-2.5">
-                {GIFTS.map((g) => (
-                  <li key={g.amount}>
-                    <a
-                      href={LINKS.donate}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={cn(
-                        "card-hover group flex items-center gap-4 rounded-xl border px-5 py-4",
-                        g.featured ? "border-atlas-300/45 bg-atlas-500/10" : "border-line bg-ink/40",
-                      )}
-                    >
-                      <span className="font-display w-20 shrink-0 text-xl">{g.amount}</span>
-                      <span className="flex flex-1 flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-                        <span className="text-sm text-muted">{g.impact}</span>
-                        {g.featured && (
-                          <span className="rounded-md bg-atlas-500/20 px-2 py-1 text-xs font-semibold whitespace-nowrap text-atlas-100">
-                            Most impact
-                          </span>
-                        )}
-                      </span>
-                      <ArrowUpRight className="size-4 shrink-0 text-subtle transition-colors group-hover:text-white" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <Button href={LINKS.donate} variant="giving" full className="mt-6">
-                Donate any amount
-              </Button>
-              <ul className="mt-6 space-y-2 text-sm text-subtle">
-                {TRUST.map((t) => (
-                  <li key={t} className="flex gap-2.5">
-                    <ShieldCheck className="mt-0.5 size-4 shrink-0 text-atlas-300" />
-                    {t}
-                  </li>
-                ))}
-              </ul>
+              <Photo
+                src="/photos/symposium-poster.jpg"
+                width={640}
+                height={640}
+                alt="Poster for the Symposium party at Empire Club, March 20th."
+                caption="Symposium, Empire Club"
+                sizes={QUARTER}
+              />
+              <Photo
+                src="/photos/sips-poster.jpg"
+                width={640}
+                height={640}
+                alt="Poster for Sips and Soundscapes at Café de Montréal, Saturday March 28."
+                caption="Sips & Soundscapes, Café de Montréal"
+                sizes={QUARTER}
+              />
             </div>
           </div>
+        </Chapter>
 
-          {/* Sponsors: tiers that build on each other, top tier made scarce. */}
-          <div className="flex flex-col rounded-card border border-line bg-surface p-6 sm:p-8">
-            <h3 className="font-display text-2xl">Sponsor a season</h3>
-            <p className="mt-2 text-muted">Meet 15 founders who are already building, before anyone else does.</p>
-            <ol className="mt-6 space-y-3">
-              {SPONSOR_TIERS.map((t, i) => (
-                <li
-                  key={t.name}
-                  className={cn(
-                    "rounded-xl border p-5",
-                    t.featured ? "border-atlas-300/50 bg-gradient-to-br from-atlas-500/25 to-atlas-800/20" : "border-line bg-ink/40",
-                  )}
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <p className="font-display text-lg">{t.name}</p>
-                    {t.note && <span className="rounded-md bg-atlas-500/25 px-2 py-1 text-xs font-semibold text-atlas-100">{t.note}</span>}
-                  </div>
-                  {i > 0 && <p className="mt-1 text-xs text-subtle">Everything in {SPONSOR_TIERS[i - 1].name.toLowerCase()}, plus</p>}
-                  <ul className="mt-3 space-y-1.5">
-                    {t.perks.map((p) => (
-                      <li key={p} className="flex gap-2 text-sm text-muted">
-                        <Check className="mt-0.5 size-4 shrink-0 text-atlas-300" />
-                        {p}
-                      </li>
-                    ))}
-                  </ul>
+        <Chapter id="team">
+          <div className="split">
+            <ul className="people">
+              {TEAM.map((person) => (
+                <li key={person.name}>
+                  {person.photo && <Image src={person.photo} width={320} height={320} alt="" sizes="88px" />}
+                  <h3>{person.name}</h3>
+                  <b>{person.role}</b>
+                  <span>{person.bio}</span>
                 </li>
               ))}
-            </ol>
-            <div className="mt-6">
-              <p className="text-sm text-subtle">You&apos;d join our Season 1 backers</p>
-              <ul className="mt-3 grid grid-cols-4 gap-2">
-                {SPONSORS.map((s) => (
-                  <li key={s.name} className="flex h-12 items-center justify-center rounded-lg bg-white px-2.5">
-                    <Image src={s.logo} alt={s.name} width={80} height={32} className="max-h-7 w-auto object-contain" />
-                  </li>
-                ))}
-              </ul>
+            </ul>
+            <Photo
+              src="/photos/north-star.jpg"
+              width={2000}
+              height={1333}
+              alt="A fireside conversation on a large stage, with Fred Lalonde and Dax DaSilva on the screen behind."
+              caption="North Star 2026, January 2026"
+            />
+          </div>
+        </Chapter>
+
+        <Chapter id="back">
+          <div className="split">
+            <div>
+              <p className="lead">
+                We are raising $50,000 to take fifteen builders, four organizers and one startup content creator in
+                residence to San Francisco.
+              </p>
+              <a className="button big" href={LINKS.donate} target="_blank" rel="noopener">
+                Donate to Project Atlas
+              </a>
             </div>
-            <Button href={LINKS.sponsor} variant="secondary" full className="mt-auto lg:mt-6">
-              Talk to us about sponsoring
-            </Button>
+            <ul className="lines money">
+              {BUDGET.map((line) => (
+                <li key={line.name}>
+                  <span>
+                    {line.name}
+                    <small>{line.detail}</small>
+                  </span>
+                  <b>{line.amount}</b>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Ventures() {
-  return (
-    <section className="px-2 pb-2 sm:px-4 sm:pb-4">
-      <div className="relative isolate overflow-hidden rounded-panel">
-        <Image src="/photos/breakfast.jpg" alt="" fill sizes="100vw" className="-z-10 object-cover" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/90 to-atlas-900/40" />
-        <div className="section-y container-x">
-          <div className="max-w-xl">
-            <Image src="/ventures/mvc-logo-white.png" alt="McGill Ventures" width={180} height={60} className="h-9 w-auto sm:h-12" />
-            <h2 className="font-display mt-8 text-[clamp(2rem,4vw,3.25rem)] leading-[1.05] text-balance">
-              Atlas is a <Em>McGill Ventures</Em> project.
-            </h2>
-            <p className="lede mt-5 text-muted">
-              McGill Ventures is Montréal&apos;s student-run venture capital organization. Analyst programmes, a student
-              fund, pitch competitions and events that connect students with the startup ecosystem all year round.
-            </p>
-            <Button href={LINKS.ventures} className="mt-9">
-              Visit McGill Ventures
-            </Button>
+          <div className="tickets">
+            {TIERS.map((tier) => (
+              <article key={tier.name}>
+                <h3>{tier.name}</h3>
+                <b>{tier.price}</b>
+                <ul>
+                  {tier.perks.map((perk) => (
+                    <li key={perk}>{perk}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
           </div>
-        </div>
-      </div>
-    </section>
-  );
-}
+          <p className="note">Each tier includes the ones before it. Tiers are starting points.</p>
+          <p className="lead">
+            Tell us how you&apos;d like to get involved and a member of our team will set up a call to discuss further.
+          </p>
+          <p>
+            <a className="address" href={`mailto:${LINKS.email}`}>
+              {LINKS.email}
+            </a>
+          </p>
+        </Chapter>
 
-/** Bookends the hero: the bridge returns with one question and both asks. */
-function Closing() {
-  return (
-    <section className="relative isolate overflow-hidden">
-      <Image src="/photos/golden-gate.jpg" alt="" fill sizes="100vw" className="-z-10 object-cover object-[50%_75%]" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-atlas-800 opacity-45 mix-blend-color" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-ink via-ink/70 to-ink/30" />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-ink" />
-      <div className="section-y container-x text-center">
-        <h2 className="heading-2 mx-auto max-w-3xl">
-          <SplitText text="What will you build in San Francisco?" accent={["San", "Francisco"]} />
-        </h2>
-        <p className="lede mx-auto mt-6 max-w-xl text-balance text-muted">Founders, tell us what you&apos;re shipping. Backers, help us get them there.</p>
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <Button href="#season-2">Join Season 2</Button>
-          <Button href="#support" variant="giving">
-            Support Atlas
-          </Button>
-        </div>
-      </div>
-    </section>
+        <Chapter id="contact">
+          <p>
+            <a className="address" href={`mailto:${LINKS.email}`}>
+              {LINKS.email}
+            </a>
+          </p>
+          <ul className="rows">
+            {[
+              ["LinkedIn", LINKS.linkedin],
+              ["Instagram", LINKS.instagram],
+              ["X", LINKS.x],
+              ["Events on Luma", LINKS.luma],
+            ].map(([label, href]) => (
+              <li key={label}>
+                <a href={href} target="_blank" rel="noopener">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="note">For Montreal, by McGill Ventures.</p>
+          <p className="note">
+            Map data from OpenStreetMap contributors (ODbL). Elevation from Terrain Tiles on AWS (Mapzen, USGS, NASA
+            SRTM, ETOPO1). Earth imagery from NASA Blue Marble and Black Marble. Distances on this map are not to
+            scale, on purpose.
+          </p>
+        </Chapter>
+      </main>
+    </>
   );
 }
