@@ -1,5 +1,16 @@
 # Project Atlas
 
+![Scrolling through the site from the hero to the footer](docs/media/atlas-scroll.gif)
+
+![The hero after the flight lands on San Francisco](docs/media/hero.png)
+
+| | |
+|---|---|
+| ![The destination](docs/media/season2.png) | ![The gap](docs/media/why.png) |
+| ![The first trip](docs/media/season1.png) | ![The alumni](docs/media/builders.png) |
+| ![The community](docs/media/events.png) | ![The crew](docs/media/team.png) |
+| ![The fuel](docs/media/back.png) | ![The signal](docs/media/contact.png) |
+
 Website for Project Atlas, the McGill Ventures founder cohort.
 Live site today: https://www.project-atlas.ca (this repo is the redesign, target launch December 1).
 
