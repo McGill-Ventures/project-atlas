@@ -4715,7 +4715,7 @@ void main() {
     </div>
     <section class="intro" hidden>
       <h2>Montreal to<br>San Francisco</h2>
-      <p>Project Atlas takes fifteen Quebec builders to San Francisco in summer 2027. Pick a landmark to look around.</p>
+      <p>Project Atlas takes fifteen Canadian builders to San Francisco in summer 2027. Pick a landmark to look around.</p>
       <button class="button" type="button" data-open="back">Back Season 2</button>
     </section>
     <nav class="pins" aria-label="Landmarks" hidden></nav>

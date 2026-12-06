@@ -1,6 +1,6 @@
 import { Chapter, keepWhole } from "@/components/Chapter";
 import { PixelPhoto } from "@/components/pixel/PixelPhoto";
-import { BUILDERS } from "@/content";
+import { BUILDERS, BUILDERS_LEAD } from "@/content";
 import styles from "./Builders.module.css";
 
 type Builder = (typeof BUILDERS)[number];
@@ -43,6 +43,7 @@ export function Builders() {
   const { press, more = [] } = FRANK;
   return (
     <Chapter id="builders">
+      <p className="lead">{BUILDERS_LEAD}</p>
       <div className={styles.entries}>
         <div data-reveal="rise">
           <article className={`notch ${styles.card} ${styles.frank}`}>

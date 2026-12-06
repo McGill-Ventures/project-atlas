@@ -8,7 +8,7 @@ const text = Red_Hat_Text({ subsets: ["latin"], weight: ["400", "500"], variable
 const pixel = Jersey_15({ subsets: ["latin"], weight: "400", variable: "--font-pixel" });
 
 const DESCRIPTION =
-  "Project Atlas takes fifteen of Quebec's most ambitious young builders to San Francisco in summer 2027. Run by McGill Ventures.";
+  "Project Atlas takes fifteen of Canada's most ambitious young builders to San Francisco in summer 2027. Run by McGill Ventures.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.project-atlas.ca"),

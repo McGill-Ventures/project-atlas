@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Chapter, keepWhole } from "@/components/Chapter";
 import { pixelPath } from "@/components/pixel/pixelPath";
 import { SocialIcon } from "@/components/pixel/SocialIcon";
-import { TEAM } from "@/content";
+import { TEAM, TEAM_LEAD } from "@/content";
 import styles from "./Team.module.css";
 
 const OUT = [".######", ".....##", "....#.#", "...#..#", "..#...#", ".#....#", "#......"];
@@ -16,6 +16,7 @@ const FRAME: Record<string, CSSProperties> = {
 export function Team() {
   return (
     <Chapter id="team">
+      <p className="lead">{TEAM_LEAD}</p>
       <ul className={styles.crew}>
         {TEAM.map((member) => (
           <li key={member.name} className={`block ${styles.cell}`}>

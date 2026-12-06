@@ -14,16 +14,15 @@ export const keepWhole = (text: string) =>
   );
 
 export function Chapter({ id, children }: { id: ChapterId; children: React.ReactNode }) {
-  const { field, ink, title, label } = CHAPTERS.find((chapter) => chapter.id === id)!;
+  const { field, ink, label } = CHAPTERS.find((chapter) => chapter.id === id)!;
   return (
     <section id={id} className="chapter" style={{ "--field": field, "--ink": ink } as React.CSSProperties}>
       <div className="wrap">
         <header data-reveal="pin" style={{ "--lm-cols": landmarkCols(id) } as React.CSSProperties}>
-          <p className="chapter-tag">{label}</p>
-          <p className="chapter-meta label">
+          <h2>{label.replace(/ (\d)/g, "\u00a0$1")}</h2>
+          <div className="chapter-meta" aria-hidden="true">
             <Landmark id={id} className="chapter-landmark" />
-          </p>
-          <h2>{title}</h2>
+          </div>
         </header>
         {children}
       </div>

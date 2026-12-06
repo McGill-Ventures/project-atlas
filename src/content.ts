@@ -15,7 +15,6 @@ export const CHAPTERS = [
     label: "Season 2",
     field: "#c0362c",
     ink: "#ffffff",
-    title: "The destination",
     place: "Golden Gate Bridge",
   },
   {
@@ -23,7 +22,6 @@ export const CHAPTERS = [
     label: "Why Atlas",
     field: "#e4e1ef",
     ink: "#1b1830",
-    title: "The gap",
     place: "Transamerica Pyramid",
   },
   {
@@ -31,7 +29,6 @@ export const CHAPTERS = [
     label: "Season 1",
     field: "#0f5f7d",
     ink: "#ffffff",
-    title: "The first trip",
     place: "Ferry Building",
   },
   {
@@ -39,7 +36,6 @@ export const CHAPTERS = [
     label: "The builders",
     field: "#f2a6ba",
     ink: "#1b1830",
-    title: "The alumni",
     place: "Painted Ladies",
   },
   {
@@ -47,7 +43,6 @@ export const CHAPTERS = [
     label: "Events",
     field: "#d98f5e",
     ink: "#1b1830",
-    title: "The community",
     place: "Palace of Fine Arts",
   },
   {
@@ -55,7 +50,6 @@ export const CHAPTERS = [
     label: "The team",
     field: "#1f6b46",
     ink: "#f6f4fb",
-    title: "The crew",
     place: "Coit Tower",
   },
   {
@@ -63,7 +57,6 @@ export const CHAPTERS = [
     label: "Back Season 2",
     field: "#1e4fa3",
     ink: "#ffffff",
-    title: "The fuel",
     place: "Salesforce Tower",
   },
   {
@@ -71,7 +64,6 @@ export const CHAPTERS = [
     label: "Contact",
     field: "#15122b",
     ink: "#ffffff",
-    title: "The signal",
     place: "Sutro Tower",
   },
 ] as const;
@@ -94,11 +86,11 @@ export const FLIGHT = {
 };
 
 export const SEASON_2_LEAD =
-  "Season 1 took Montreal builders to Toronto. Season 2 takes a cohort to San Francisco, " +
-  "an international hub of startup talent, network and capital.";
+  "Season 1 took 30 Montreal builders to Toronto. Season 2 goes further: fifteen builders, one week in " +
+  "San Francisco, in the rooms where startups raise, hire and grow.";
 export const SEASON_2_BODY =
-  "Quebec's most ambitious young founders, learning how to leverage international perspectives " +
-  "to build Canada's next unicorn.";
+  "We pick Canada's most ambitious young founders. They come home with the people and the playbook " +
+  "to build the next Canadian unicorn.";
 
 // Pins on the Season 2 map of San Francisco, north to south. Addresses checked November 2026.
 export const SF_PLACES = [
@@ -134,11 +126,11 @@ export const WHY_STATS = [
 ] as const;
 
 export const WHY_LEAD =
-  "Project Atlas is a community that connects Montreal's young builders to the broader Canadian " +
-  "and international innovation ecosystems.";
+  "Every number says the same thing. The talent is here. The capital and networks that scale it mostly sit elsewhere.";
 export const WHY_BODY =
-  "A name enriched by scale-up capital and networks, but a community that stays rooted in its origins. " +
-  "When we show up, we show up together and make Montreal's ambition undeniable.";
+  "Project Atlas closes that distance. We are a Montreal community of young builders, and each year we take our " +
+  "most promising members to where that capital lives. When we show up, we show up together and make Montreal's " +
+  "ambition undeniable.";
 
 export const WHY_PHOTO: Photo = {
   src: "/photos/scarlet-pitch.jpg",
@@ -156,12 +148,12 @@ export const SEASON_1_TALLY = [
   { value: "10", text: "new professional connections per builder, on average" },
 ];
 
-export const SEASON_1_LEAD = "Toronto Tech Week, May 2026. One cohort, moving together.";
+export const SEASON_1_LEAD = "We tested the idea at Toronto Tech Week in May 2026. Thirty builders, one train, one hacker house.";
 
 // The week. The cohort took the train both ways (the Season 1 event page said bus, which was wrong).
 export const SEASON_1_TRIP = [
   { date: "May 24", text: "The train leaves Montreal. Pitch Night in Toronto that evening." },
-  { date: "May 25 to 29", text: "More than 315 events to explore." },
+  { date: "May 25 to 29", text: "Five days, more than 315 events, one cohort moving through them together." },
   { date: "May 30", text: "The train home." },
 ];
 
@@ -203,10 +195,10 @@ export const BUILDERS = [
     role: "Founder, Larpy",
     outcomes: ["2nd of 650+ projects at Cal Hacks 13.0", "Founded Larpy, raising a $1M+ pre-seed"],
     paragraphs: [
-      "CS and Entrepreneurship at McGill. After Atlas he founded Larpy, AI-powered hiring infrastructure for live " +
-        "interviews, and held a launch party in September.",
-      "He met cohort member Thai Tran at Toronto Tech Week through Atlas. A few months later they built Silent Voice, " +
-        "a way for people who lost their voice box to speak again, in 36 hours in San Francisco.",
+      "Frank studies CS and Entrepreneurship at McGill. After Atlas he founded Larpy, AI hiring infrastructure " +
+        "built around live interviews, and launched it in September.",
+      "At Toronto Tech Week he met fellow cohort member Thai Tran. A few months later the two built Silent Voice " +
+        "in 36 hours in San Francisco, a way for people who have lost their voice box to speak again.",
     ],
     photo: {
       src: "/photos/calhacks-win.jpg",
@@ -244,11 +236,14 @@ export const BUILDERS = [
     role: "Co-founder and CTO, Cervolve",
     outcomes: ["Backed by Front Row Ventures", "PhD research at Mila", "Building the NeuroLipid foundation model"],
     paragraphs: [
-      "Cervolve is a life sciences startup, and NeuroLipid is its model for neurodegenerative drug discovery.",
-      "On Atlas he connected with Tom Masterson, COO of Deep Genomics, and Neelam Bance, co-founder and CEO of ODINsight.",
+      "Dylan is building NeuroLipid, Cervolve's foundation model for neurodegenerative drug discovery, drawing on his " +
+        "PhD at Mila.",
+      "In Toronto he met Tom Masterson, COO of Deep Genomics, and Neelam Bance, co-founder and CEO of ODINsight.",
     ],
   },
 ];
+
+export const BUILDERS_LEAD = "Thirty builders made the trip. Here is what two of them did next.";
 
 export const EVENTS = [
   { name: "The Next Gen Collective", attendees: 121 },
@@ -258,6 +253,9 @@ export const EVENTS = [
   { name: "Sips & Soundscapes", attendees: 73 },
   { name: "Fireside for Founders with FoodHero", attendees: 25 },
 ];
+
+export const EVENTS_TOTAL = EVENTS.reduce((sum, event) => sum + event.attendees, 0);
+export const EVENTS_LEAD = `Between trips, the community meets in Montreal. In Season 1, ${EVENTS.length} events drew ${EVENTS_TOTAL} attendees.`;
 
 export const EVENT_PHOTOS: Photo[] = [
   {
@@ -289,6 +287,8 @@ export const EVENT_PHOTOS: Photo[] = [
     caption: "Sips & Soundscapes",
   },
 ];
+
+export const TEAM_LEAD = "Atlas is run by students and young operators at McGill Ventures. One of us was in the first cohort.";
 
 // Equal cards, in this order. Each name links to the member's LinkedIn.
 export const TEAM: { name: string; role: string; bio: string; photo: string; linkedin: string }[] = [
@@ -325,10 +325,9 @@ export const TEAM: { name: string; role: string; bio: string; photo: string; lin
 export const GOAL = { amount: "$60,000", thousands: 60 };
 
 export const BACK_LEAD =
-  `We are raising ${GOAL.amount} to take fifteen builders, four organizers and one startup content creator in ` +
-  "residence to San Francisco.";
-export const BACK_CLOSE =
-  "Tell us how you'd like to get involved and a member of our team will set up a call to discuss further.";
+  `Season 2 costs ${GOAL.amount}. That takes fifteen builders, four organizers and a content creator in ` +
+  "residence to San Francisco for a week.";
+export const BACK_CLOSE = "Tell us how you want to help. We'll set up a call and shape a package around you.";
 
 export const BUDGET = [
   { name: "Travel", detail: "Round-trip flights and transportation across San Francisco", amount: "$25,000", thousands: 25 },

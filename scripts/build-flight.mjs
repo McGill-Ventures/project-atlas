@@ -32,6 +32,7 @@ const PATCHES = [
   ["no block count from the URL", '+(i.get("n")||(r?84:112))', "(r?84:112)", 1],
   // The page owns the only h1.
   ["hero title is an h2", "<h1>Montreal to<br>San Francisco</h1>", "<h2>Montreal to<br>San Francisco</h2>", 1],
+  ["the cohort is Canadian", "fifteen Quebec builders", "fifteen Canadian builders", 1],
   // No WebGL: the page already holds every section, so only the hero is dropped.
   [
     "fallback hides the hero",
