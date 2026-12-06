@@ -17,7 +17,6 @@ export const CHAPTERS = [
     ink: "#ffffff",
     title: "The destination",
     place: "Golden Gate Bridge",
-    coords: "37.82°N 122.48°W",
   },
   {
     id: "why",
@@ -26,7 +25,6 @@ export const CHAPTERS = [
     ink: "#1b1830",
     title: "The gap",
     place: "Transamerica Pyramid",
-    coords: "37.80°N 122.40°W",
   },
   {
     id: "season1",
@@ -35,7 +33,6 @@ export const CHAPTERS = [
     ink: "#ffffff",
     title: "The first trip",
     place: "Ferry Building",
-    coords: "37.80°N 122.39°W",
   },
   {
     id: "builders",
@@ -44,7 +41,6 @@ export const CHAPTERS = [
     ink: "#1b1830",
     title: "The alumni",
     place: "Painted Ladies",
-    coords: "37.78°N 122.43°W",
   },
   {
     id: "events",
@@ -53,7 +49,6 @@ export const CHAPTERS = [
     ink: "#1b1830",
     title: "The community",
     place: "Palace of Fine Arts",
-    coords: "37.80°N 122.45°W",
   },
   {
     id: "team",
@@ -62,7 +57,6 @@ export const CHAPTERS = [
     ink: "#f6f4fb",
     title: "The crew",
     place: "Coit Tower",
-    coords: "37.80°N 122.41°W",
   },
   {
     id: "back",
@@ -71,7 +65,6 @@ export const CHAPTERS = [
     ink: "#ffffff",
     title: "The fuel",
     place: "Salesforce Tower",
-    coords: "37.79°N 122.40°W",
   },
   {
     id: "contact",
@@ -80,7 +73,6 @@ export const CHAPTERS = [
     ink: "#ffffff",
     title: "The signal",
     place: "Sutro Tower",
-    coords: "37.76°N 122.45°W",
   },
 ] as const;
 

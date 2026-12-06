@@ -890,7 +890,8 @@ main {
   margin: 0 0 20px;
   max-width: none;
   padding: 0 var(--lm-room) 8px 12px;
-  line-height: 20px;
+  /* no text in the meta, so hold the stem at its old height */
+  min-height: 28px;
 }
 /* the stem: 12px under the tag, then down beside the place it marks to the log line */
 .chapter-meta::before,
