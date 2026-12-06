@@ -63,16 +63,23 @@ export function Back() {
           <span>Sponsorship tiers</span>
         </p>
         <ul className={styles.tiers}>
-          {TIERS.map(({ name, price, perks }, n) => (
-            <li key={name} data-reveal="rise" style={{ "--i": n } as React.CSSProperties}>
+          {TIERS.map(({ name, price, perks, badge }, n) => (
+            <li
+              key={name}
+              className={badge && styles.featured}
+              data-reveal="rise"
+              style={{ "--i": n } as React.CSSProperties}
+            >
               <div className={styles.ticket}>
                 <div className={`${styles.paper} notch`}>
                   <div className={styles.stub}>
+                    {badge && <p className={`${styles.badge} label`}>{badge}</p>}
                     <h3>{name}</h3>
                     <p className={`${styles.price} num`}>{price}</p>
                   </div>
                   <i className={styles.perf} aria-hidden="true" />
                   <ul className={styles.perks}>
+                    {n > 0 && <li className={styles.plus}>Everything in {TIERS[n - 1].name}, plus</li>}
                     {perks.map((perk) => (
                       <li key={perk}>{perk}</li>
                     ))}
@@ -87,8 +94,7 @@ export function Back() {
           ))}
         </ul>
         <p className={`${styles.after} note`}>
-          Each tier includes the ones before it. Tiers are starting points, tailored for funds, startups and industry
-          partners. {TIERS_FREE}
+          Tiers are starting points, tailored for funds, startups and industry partners. {TIERS_FREE}
         </p>
 
         <div className={`${styles.close} rule-top`}>
