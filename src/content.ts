@@ -89,8 +89,8 @@ export const SEASON_2_LEAD =
   "Season 1 took 30 Montreal builders to Toronto. Season 2 goes further: fifteen builders, one week in " +
   "San Francisco, in the rooms where startups raise, hire and grow.";
 export const SEASON_2_BODY =
-  "We pick Quebec's most ambitious young founders. They come home with the people and the playbook " +
-  "to build Canada's next unicorn from here.";
+  "We pick Canada's most ambitious young founders. They come home with the people and the playbook " +
+  "to build the next Canadian unicorn.";
 
 // Pins on the Season 2 map of San Francisco, north to south. Addresses checked November 2026.
 export const SF_PLACES = [

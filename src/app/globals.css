@@ -884,7 +884,7 @@ main {
   margin: 0 0 16px;
   padding-right: var(--lm-room);
   max-width: none;
-  font: 900 clamp(2.5rem, 9cqi, 6rem) / 0.9 var(--display);
+  font: 900 clamp(2rem, 9cqi, 6rem) / 0.9 var(--display);
   letter-spacing: -0.03em;
   text-transform: uppercase;
   text-wrap: balance;
