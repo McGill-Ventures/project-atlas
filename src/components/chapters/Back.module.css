@@ -42,7 +42,7 @@
   padding-block: 4px;
 }
 
-/* budget: one block per $1,000 in the legend's tones. --c is one block, sized so 25 span the column. */
+/* budget: one block per $1,000 in the legend's tones. --c is one block, sized so 20 span the column. */
 .budget {
   --tint: color-mix(in oklab, var(--field) 60%, var(--ink));
   /* the darkest tone goes to night so it parts from the field (2.5:1) and the tint (6.4:1) */
@@ -50,7 +50,7 @@
 }
 .meter,
 .legend {
-  --c: calc((100cqi - 24 * 4px) / 25);
+  --c: calc((100cqi - 19 * 4px) / 20);
 }
 @container (max-width: 759px) {
   .budget {
@@ -60,7 +60,7 @@
 .meter {
   --meter-cell: var(--c);
   --meter-gap: 4px;
-  /* the travel blocks keep a full-ink outline, so the three tones also differ in shape */
+  /* tint blocks keep a full-ink outline and the last segment is outline only, so the four tones also differ in shape */
   --rule: var(--ink);
   margin-bottom: 24px;
 }
@@ -129,8 +129,11 @@
 .shade {
   background: var(--shade);
 }
+.hollow {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
 
-/* tiers: three tickets, stub over perks, torn along a row of square holes */
+/* tiers: four tickets, stub over perks, torn along a row of square holes */
 .tiers {
   container: tiers / inline-size;
   display: grid;
@@ -141,7 +144,7 @@
 }
 @container (min-width: 880px) {
   .tiers {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-template-rows: auto 8px 1fr auto;
     row-gap: 0;
   }
@@ -189,10 +192,10 @@
 /* side by side the ticket is no container, so size the type from one ticket's share of the row */
 @container tiers (min-width: 880px) {
   :global(.chapter) .stub h3 {
-    font-size: clamp(1.125rem, (100cqi - 48px) * 0.012, 1.75rem);
+    font-size: clamp(1.125rem, (100cqi - 72px) * 0.009, 1.75rem);
   }
   :global(.chapter) .price {
-    font-size: clamp(2.5rem, (100cqi - 48px) * 0.16 / 3, 3.5rem);
+    font-size: clamp(2.5rem, (100cqi - 72px) * 0.16 / 4, 3.5rem);
   }
 }
 .perf {
@@ -223,7 +226,7 @@
   height: 8px;
   background: var(--field);
 }
-/* each ticket's own action, on the shared last row so the three line up. Blue, so the yellow Donate stays alone. */
+/* each ticket's own action, on the shared last row so the four line up. Blue, so the yellow Donate stays alone. */
 :global(.chapter) .cta:global(.button) {
   --d: 4px;
   margin: 0 24px 28px;
@@ -234,10 +237,10 @@
   text-align: center;
   text-wrap: balance;
 }
-/* one line in every ticket: three across, size from one ticket's share of the row */
+/* one line in every ticket: four across, size from one ticket's share of the row */
 @container tiers (min-width: 880px) {
   :global(.chapter) .cta:global(.button) {
-    font-size: clamp(14px, (100cqi - 48px) * 0.0155, 16px);
+    font-size: clamp(14px, (100cqi - 72px) * 0.0116, 16px);
   }
 }
 @container ticket (max-width: 320px) {

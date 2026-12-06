@@ -330,7 +330,7 @@ export const TEAM: { name: string; role: string; bio: string; photo: string; lin
   },
 ];
 
-export const GOAL = { amount: "$50,000", thousands: 50 };
+export const GOAL = { amount: "$60,000", thousands: 60 };
 
 export const BACK_LEAD =
   `We are raising ${GOAL.amount} to take fifteen builders, four organizers and one startup content creator in ` +
@@ -339,46 +339,62 @@ export const BACK_CLOSE =
   "Tell us how you'd like to get involved and a member of our team will set up a call to discuss further.";
 
 export const BUDGET = [
-  { name: "Housing", detail: "Shared accommodation in the Bay Area", amount: "$25,000", thousands: 25 },
-  { name: "Travel", detail: "Round-trip flights and transportation across San Francisco", amount: "$17,000", thousands: 17 },
+  { name: "Travel", detail: "Round-trip flights and transportation across San Francisco", amount: "$25,000", thousands: 25 },
+  { name: "Housing", detail: "Shared accommodation in the Bay Area", amount: "$17,000", thousands: 17 },
   {
     name: "Programming",
     detail: "Kickoff dinner and Project Atlas events in Montreal and San Francisco",
+    amount: "$10,000",
+    thousands: 10,
+  },
+  {
+    name: "Food, insurance and contingency",
+    detail: "Group meals, travel insurance and a reserve for unexpected costs",
     amount: "$8,000",
     thousands: 8,
   },
 ];
 
+// Perks every Season 2 audience (funds, startups, industry partners) gets at that tier, from the V2 deck tables.
 export const TIERS = [
   {
     name: "Community",
     price: "$1K",
     perks: [
-      "Logo on website and printed materials",
-      "Thank-you post on LinkedIn and Instagram",
+      "Name on the website and trip recap",
       "Season 2 impact report",
+      "Passes to our Montreal events",
+      "1 social media post",
     ],
+  },
+  {
+    name: "Backer",
+    price: "$2.5K",
+    perks: ["2 social media posts", "Opt-in attendee list from our events"],
   },
   {
     name: "Partner",
     price: "$5K",
     perks: [
-      "Name and logo on event signage",
-      "Sponsor spotlight in dedicated email and social channels",
-      "Invitation to Atlas events in Montreal and San Francisco",
-      "Access to the attendee list",
+      "4 social media posts",
+      "Intros to founders who fit what you're looking for",
+      "A session with founders at an Atlas event",
     ],
   },
   {
-    name: "Champion",
+    name: "Atlas",
     price: "$10K",
     perks: [
-      "Private event with the cohort in Montreal or San Francisco",
-      "Lead billing across Season 2",
-      "Early access to the attendee list and builder introductions",
+      "8 social media posts",
+      "Time with the cohort in San Francisco",
+      "Category exclusivity for the season",
+      "“Presented by” naming as an upgrade",
     ],
   },
 ];
+
+export const TIERS_FREE =
+  "Free ways to get involved: speak at an event, mentor a founder, or share roles with our community.";
 
 export const SOCIALS = [
   { label: "LinkedIn", href: LINKS.linkedin },
