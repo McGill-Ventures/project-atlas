@@ -1,9 +1,9 @@
 import { Chapter } from "@/components/Chapter";
 import { BlockMeter, type BlockTone } from "@/components/pixel/BlockMeter";
-import { BACK_CLOSE, BACK_LEAD, BUDGET, GOAL, LINKS, TIERS } from "@/content";
+import { BACK_CLOSE, BACK_LEAD, BUDGET, GOAL, LINKS, TIERS, TIERS_FREE } from "@/content";
 import styles from "./Back.module.css";
 
-const TONES: BlockTone[] = ["ink", "tint", "shade"];
+const TONES: BlockTone[] = ["ink", "tint", "shade", "hollow"];
 
 const sponsorMail = (tier: string) =>
   `mailto:${LINKS.email}?subject=${encodeURIComponent(`Season 2 sponsorship: ${tier}`)}`;
@@ -36,7 +36,7 @@ export function Back() {
             <BlockMeter
               className={styles.meter}
               total={GOAL.thousands}
-              cols={25}
+              cols={20}
               segments={BUDGET.map(({ thousands }, n) => ({ value: thousands, tone: TONES[n] }))}
             />
             <table className={styles.legend}>
@@ -86,7 +86,10 @@ export function Back() {
             </li>
           ))}
         </ul>
-        <p className={`${styles.after} note`}>Each tier includes the ones before it. Tiers are starting points.</p>
+        <p className={`${styles.after} note`}>
+          Each tier includes the ones before it. Tiers are starting points, tailored for funds, startups and industry
+          partners. {TIERS_FREE}
+        </p>
 
         <div className={`${styles.close} rule-top`}>
           <p>{BACK_CLOSE}</p>
