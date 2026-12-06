@@ -376,6 +376,7 @@ export const TIERS = [
   {
     name: "Atlas",
     price: "$10K",
+    badge: "First class",
     perks: [
       "8 social media posts",
       "Time with the cohort in San Francisco",

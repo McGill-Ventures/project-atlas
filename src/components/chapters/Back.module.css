@@ -200,7 +200,7 @@
 }
 .perf {
   margin: 0 4px 0 12px;
-  background: linear-gradient(90deg, var(--field) 0 8px, transparent 0) 0 0 / 16px 8px space no-repeat;
+  background: linear-gradient(90deg, var(--perf, var(--field)) 0 8px, transparent 0) 0 0 / 16px 8px space no-repeat;
 }
 .perks {
   display: grid;
@@ -275,11 +275,59 @@
   }
   .perf {
     margin: 12px 0 4px;
-    background: linear-gradient(var(--field) 0 8px, transparent 0) 0 0 / 8px 16px no-repeat space;
+    background: linear-gradient(var(--perf, var(--field)) 0 8px, transparent 0) 0 0 / 8px 16px no-repeat space;
   }
   .perks {
     padding: 24px 24px 28px 28px;
   }
+}
+
+/* each higher tier opens with what it builds on, so the tickets visibly grow */
+.perks .plus {
+  padding-left: 0;
+  font-size: var(--step-small);
+  font-weight: 500;
+  opacity: 0.72;
+}
+.perks .plus::before {
+  content: none;
+}
+
+/* the top tier is first class: night paper, a stamp above the name, a light button.
+   Stubs sit on their perforation, so names and prices stay level beside the taller first-class stub. */
+.stub {
+  display: grid;
+  align-content: end;
+}
+:global(.chapter) .badge {
+  justify-self: start;
+  margin: 0 0 12px;
+  padding: 4px 8px;
+  background: var(--field);
+  color: #fff;
+  line-height: 1;
+}
+.featured .paper {
+  background: var(--night);
+  color: #fff;
+}
+:global(.chapter) .featured .price {
+  color: #fff;
+}
+.featured .perf {
+  --perf: #fff;
+}
+.featured .perks li::before {
+  background: #fff;
+}
+:global(.chapter) .featured .cta:global(.button) {
+  color: var(--night-ink);
+}
+:global(.chapter) .featured .cta:global(.button)::before {
+  background: #fff;
+}
+:global(.chapter) .featured .cta:global(.button):focus-visible {
+  outline-color: #fff;
 }
 
 :global(.chapter) .after {
