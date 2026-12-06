@@ -3,17 +3,17 @@ import { Chapter } from "@/components/Chapter";
 import { BlockMeter } from "@/components/pixel/BlockMeter";
 import { CountUp } from "@/components/pixel/CountUp";
 import { PixelPhoto } from "@/components/pixel/PixelPhoto";
-import { EVENT_PHOTOS, EVENTS } from "@/content";
+import { EVENT_PHOTOS, EVENTS, EVENTS_LEAD, EVENTS_TOTAL } from "@/content";
 import styles from "./Events.module.css";
 
 const PER_BLOCK = 5;
 const COLS = Math.max(...EVENTS.map((event) => Math.round(event.attendees / PER_BLOCK)));
-const TOTAL = EVENTS.reduce((sum, event) => sum + event.attendees, 0);
 
 export function Events() {
   const [first, second, ...posters] = EVENT_PHOTOS;
   return (
     <Chapter id="events">
+      <p className="lead">{EVENTS_LEAD}</p>
       <div className={styles.grid}>
         <div className={`block ${styles.shadow}`}>
           <table className={`notch ${styles.board}`} style={{ "--cols": COLS } as React.CSSProperties}>
@@ -59,7 +59,7 @@ export function Events() {
                   Total, {EVENTS.length} events
                 </th>
                 <td className={styles.count}>
-                  <CountUp value={String(TOTAL)} />
+                  <CountUp value={String(EVENTS_TOTAL)} />
                 </td>
               </tr>
             </tfoot>

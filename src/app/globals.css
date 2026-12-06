@@ -557,27 +557,12 @@ button {
     opacity: 0;
     translate: 0 8px;
   }
-  /* the log line draws in, the stem grows from its foot, then the tag drops onto the stem */
+  /* the log line draws in under the title */
   .js [data-reveal="pin"] .chapter-meta::after {
     transition: scale 480ms steps(8);
   }
-  .js [data-reveal="pin"] .chapter-meta::before {
-    transition: scale 180ms steps(3) 120ms;
-  }
-  .js [data-reveal="pin"] .chapter-tag {
-    transition:
-      opacity 300ms steps(4) 300ms,
-      translate 300ms steps(4) 300ms;
-  }
   .js [data-reveal="pin"]:not([data-in]) .chapter-meta::after {
     scale: 0 1;
-  }
-  .js [data-reveal="pin"]:not([data-in]) .chapter-meta::before {
-    scale: 1 0;
-  }
-  .js [data-reveal="pin"]:not([data-in]) .chapter-tag {
-    opacity: 0;
-    translate: 0 -24px;
   }
   /* once the log line is down, the model builds up from its base in eight bands */
   .js [data-reveal="pin"] .chapter-landmark {
@@ -874,52 +859,16 @@ main {
   color: var(--field);
 }
 
-/* the chapter header: a map pin (tag on a stem) planted on the place, then the title */
-.chapter .chapter-tag {
-  display: table;
-  margin: 0 var(--lm-room) 12px 0;
-  padding: 4px 12px;
-  background: var(--ink);
-  color: var(--field);
-  font-size: var(--step-small);
-  font-weight: 500;
-  line-height: 20px;
-}
-.chapter .chapter-meta {
-  position: relative;
-  margin: 0 0 20px;
-  max-width: none;
-  padding: 0 var(--lm-room) 8px 12px;
-  /* no text in the meta, so hold the stem at its old height */
-  min-height: 28px;
-}
-/* the stem: 12px under the tag, then down beside the place it marks to the log line */
-.chapter-meta::before,
-.chapter-meta::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-}
-.chapter-meta::before {
-  z-index: 1;
-  top: -12px;
-  width: 4px;
-  background: var(--ink);
-  transform-origin: bottom;
-}
-/* the log line: a 2px rule from the foot of the stem across the column */
-.chapter-meta::after {
-  right: 0;
-  height: 2px;
-  background: var(--rule);
-  transform-origin: left;
-}
-/* the landmark model stands on the log line at its right end. One art unit is --lu, so it stays crisp. */
+/* the chapter header: the title and the landmark model both stand on the log line */
 .chapter > .wrap > header {
   --lu: 2px;
   --lm-room: calc(var(--lm-cols, 0) * var(--lu) + 16px);
-  padding-top: max(0px, 40 * var(--lu) - 120px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  /* tall enough for the tallest model (40 art units) above the line */
+  min-height: calc(40 * var(--lu) + 2px);
+  margin-bottom: clamp(28px, 5cqi, 56px);
 }
 @container (min-width: 600px) {
   .chapter > .wrap > header {
@@ -931,18 +880,31 @@ main {
     --lu: 4px;
   }
 }
+.chapter h2 {
+  margin: 0 0 16px;
+  padding-right: var(--lm-room);
+  max-width: none;
+  font: 900 clamp(2.5rem, 9cqi, 6rem) / 0.9 var(--display);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.chapter-meta {
+  position: relative;
+  height: 2px;
+}
+/* the log line: a 2px rule across the column */
+.chapter-meta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--rule);
+  transform-origin: left;
+}
 .chapter-landmark {
   position: absolute;
   right: 0;
   bottom: 2px;
-}
-.chapter h2 {
-  margin: 0 0 clamp(28px, 5cqi, 56px);
-  max-width: 15em;
-  font: 900 clamp(1.75rem, 6.6cqi, 4.25rem) / 0.94 var(--display);
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
-  text-wrap: balance;
 }
 .chapter h3 {
   margin: 0 0 8px;
